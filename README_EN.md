@@ -351,7 +351,7 @@ If you need to **finish a single creation task quickly**, try our online tool pl
 This project is released under the [PolyForm Noncommercial 1.0.0](./LICENSE) license (source-available; not an OSI-approved open source license).
 
 - ✅ Personal study, research, experimentation, and noncommercial creation permitted
-- ✅ Modification and redistribution permitted for noncommercial purposes, provided copyright notices and the `Required Notice` are kept
+- ✅ Modification and redistribution permitted for noncommercial purposes, provided copyright notices and the `Required Notice` are kept and the license text or URL is included
 - ❌ Commercial use requires a commercial license (including internal business production, paid services, SaaS, OEM / white-label, etc.)
 - ❌ No right to use BigBanana / AntSK names, logos, or other brand assets (see [TRADEMARK.md](./TRADEMARK.md))
 

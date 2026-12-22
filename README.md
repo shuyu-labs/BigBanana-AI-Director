@@ -351,7 +351,7 @@ docker-compose up -d --force-recreate
 本项目采用 [PolyForm Noncommercial 1.0.0](./LICENSE)（源码开放，非 OSI 批准的开源许可证）。
 
 - ✅ 允许个人学习、研究、实验、非商业创作
-- ✅ 允许修改和再分发（限非商业目的，需保留版权声明与 `Required Notice`）
+- ✅ 允许修改和再分发（限非商业目的，需保留版权声明与 `Required Notice`，并附带许可证文本或链接）
 - ❌ 商业使用需获得商业授权（含企业内部生产经营、付费服务、SaaS、OEM / 白标等）
 - ❌ 不得使用 BigBanana / AntSK 的名称、Logo 等品牌资产（详见 [TRADEMARK.md](./TRADEMARK.md)）
 

@@ -27,7 +27,7 @@
       ],
       "downloadUrl": "https://github.com/shuyu-labs/BigBanana-AI-Director",
       "installUrl": "https://director.tree456.com/",
-      "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
+      "license": "https://polyformproject.org/licenses/noncommercial/1.0.0",
       "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
