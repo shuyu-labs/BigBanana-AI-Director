@@ -27,13 +27,13 @@
       ],
       "downloadUrl": "https://github.com/shuyu-labs/BigBanana-AI-Director",
       "installUrl": "https://director.tree456.com/",
-      "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "license": "https://polyformproject.org/licenses/noncommercial/1.0.0/",
       "isAccessibleForFree": true,
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "CNY",
-        "description": "软件本身免费使用（Docker 镜像、桌面客户端、在线版均无授权费）。AI 模型调用费用由模型供应商按实际用量收取，需自行配置 API Key。商业用途需另行获取授权。",
+        "description": "个人学习与非商业用途免费（PolyForm Noncommercial 1.0.0）；商业使用需购买商业授权。AI 模型调用费用由模型供应商按实际用量收取，需自行配置 API Key。",
         "availability": "https://schema.org/InStock"
       },
       "featureList": [
@@ -122,7 +122,15 @@
           "name": "BigBanana 是免费的吗？有隐藏收费吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "软件本身免费。Docker 镜像、桌面客户端和在线版均不收取软件授权费、订阅费或功能解锁费。AI 模型调用费用由各模型供应商按实际用量收取，需要自行注册并配置 API Key。新用户建议先使用免费额度较多的模型（如 DeepSeek）体验。"
+            "text": "个人学习、研究与非商业用途免费。Docker 镜像、桌面客户端和在线版均不收取软件授权费、订阅费或功能解锁费。商业使用需购买商业授权（工作室/企业生产经营、付费服务、SaaS、OEM/白标等）。AI 模型调用费用由各模型供应商按实际用量收取，需要自行注册并配置 API Key。新用户建议先使用免费额度较多的模型（如 DeepSeek）体验。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "社区版和商业版有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "社区版源码公开，采用 PolyForm Noncommercial 1.0.0 许可证，适合个人学习、非商业创作与评估，每 3–6 个月同步一次稳定版；商业使用需购买商业授权。商业版提供最新版完整源码、商业授权、企业功能（多人协作、权限、审计、多租户、计费、SSO、OEM/白标等）与优先支持。"
           }
         },
         {
@@ -130,7 +138,7 @@
           "name": "BigBanana 生成的内容可以商用吗？版权归谁？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "使用 BigBanana 创作的内容版权归创作者所有。但需注意两点：一是本项目代码采用 CC BY-NC-SA 4.0 协议，商业使用需获取授权；二是各 AI 模型供应商对生成内容的使用条款不同（如 OpenAI 允许商用、Google 有特定限制），商用前应查阅对应供应商的服务协议。"
+            "text": "使用 BigBanana 创作的内容版权归创作者所有。但需注意两点：一是本项目代码采用 PolyForm Noncommercial 1.0.0 协议，商业使用需获取商业授权；二是各 AI 模型供应商对生成内容的使用条款不同（如 OpenAI 允许商用、Google 有特定限制），商用前应查阅对应供应商的服务协议。"
           }
         },
         {
@@ -138,7 +146,7 @@
           "name": "BigBanana 必须使用 AntSK API 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "公开版默认通过 AntSK API 统一接入文本、图像、视频模型，优势是跨模型兼容与低于官方渠道 80% 的价格。用户也可以自行使用 OpenAI 或 Google 官方服务。如需对接私有模型网关或深度定制，可基于商业版源码交付另行适配。"
+            "text": "社区版默认通过 AntSK API 统一接入文本、图像、视频模型，优势是跨模型兼容与低于官方渠道 80% 的价格。用户也可以自行使用 OpenAI 或 Google 官方服务。如需对接私有模型网关或深度定制，可基于商业版源码交付另行适配。"
           }
         },
         {
