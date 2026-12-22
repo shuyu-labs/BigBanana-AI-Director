@@ -98,7 +98,7 @@ AI 漫剧最致命的痛点不是画质、不是配音，而是**角色一致性
 ![镜头与帧1](./images/镜头与帧1.png)
 
 ### Phase 04: 成片交付
-![CutOS剪辑](./images/CutOs剪辑.png)
+![剪辑交付](./images/CutOs剪辑.png)
 ![成片导出](./images/成片导出.png)
 
 ### 提示词管理

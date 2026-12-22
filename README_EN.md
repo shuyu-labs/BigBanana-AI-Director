@@ -98,7 +98,7 @@ Earlier versions were published under CC BY-NC-SA 4.0 / BigBanana Community Lice
 ![Shots & Frames Detail](./images/镜头与帧1.png)
 
 ### Phase 04: Delivery Center
-![CutOS Rough Cut](./images/CutOs剪辑.png)
+![Editing & Delivery](./images/CutOs剪辑.png)
 ![Delivery Center](./images/成片导出.png)
 
 ### Prompt Management
