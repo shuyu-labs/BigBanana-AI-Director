@@ -65,18 +65,9 @@ AI 漫剧最致命的痛点不是画质、不是配音，而是**角色一致性
 
 ## 版本发布说明
 
-BigBanana 采用「社区版 + 商业版」双轨发布模式：
+本项目以源码开放方式发布，采用 [PolyForm Noncommercial 1.0.0](./LICENSE) 许可证：个人学习、研究与非商业用途免费；**商业使用（含企业内部生产经营、付费服务、SaaS / 托管、OEM / 白标、转售等）需购买商业授权**。
 
-| | 社区版 Community | 商业版 Commercial |
-|---|---|---|
-| **许可证** | PolyForm Noncommercial 1.0.0（非商业免费） | 商业许可合同 |
-| **源码** | GitHub 公开（稳定版） | 最新版完整源码 + 私有化交付 |
-| **更新** | 每 3–6 个月同步一次稳定版 | 持续更新 + 优先支持 |
-| **商用** | 需购买商业授权 | 已授权 |
-| **功能** | 核心全链路工作流（单人 / 本地存储） | 增加多人协作、权限、审计、多租户、计费、SSO、OEM / 白标 |
-| **品牌** | 保留版权声明，不得使用官方 logo / 名称 | 可获品牌授权、可白标 / OEM |
-
-> 历史版本曾以 CC BY-NC-SA 4.0 / BigBanana Community License 1.0 发布，已发布版本的许可不因本次变更而撤回。完整规则见 [RELEASE-POLICY.md](./RELEASE-POLICY.md)，商业授权见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
+历史版本曾以 CC BY-NC-SA 4.0 / BigBanana Community License 1.0 发布，已发布版本的许可不因本次变更而撤回。详见 [RELEASE-POLICY.md](./RELEASE-POLICY.md) 与 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
 
 ---
 
@@ -188,12 +179,12 @@ BigBanana 采用「社区版 + 商业版」双轨发布模式：
 | **Docker 自托管** | `docker-compose up -d` 一键启动，浏览器访问 `localhost:3005` | 私有化部署、团队内网、数据自主可控 |
 | **桌面客户端** | Windows 10+ / macOS 11+，基于 Electron 构建，安装包约 122MB，安装即用 | 离线剧本编辑、本地工作流 |
 
-### 社区版运行形态
+### 运行形态
 
 * **交付方式**：GitHub 公开仓库（稳定版源码）、`docker-compose.yaml` 与官方 Docker 镜像。
 * **运行方式**：可通过官方 Docker 镜像一键启动，也可基于公开源码自行构建；浏览器访问 `localhost:3005`。
 * **模型接入**：默认通过 AntSK API 统一接入文本、图像、视频模型，面向一站式配置与调用。
-* **数据保存**：项目数据主要保存在本地浏览器环境中，适合个人创作与轻量协作；版本升级以社区版稳定版发布为准。
+* **数据保存**：项目数据主要保存在本地浏览器环境中，适合个人创作与轻量协作；版本升级以稳定版发布为准。
 
 ---
 
@@ -203,9 +194,9 @@ BigBanana 采用「社区版 + 商业版」双轨发布模式：
 
 个人学习、研究与非商业用途免费。Docker 镜像、桌面客户端和在线版均不收取软件授权费、订阅费或功能解锁费。**商业使用需购买商业授权**（工作室 / 企业生产经营、付费服务、SaaS、OEM / 白标等，详见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)）。**AI 模型调用费用由各供应商按实际用量收取**，你需要在各平台注册并配置 API Key。如需低成本体验，建议先用免费额度较多的模型（如 DeepSeek）。
 
-### 社区版和商业版有什么区别？
+### 商业使用需要购买授权吗？
 
-社区版源码公开，采用 PolyForm Noncommercial 1.0.0 许可证，适合个人学习、非商业创作与评估；商业使用（含工作室 / 企业生产经营、付费服务、SaaS、OEM / 白标等）需购买商业授权。商业版提供最新版完整源码、商业授权、企业功能（多人协作、权限、审计、多租户、计费、SSO、OEM / 白标等）与优先支持。企业可申请 30 天免费评估授权；年营收不超过 100 万元的小微团队可申请免费商用授权。详见 [RELEASE-POLICY.md](./RELEASE-POLICY.md) 与 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
+需要。本项目采用 PolyForm Noncommercial 1.0.0 许可证，仅允许非商业用途。工作室 / 企业生产经营、付费服务、SaaS / 托管、OEM / 白标、转售等商业使用需购买商业授权。企业可申请 30 天免费评估授权；年营收不超过 100 万元的小微团队可申请免费商用授权。详见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
 
 ### 生成的漫剧内容可以商用吗？版权归谁？
 
@@ -215,13 +206,13 @@ BigBanana 采用「社区版 + 商业版」双轨发布模式：
 
 ### 必须使用 AntSK API 吗？可以换成别的模型渠道吗？
 
-社区版默认通过 AntSK API 统一接入，其优势是**跨模型兼容**（文本 / 图像 / 视频一站配置）与**价格优势**（低于官方渠道 80%）。如果你更倾向其他渠道，完全可以自行使用 OpenAI 或 Google 官方服务——这是正常且被尊重的选择。如需对接私有模型网关或深度定制，可基于商业版源码交付另行适配。
+本项目默认通过 AntSK API 统一接入，其优势是**跨模型兼容**（文本 / 图像 / 视频一站配置）与**价格优势**（低于官方渠道 80%）。如果你更倾向其他渠道，完全可以自行使用 OpenAI 或 Google 官方服务——这是正常且被尊重的选择。如需对接私有模型网关或深度定制，可联系 **antskpro@qq.com** 咨询。
 
 ### 数据存在哪里？安全吗？
 
 项目数据主要保存在**浏览器本地环境（IndexedDB）**，不依赖服务端存储。剧本、角色设定和生成画面优先留在本地设备内。这对正在孵化原创角色、尚未公开 IP 的创作者尤其重要——**你的角色资产，应该在你手里。**
 
-> 需要注意：本地存储模式更适合个人创作与轻量协作，如需多人实时协作，请评估商业版方案。
+> 需要注意：本地存储模式更适合个人创作与轻量协作，如需多人实时协作，可联系 **antskpro@qq.com** 咨询。
 
 ### 新手能用吗？学习成本高吗？
 
@@ -274,7 +265,7 @@ BigBanana 是**工业化生产工具**，不是一键生成玩具。你不需要
 
 ## 项目部署
 
-### 镜像部署（社区版）
+### 镜像部署
 
 ```bash
 # 1. 获取部署文件
@@ -301,6 +292,16 @@ docker-compose down
 # 拉取最新版官方镜像并重建容器
 docker-compose pull
 docker-compose up -d --force-recreate
+```
+
+### 从源码构建（可选）
+
+仓库包含完整源码与 Dockerfile，也可以直接从源码构建：
+
+```bash
+git clone https://github.com/shuyu-labs/BigBanana-AI-Director.git
+cd BigBanana-AI-Director
+docker-compose -f docker-compose.build.yaml up -d --build
 ```
 
 ---
@@ -369,7 +370,7 @@ docker-compose up -d --force-recreate
 |------|------|
 | GitHub 仓库 | [github.com/shuyu-labs/BigBanana-AI-Director](https://github.com/shuyu-labs/BigBanana-AI-Director) |
 | 在线体验 | [director.tree456.com](https://director.tree456.com/) |
-| 商业版源码咨询 | [AI 漫剧制作平台与商业版源码](https://director.tree456.com/ai-motion-comic-generator.html) |
+| 商业授权咨询 | [AI 漫剧制作平台与商业授权](https://director.tree456.com/ai-motion-comic-generator.html) |
 | 发布策略 | [RELEASE-POLICY.md](./RELEASE-POLICY.md) |
 | 商业授权说明 | [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) |
 | 许可证 | [PolyForm Noncommercial 1.0.0](./LICENSE) |

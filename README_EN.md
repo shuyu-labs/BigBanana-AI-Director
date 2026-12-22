@@ -65,18 +65,9 @@ The most critical pain point in AI motion comics isn't image quality or dubbing 
 
 ## Release Policy
 
-BigBanana uses a two-edition release model: **Community Edition + Commercial Edition**.
+This project is source-available under the [PolyForm Noncommercial License 1.0.0](./LICENSE): free for personal study, research, and noncommercial use. **Commercial use (including internal business production, paid services, SaaS / hosting, OEM / white-label, resale, etc.) requires a commercial license.**
 
-| | Community | Commercial |
-|---|---|---|
-| **License** | PolyForm Noncommercial 1.0.0 (free for noncommercial use) | Commercial license agreement |
-| **Source** | Public on GitHub (stable) | Latest full source + private delivery |
-| **Updates** | Stable sync every 3–6 months | Rolling updates + priority support |
-| **Commercial use** | Requires a commercial license | Licensed |
-| **Features** | Core end-to-end workflow (single user / local storage) | Adds collaboration, permissions, audit, multi-tenant, billing, SSO, OEM / white-label |
-| **Branding** | Keep copyright notices; no official logo / name usage | Brand authorization, white-label / OEM available |
-
-> Earlier versions were published under CC BY-NC-SA 4.0 / BigBanana Community License 1.0; licenses of already-published versions are not revoked by this change. See [RELEASE-POLICY.md](./RELEASE-POLICY.md) for details and [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) for commercial licensing.
+Earlier versions were published under CC BY-NC-SA 4.0 / BigBanana Community License 1.0; licenses of already-published versions are not revoked by this change. See [RELEASE-POLICY.md](./RELEASE-POLICY.md) and [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md).
 
 ---
 
@@ -188,7 +179,7 @@ This is BigBanana's core competitive advantage, and the key to whether an AI mot
 | **Self-hosted Docker** | `docker-compose up -d` to start; browse to `localhost:3005` | Private deployment, internal networks, full data control |
 | **Desktop client** | Windows 10+ / macOS 11+, built on Electron, ~122MB installer, ready out of the box | Offline script editing, local workflows |
 
-### Community edition runtime
+### Runtime
 
 * **Delivery**: Public GitHub repository (stable source), `docker-compose.yaml`, and official Docker images.
 * **Runtime**: Launch with the official Docker image in one command, or build from the public source; open `localhost:3005` in your browser.
@@ -203,9 +194,9 @@ This is BigBanana's core competitive advantage, and the key to whether an AI mot
 
 Free for personal study, research, and noncommercial use. The Docker image, desktop client, and online version charge no license fee, subscription, or feature-unlock fee. **Commercial use requires a commercial license** (studio / enterprise production, paid services, SaaS, OEM / white-label, etc. — see [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)). **AI model usage fees are billed by each provider based on actual consumption** — you register and configure your own API Key. For a low-cost trial, start with models offering generous free tiers (such as DeepSeek).
 
-### What is the difference between the Community and Commercial editions?
+### Do I need a commercial license for commercial use?
 
-The Community Edition is source-available under the PolyForm Noncommercial License 1.0.0 and is intended for personal study, noncommercial creation, and evaluation. Commercial use (including studio / enterprise production, paid services, SaaS, OEM / white-label, etc.) requires a commercial license. The Commercial Edition provides the latest full source code, a commercial license, enterprise features (collaboration, permissions, audit, multi-tenant, billing, SSO, OEM / white-label, etc.), and priority support. Enterprises can apply for a free 30-day evaluation license; small teams with annual revenue of no more than RMB 1,000,000 can apply for a free commercial license. See [RELEASE-POLICY.md](./RELEASE-POLICY.md) and [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md).
+Yes. This project is licensed under the PolyForm Noncommercial License 1.0.0, which permits noncommercial use only. Commercial use — studio / enterprise production, paid services, SaaS / hosting, OEM / white-label, resale, etc. — requires a commercial license. Enterprises can apply for a free 30-day evaluation license; small teams with annual revenue of no more than RMB 1,000,000 can apply for a free commercial license. See [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md).
 
 ### Can I use generated content commercially? Who owns the copyright?
 
@@ -215,13 +206,13 @@ Content created with BigBanana is **owned by the creator**. Two caveats apply:
 
 ### Do I have to use AntSK API? Can I switch model providers?
 
-The Community Edition uses AntSK API by default for unified access, with the advantages of **cross-model compatibility** (text / image / video configured in one place) and **pricing well below official rates**. If you prefer other channels, you are entirely free to use OpenAI or Google official services instead — that is a normal and respected choice. For private model gateways or deep customization, adapt based on commercial edition source delivery.
+This project uses AntSK API by default for unified access, with the advantages of **cross-model compatibility** (text / image / video configured in one place) and **pricing well below official rates**. If you prefer other channels, you are entirely free to use OpenAI or Google official services instead — that is a normal and respected choice. For private model gateways or deep customization, contact **antskpro@qq.com**.
 
 ### Where is my data stored? Is it safe?
 
 Project data is stored mainly in the **local browser environment (IndexedDB)** without server-side dependency. Scripts, character designs, and generated images stay primarily on your local device. This matters especially for creators incubating original characters and unreleased IP — **your character assets should stay in your hands.**
 
-> Note: local storage suits individual creation and lightweight collaboration. For real-time multi-user collaboration, evaluate the commercial edition.
+> Note: local storage suits individual creation and lightweight collaboration. For real-time multi-user collaboration, contact **antskpro@qq.com**.
 
 ### Is it beginner-friendly? How steep is the learning curve?
 
@@ -274,7 +265,7 @@ This project deeply integrates the [**AntSK API platform**](https://api.antsk.cn
 
 ## Deployment
 
-### Image deployment (community edition)
+### Image deployment
 
 ```bash
 # 1. Get deployment files
@@ -301,6 +292,16 @@ docker-compose down
 # Pull the latest official image and recreate containers
 docker-compose pull
 docker-compose up -d --force-recreate
+```
+
+### Build from source (optional)
+
+The repository contains the full source code and Dockerfiles. You can also build directly from source:
+
+```bash
+git clone https://github.com/shuyu-labs/BigBanana-AI-Director.git
+cd BigBanana-AI-Director
+docker-compose -f docker-compose.build.yaml up -d --build
 ```
 
 ---
@@ -369,7 +370,7 @@ Commercial licensing: **antskpro@qq.com** | See [COMMERCIAL-LICENSE.md](./COMMER
 |----------|-----|
 | GitHub repository | [github.com/shuyu-labs/BigBanana-AI-Director](https://github.com/shuyu-labs/BigBanana-AI-Director) |
 | Online demo | [director.tree456.com](https://director.tree456.com/) |
-| Commercial source inquiry | [AI Motion Comic Platform & Commercial Source](https://director.tree456.com/ai-motion-comic-generator.html) |
+| Commercial licensing | [AI Motion Comic Platform & Commercial Licensing](https://director.tree456.com/ai-motion-comic-generator.html) |
 | Release policy | [RELEASE-POLICY.md](./RELEASE-POLICY.md) |
 | Commercial license | [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) |
 | License | [PolyForm Noncommercial 1.0.0](./LICENSE) |
