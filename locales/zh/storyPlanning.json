@@ -1,0 +1,370 @@
+{
+  "characterList": {
+    "title": "演员表",
+    "promptPlaceholder": "输入角色视觉描述...",
+    "emptyPrompt": "暂无视觉描述"
+  },
+  "sceneList": {
+    "title": "场景列表"
+  },
+  "inlineEditor": {
+    "placeholder": "输入内容...",
+    "empty": "暂无内容",
+    "editTitle": "编辑",
+    "save": "保存",
+    "cancel": "取消"
+  },
+  "sceneBreakdown": {
+    "title": "拍摄清单",
+    "subtitle": "Script Manifest",
+    "project": "项目",
+    "duration": "时长",
+    "autoProductionMode": "全自动模式",
+    "autoProductionRunning": "全自动生成中...",
+    "backToEdit": "返回编辑",
+    "storySummary": "故事梗概",
+    "addShot": "新增分镜",
+    "addShotTitle": "新增分镜；有镜头组时会自动生成子分镜",
+    "emptyShots": "当前场景还没有分镜，点击“新增分镜”开始补充。",
+    "unassignedTitle": "未绑定场景",
+    "unassignedCount": "{{count}} 个分镜待重新绑定",
+    "unassignedHint": "可在镜头设计中重新选择场景。",
+    "directorQa": "导演质检",
+    "qualityScore": "{{score}} 分",
+    "pendingCheck": "待检查",
+    "qualityReportTitle": "导演质量报告：{{summary}}",
+    "qualityMetrics": "对白覆盖 {{dialogue}}% · 角色绑定 {{binding}}% · 节拍覆盖 {{beat}}% · 重复镜头 {{duplicate}} · 修订 {{repair}} 轮"
+  },
+  "shotRow": {
+    "addSubShot": "新增子分镜",
+    "deleteShot": "删除分镜",
+    "actionDescription": "动作描述",
+    "actionPlaceholder": "输入动作描述...",
+    "dialogueOptional": "台词（可选）",
+    "dialoguePlaceholder": "输入台词（留空表示无台词）...",
+    "editActionAndDialogue": "编辑动作和台词",
+    "characters": "角色",
+    "editCharacterList": "编辑角色列表",
+    "currentCharacters": "当前角色",
+    "noCharacters": "无角色",
+    "removeCharacter": "移除角色",
+    "addCharacters": "添加角色",
+    "addCharacter": "添加角色",
+    "allCharactersAdded": "所有角色已添加",
+    "visualPrompt": "画面提示词",
+    "editPrompt": "编辑提示词",
+    "visualPromptPlaceholder": "输入画面提示词..."
+  },
+  "scriptEditor": {
+    "title": "剧本编辑器",
+    "markdownSupported": "MARKDOWN SUPPORTED",
+    "aiContinue": "AI续写",
+    "aiContinueLoading": "续写中...",
+    "aiRewrite": "AI改写",
+    "aiRewriteLoading": "改写中...",
+    "selectionRewrite": "选段改写",
+    "selectionRewriteLoading": "选段改写中...",
+    "undoRewrite": "撤回改写",
+    "rewriteInstructionPlaceholder": "输入改写要求，例如：更紧张、增加冲突、对白更口语化...",
+    "selectedCharacters": "已选择 {{count}} 字符",
+    "selectParagraph": "请先在下方选择段落",
+    "lockedSelection": "已锁定选段",
+    "creationMode": "创作模式",
+    "storyboardToStoryboard": "按已有分镜整理",
+    "novelToStoryboard": "从故事拆镜",
+    "inputGuide": "展开输入说明与示例",
+    "insertTemplate": "在光标处插入示例",
+    "storyboardModeDescription": "系统会优先把你已写的镜头块转成结构化分镜，尽量保留原有顺序、对白、任务动作和镜头备注，只在缺字段时做最小补全。",
+    "novelModeDescription": "系统会先理解故事结构，再自动拆成适合当前时长和节奏的分镜。",
+    "recommendedInput": "推荐输入：章节原文、剧情大纲、角色目标、冲突节点、高潮转折。内容越完整，自动拆镜越稳定。",
+    "characters": "{{count}} 字符",
+    "lines": "{{count}} 行",
+    "ready": "准备就绪",
+    "limitError": "超出单集上限 {{current}}/{{limit}}，请拆分为多集",
+    "limitWarning": "接近上限 {{current}}/{{limit}}（建议单集 <= {{softLimit}}）",
+    "limitNormal": "建议单集长度 <= {{softLimit}} 字符",
+    "storyboardPlaceholder": "在此粘贴你已经写好的分镜脚本，建议按下方模板填写场景、镜头动作、对白和镜头备注...",
+    "novelPlaceholder": "在此输入故事大纲、章节正文或直接粘贴剧本...",
+    "templateA": {
+      "title": "模板 A · 标准分镜",
+      "content": "### 场景一：卧室 / 清晨\n\n[分镜 1]\n画面：闹钟 8:30 响起，镜头从窗边慢慢推到床头。\n动作任务：林不凡被吵醒，先皱眉，再猛地坐起。\n对白：林不凡（迷糊）：“完了，又要迟到了……”\n镜头备注：中景 -> 近景，节奏先慢后急。\n\n[分镜 2]\n画面：林不凡低头找手机，床边和地面一片狼藉。\n动作任务：表现“刚经历混乱生活”的状态。\n对白：无\n镜头备注：可保留环境细节，道具不要删。"
+    },
+    "templateB": {
+      "title": "模板 B · 对话驱动",
+      "content": "### 场景二：公司工位 / 上午\n\n[分镜 3]\n画面：主管走到工位前，把文件拍在桌上。\n动作任务：先给压迫感，再切到主角反应。\n对白：主管：“十分钟后开会，你最好给我一个解释。”\n镜头备注：主管台词尽量原样保留。\n\n[分镜 4]\n画面：林不凡抬头，眼神慌乱，手还停在键盘上。\n动作任务：突出停顿、心虚和强撑镇定。\n对白：林不凡：“我马上改，马上。”\n镜头备注：如果缺镜头参数，只补镜头语言，不改对白内容。"
+    }
+  },
+  "assetMatchDialog": {
+    "aiParsedResult": "AI 解析结果",
+    "hasReferenceImage": "已有参考图",
+    "noReferenceImage": "无参考图",
+    "reuse": "复用",
+    "createNew": "新建",
+    "title": "检测到项目库资产匹配",
+    "summary": "找到 {{matchCount}} 项匹配，已选择复用 {{reuseCount}} 项。复用的资产将直接继承参考图和提示词。",
+    "characters": "角色 ({{count}})",
+    "scenes": "场景 ({{count}})",
+    "props": "道具 ({{count}})",
+    "createAllNew": "全部新建",
+    "confirm": "确认（{{count}} 项复用）"
+  },
+  "autoProduction": {
+    "badge": "全自动模式",
+    "title": "确认生产范围和预算",
+    "description": "整集方案先补全角色、场景和道具，再逐镜生成画面与视频。也可以先试拍一镜。",
+    "close": "关闭",
+    "aiRefiningTitle": "AI 正在根据镜头内容细化推荐",
+    "aiRefiningHint": "你现在就可以手动调整。AI 结果回来后，不会覆盖你已经手动改过的镜头。",
+    "remainingImages": "待生成图片",
+    "remainingImagesHint": "本次自动流程仍需补齐的图片数量",
+    "remainingImagesBreakdown": "角色 {{characters}} · 场景 {{scenes}} · 道具 {{props}} · 首尾帧 {{keyframes}} · 宫格 {{nineGrid}}",
+    "remainingVideos": "待生成视频",
+    "remainingVideosHint": "仍需自动补齐的视频数量",
+    "remainingVideosBreakdown": "全部完成后预计共 {{images}} 张图片 / {{videos}} 条视频",
+    "nineGridShots": "宫格镜头",
+    "nineGridShotsHint": "更适合复杂动作、调度或多节拍镜头",
+    "keyframeShots": "首尾帧镜头",
+    "keyframeShotsHint": "更适合稳定构图、情绪特写或简洁动作",
+    "defaultAspectRatio": "默认比例",
+    "defaultAspectRatioHint": "未单独设置的镜头会沿用当前比例和默认视频模型",
+    "shotPlanningTitle": "镜头规划",
+    "shotPlanningHint": "调整模型、时长、关键帧或宫格，数量和预算会随之更新。",
+    "existingVideo": "已存在成片",
+    "shotDone": "已完成，自动流程将跳过",
+    "shotRemaining": "还需 {{images}} 张图 / {{videos}} 条视频",
+    "storyboardGrid": "宫格分镜",
+    "keyframes": "关键帧",
+    "panelCount": "格数",
+    "panelCountValue": "{{count}} 格",
+    "reuseExistingVideoHint": "该镜头已有最终视频，本次全自动流程会直接复用，不会重复生成。",
+    "executionOrderTitle": "执行顺序",
+    "executionOrderStep1": "1. 先补齐角色、场景、道具缺失图片。",
+    "executionOrderStep2": "2. 再按镜头顺序生成宫格分镜或首尾帧图片。",
+    "executionOrderStep3": "3. 每个镜头的图片准备好后，再串行调用视频生成接口。",
+    "executionOrderStep4": "4. 整个流程与手动点击的调用顺序保持一致，只是把步骤自动串起来。",
+    "preflightTitle": "确认前提示",
+    "preflightSummary": "当前本次计划将补齐 {{images}} 张图片，{{videos}} 条视频。",
+    "preflightHint": "如果你还要修改镜头内容、角色设定或场景描述，建议先回到当前页面调整，再启动全自动。",
+    "preflightNoWork": "当前媒体基本已补齐，再次启动更多是做校验和补齐剩余缺口。",
+    "starting": "正在启动全自动生成...",
+    "confirmAndStart": "确认并开始全自动生成"
+  },
+  "configPanel": {
+    "title": "本集设置",
+    "advanced": "高级设置 · 语言、模型与质量",
+    "shotCount": "约 {{count}} 镜",
+    "projectTitle": "本集标题",
+    "projectTitlePlaceholder": "输入本集名称...",
+    "generationMode": "创作模式",
+    "generationModeHelpStoryboard": "高级模式会尽量按你已经写好的分镜逐条生成，优先保留镜头顺序、对白、任务动作和镜头备注。",
+    "generationModeHelpNovel": "标准模式适合直接粘贴小说、章节正文或剧情大纲，由系统先理解故事，再自动拆成镜头。",
+    "outputLanguage": "输出语言",
+    "aspectRatio": "画面比例",
+    "aspectRatioHint": "当前项目的角色、场景、分镜和视频都会默认沿用这个比例，除非你后续再次切换。",
+    "targetDuration": "目标时长",
+    "targetDurationPlaceholder": "输入时长（如 90s、3m）",
+    "durationCurrent": "当前将按 {{seconds}}s（{{formatted}}）规划分镜。",
+    "durationEstimate": "按当前视频模型默认单镜 {{shotDuration}}s 估算，约为 {{shotCount}} 镜；{{hint}}",
+    "durationInvalid": "时长格式无效。支持示例：90s、3m、3min、2m30s、2:30。",
+    "durationSupport": "支持格式：90s、3m、3min、2m30s、2:30。",
+    "storyboardModel": "分镜生成模型",
+    "modelConfigPrefix": "在",
+    "modelConfigLink": "模型配置",
+    "modelConfigSuffix": "中可添加更多模型。",
+    "visualStyle": "视觉风格",
+    "visualStylePlaceholder": "输入风格（如 水彩、像素、写实）",
+    "visualStylePreviewLabel": "反推参考图",
+    "inferStyleLoading": "正在反推风格...",
+    "inferStyle": "上传图片反推风格",
+    "inferStyleHint": "上传你喜欢的风格图片，自动反推风格提示词",
+    "qualityControl": "质量控制",
+    "qualityControlToggle": "启用分镜质量校验与自动修复（推荐）",
+    "qualityControlHint": "开启后会在分镜生成完成时自动打分并修复坏点（字段缺失、关键帧结构问题、资产 ID 非法等）。",
+    "analyzing": "智能分析中...",
+    "generateStoryboard": "生成分镜脚本",
+    "cancelGeneration": "取消生成",
+    "durationHintShort": "超短时长更适合只保留 1 个核心情节。",
+    "durationHintMedium": "建议控制在 2-4 个关键情节节点，避免信息过载。",
+    "durationHintLong": "当前时长可容纳更完整的起承转合与情绪铺垫。",
+    "options": {
+      "durations": {
+        "30s": "30秒（广告）",
+        "60s": "60秒（预告）",
+        "120s": "2分钟（片花）",
+        "300s": "5分钟（短片）",
+        "custom": "自定义"
+      },
+      "languages": {
+        "zh": "中文",
+        "en": "English (US)",
+        "ja": "日本語",
+        "fr": "Français",
+        "es": "Español"
+      },
+      "modes": {
+        "novel": {
+          "label": "故事拆镜",
+          "desc": "适合粘贴小说、章节正文、故事大纲，由系统自动规划镜头。"
+        },
+        "storyboard": {
+          "label": "已有分镜",
+          "desc": "适合粘贴已写分镜，优先保留镜头顺序、任务动作和对白。"
+        }
+      },
+      "styles": {
+        "anime": {
+          "label": "日式动漫",
+          "desc": "日式动画风格，线条感强"
+        },
+        "2d-animation": {
+          "label": "2D动画",
+          "desc": "经典平涂动画语言"
+        },
+        "3d-animation": {
+          "label": "3D动画",
+          "desc": "风格化 3D 动画质感"
+        },
+        "cyberpunk": {
+          "label": "赛博朋克",
+          "desc": "高科技霓虹赛博美学"
+        },
+        "oil-painting": {
+          "label": "油画风格",
+          "desc": "具备油画肌理与艺术感"
+        },
+        "live-action": {
+          "label": "真人影视",
+          "desc": "写实电影与剧集风格"
+        },
+        "custom": {
+          "label": "其他（自定义）",
+          "desc": "手动输入风格"
+        }
+      }
+    },
+    "units": {
+      "hours": "{{count}} 小时",
+      "minutes": "{{count}} 分钟",
+      "seconds": "{{count}} 秒"
+    }
+  },
+  "optionSelector": {
+    "uploadedStyleReference": "上传的风格参考图",
+    "stylePreviewHint": "点击风格按钮可查看参考图",
+    "helpPrefix": "提示："
+  },
+  "validation": {
+    "scriptRequired": "请输入剧本内容。",
+    "scriptTooLong": "当前剧本长度 {{current}} 字符，已超过上限 {{limit}}。请拆分为多集后再生成分镜。",
+    "durationRequired": "请选择目标时长。",
+    "durationInvalid": "目标时长格式无效，请使用如 90s、3m 或 2min。",
+    "modelRequired": "请选择或输入模型名称。",
+    "styleRequired": "请选择或输入视觉风格。"
+  },
+  "page": {
+    "projectFallback": "当前项目",
+    "continueAction": "继续执行",
+    "confirmHighRiskTitle": "{{operation}}会覆盖当前内容",
+    "duration": {
+      "secondsOnly": "{{count}}秒",
+      "minutesOnly": "{{count}}分",
+      "minutesAndSeconds": "{{minutes}}分{{seconds}}秒",
+      "planningShots": "已写分镜 {{count}} 条",
+      "planningScenes": "场景 {{count}} 个",
+      "warningLine1": "当前目标时长是 {{targetDurationLabel}}（约 {{targetSeconds}} 秒）。",
+      "warningLine2": "按当前默认单镜 {{defaultShotDuration}} 秒估算，建议镜头预算大约是 {{recommendedShotBudget}} 镜。",
+      "warningLine3": "但当前内容里已有 {{planningBasisLabel}}。按现有创作密度估算，最低也要约 {{minimumDurationSeconds}} 秒（{{formattedDuration}}）。",
+      "warningLine4": "如果继续生成，系统会尽量压缩节奏，但成片时长仍可能明显超出目标。建议先精简场景，或把目标时长调大。",
+      "warningTitle": "时长可能不匹配",
+      "continueGenerate": "继续生成",
+      "adjustDuration": "先调整时长"
+    },
+    "styleInference": {
+      "modelRequired": "请先选择或输入聊天模型。",
+      "invalidImage": "请选择图片文件（PNG/JPG/WebP）。",
+      "confidence": "（置信度 {{value}}%）",
+      "success": "风格提示词已生成{{confidence}}"
+    },
+    "account": {
+      "goTopUp": "去充值",
+      "goCreateToken": "去创建令牌",
+      "goAccountCenter": "去账户中心",
+      "insufficientQuotaTitle": "当前余额不足",
+      "setupRequiredTitle": "生成前需要先完成账户准备",
+      "later": "稍后",
+      "missingApiKeyGuide": "当前模型未配置可用的 API Key。不影响编辑。可在账户中心设置本机默认 Key，或在模型配置中设置专属 Key。返回后由你确认生成。",
+      "insufficientQuotaGuide": "当前账户余额不足或未配置可用订阅，继续生成会失败。请先前往账户中心充值或开通订阅，到账后再返回继续生成。",
+      "missingModelApiKey": "当前模型缺少可用的 API Key，请先完成配置。"
+    },
+    "analyze": {
+      "reusedLog": "配置未变化，已复用现有分镜结果。",
+      "reusedAlert": "未检测到变更，已复用现有分镜结果。",
+      "reparseScript": "重新解析剧本",
+      "continueParse": "继续解析",
+      "regenerateShots": "重新生成分镜",
+      "continueGenerate": "继续生成",
+      "preparing": "正在准备生成流程...",
+      "parsingStructure": "正在解析剧本结构...",
+      "parsingStructureLog": "开始解析剧本结构...",
+      "checkingDuration": "正在检查故事与目标时长是否匹配...",
+      "durationRiskLog": "检测到时长风险：目标 {{targetDurationLabel}}，但 {{planningBasisLabel}} 至少约需 {{minimumDuration}}",
+      "cancelledForDurationLog": "已取消本次生成，请先调整时长或精简故事后再试。",
+      "cancelledForDurationError": "已取消生成，请调整目标时长或精简剧本后重试。",
+      "confirmedContinueLog": "用户已确认继续生成，系统会尽量压缩节奏。",
+      "incrementalVisuals": "增量补全",
+      "fullVisuals": "全量重建",
+      "generatingVisualPrompts": "正在生成角色/场景/道具视觉提示词（{{mode}}）...",
+      "generatingVisualPromptsLog": "开始生成视觉提示词（{{mode}}）...",
+      "generatingShots": "正在生成分镜...",
+      "generatingShotsReuseLog": "开始生成分镜（启用未变场景复用）...",
+      "generatingShotsLog": "开始生成分镜...",
+      "qualityEnabledLog": "已启用分镜质量校验与自动修复。",
+      "qualityDisabledLog": "分镜质量校验已关闭。",
+      "pendingAssetMatchTitle": "分镜已生成，等待资产匹配确认",
+      "pendingAssetMatchBody": "已生成 {{count}} 个镜头，回到页面确认匹配即可继续。",
+      "completedTitle": "分镜脚本已生成",
+      "completedBody": "已生成 {{count}} 个镜头",
+      "cancelledError": "已取消生成，可点击“继续生成分镜脚本”从断点继续。",
+      "cancelledLog": "生成已取消，可点击继续按钮从断点续跑。",
+      "genericErrorPrefix": "错误:",
+      "defaultAiConnectionFailure": "AI 连接失败",
+      "cancelling": "正在取消生成...",
+      "cancellingLog": "正在取消当前生成流程...",
+      "continueButton": "继续生成分镜脚本",
+      "generateButton": "生成分镜脚本",
+      "toastGeneratingScript": "正在生成剧本...",
+      "cancelButton": "取消生成",
+      "selectedModelLog": "已选择模型：{{model}}",
+      "finalModelLog": "最终使用模型：{{model}}",
+      "visualStyleLog": "视觉风格：{{style}}",
+      "resumeCheckpointLog": "检测到断点，将从 {{step}} 步骤继续"
+    },
+    "scriptActions": {
+      "needBaseScript": "请先输入一些剧本内容作为基础。",
+      "selectModel": "请选择或输入模型名称。",
+      "continueHardLimit": "当前剧本已达到单集上限 {{limit}} 字符，无法继续续写，请先拆分为多集。",
+      "continueInProgress": "AI续写中...",
+      "continueTruncated": "续写内容已按单集上限自动截断（最大总长 {{limit}} 字符）。",
+      "continueFailedPrefix": "AI续写失败",
+      "connectionFailed": "连接失败",
+      "needScript": "请先输入剧本内容。",
+      "rewriteInProgress": "AI改写中...",
+      "noRewriteContent": "AI 未返回改写内容",
+      "rewriteTruncated": "改写结果已按单集上限自动截断（最大 {{limit}} 字符）。",
+      "rewriteFailedRestorePrefix": "AI改写失败，已恢复原稿",
+      "selectParagraph": "请先在编辑区选择需要改写的段落。",
+      "inputInstruction": "请输入改写要求。",
+      "emptySelection": "选中内容为空，请重新选择段落。",
+      "selectionRewriteInProgress": "AI选段改写中...",
+      "selectionRewriteFailedPrefix": "AI选段改写失败",
+      "undoSuccess": "已撤回上次改写"
+    },
+    "shotDefaults": {
+      "actionSummary": "在此输入动作描述",
+      "cameraMovement": "平移",
+      "shotSize": "中景",
+      "deleteConfirm": "确定要删除 {{name}} 吗？此操作不可撤销。",
+      "deleteSuccess": "{{name}} 已删除"
+    }
+  }
+}

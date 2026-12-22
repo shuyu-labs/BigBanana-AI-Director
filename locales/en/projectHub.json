@@ -1,0 +1,265 @@
+{
+  "title": "Project Library",
+  "stats": {
+    "assets": "{{count}} assets",
+    "assets_one": "1 asset"
+  },
+  "buttons": {
+    "backHome": "Back home",
+    "newProject": "New project",
+    "openAccount": "Open account center",
+    "viewHelp": "View help",
+    "openSettings": "Open settings",
+    "continueEditing": "Continue editing",
+    "overview": "Project overview",
+    "example": "Open example project",
+    "restoreBackup": "Restore backup",
+    "deleteProject": "Delete project “{{title}}”",
+    "clearSearch": "Clear search"
+  },
+  "start": {
+    "createTitle": "New short drama",
+    "title": "Title",
+    "placeholder": "Name your story",
+    "aspectRatio": "Aspect ratio",
+    "createAction": "Create project",
+    "exampleTitle": "Example project · Dragon Girl",
+    "exampleHint": "Copy the script, storyboard and video to edit offline. The original stays intact. No generation requests are made.",
+    "exampleAction": "Copy to library and edit",
+    "scriptTitle": "First episode draft",
+    "scriptAction": "Retry",
+    "saving": "Saving locally…",
+    "failed": "Could not save this project. Check local storage space and sample availability, then retry."
+  },
+  "resume": {
+    "shot": "Shot {{number}}",
+    "videoFailed": "Video generation failed",
+    "episodeGone": "The last episode you edited was removed. Choose another in the project overview.",
+    "noEpisodes": "No episodes yet. Create one in the project overview.",
+    "shotMoved": "The last shot was removed. Continue with the nearest shot instead.",
+    "shotGone": "The last shot was removed. Continue in the same episode.",
+    "unavailable": "Could not load your last position. Open the project overview instead."
+  },
+  "search": {
+    "placeholder": "Search by name or description",
+    "matching": "Matching projects",
+    "recent": "Recently edited"
+  },
+  "allProjects": {
+    "showing": "Showing {{visible}} / {{total}}",
+    "loading": "Loading projects…",
+    "emptyTitle": "Create your first short drama",
+    "emptyDescription": "Choose a title and aspect ratio to start your first episode. Projects stay in this browser, so export backups regularly.",
+    "notFoundTitle": "No matching project found"
+  },
+  "footerCards": {
+    "groupTitle": "Join community group",
+    "groupDescription": "Get product updates, discuss workflows, and share feedback.",
+    "directorHubTitle": "DirectorHub resource platform",
+    "directorHubDescription": "Upload, download, and share production resources to expand reusable materials.",
+    "creativeTitle": "Creator publishing platform",
+    "creativeDescription": "Extend image, text, and video production with the same asset foundation.",
+    "commercialTitle": "Commercial edition / licensing",
+    "commercialDescription": "View licensing options, delivery scope, and business contact details."
+  },
+  "groupModal": {
+    "title": "Join the community group",
+    "description": "Scan the code to enter the product group and get the latest updates and usage advice.",
+    "primaryQrAlt": "Community QR code",
+    "backupQrAlt": "Backup WeChat group QR code",
+    "expiry": "QR code validity depends on the live code"
+  },
+  "commercialModal": {
+    "title": "Commercial edition / licensing",
+    "description": "Review licensing options, delivery scope, and business contact information.",
+    "plan1Title": "Option 1: Source license (RMB 20,000)",
+    "plan1Description": "For teams that want full access to the codebase, independent iteration capability, and plans for self-hosting and commercialization.",
+    "plan2Title": "Option 2: White-label operation (RMB 10,000)",
+    "plan2Description": "For teams that want to launch quickly under their own brand without source delivery or independent deployment yet.",
+    "included": "Included",
+    "excluded": "Not included",
+    "notes": "Notes",
+    "contactTitle": "Contact",
+    "contactEmail": "Email: {{email}}",
+    "contactWechat": "WeChat: 13469996907",
+    "businessEmail": "Business email: {{email}}",
+    "close": "Close",
+    "plan1Included": [
+      "Delivery of the complete source code aligned with the current online commercial version",
+      "Permission for secondary development, feature adjustments, and business workflow changes",
+      "Permission to modify logo, product name, and front-end brand messaging",
+      "Support for independent deployment, operation, and commercialization",
+      "Permanent license",
+      "Includes delivery of standard follow-up version updates"
+    ],
+    "plan1Excluded": [
+      "On-site or remote engineering labor such as implementation, deployment, or model integration on your behalf",
+      "Custom feature development and special implementation services",
+      "Third-party infrastructure fees and model usage fees"
+    ],
+    "plan1Notes": [
+      "If engineering services are needed, they are quoted separately based on confirmed effort",
+      "Later updates provide standard release packages or source updates and do not include merge services for custom partner branches",
+      "Training, dedicated technical support, or SLAs can be scoped and priced separately"
+    ],
+    "plan2Included": [
+      "Modification of logo, product name, and basic brand presentation information",
+      "White-label operation within the current product capability scope",
+      "Use of our model relay service for business execution",
+      "Partners may define their own external pricing on top of our settlement rules",
+      "Permission to market and serve customers under your own brand"
+    ],
+    "plan2Excluded": [
+      "Source code delivery",
+      "Source-level secondary development rights",
+      "Independent deployment or authorization to operate without our model relay",
+      "Private gateway replacement and deep custom development"
+    ],
+    "plan2Notes": [
+      "If source access, private deployment, or deep customization is needed later, you can upgrade to the source license or request a separate quote",
+      "Model settlement, quotas, available model scope, and service boundaries are subject to a separate business agreement"
+    ]
+  },
+  "settingsModal": {
+    "title": "Settings",
+    "description": "Manage model settings, the asset library, and data import/export.",
+    "languageTitle": "Interface language",
+    "languageDescription": "Switch between Chinese and English.",
+    "modelConfigTitle": "Model settings",
+    "modelConfigDescription": "Manage models and API settings",
+    "assetLibraryTitle": "Asset library",
+    "assetLibraryDescription": "Browse and reuse character and scene assets",
+    "exportTitle": "Export data",
+    "exportDescription": "Export a backup of all projects and the asset library",
+    "importTitle": "Import data",
+    "importDescription": "Import a backup of all projects and the asset library",
+    "storage": {
+      "title": "Local storage health",
+      "unknownSize": "Unknown",
+      "bannerWarning": "Local storage usage is high. Back up soon",
+      "summaryChecking": "Checking the local space available on this device...",
+      "summaryUnsupported": "This browser cannot currently read local storage quota details. Keep exporting backups regularly.",
+      "summaryUsage": "Currently using {{usage}} / {{quota}} locally, with about {{available}} available.",
+      "policyChecking": "This section helps you judge whether you should back up soon.",
+      "policyNotPersistent": "The browser has not marked this local data for long-term retention yet. If the device runs low on space, cleanup risk is higher.",
+      "policyPersistent": "The browser is more likely to retain this local data, but important projects should still be backed up regularly.",
+      "policyUnknown": "The browser's retention status is currently unclear. Treat exported backups as the default safety measure.",
+      "usageRatioHint": "Current space usage is about {{value}}%. If your projects will keep growing, export a backup ahead of time.",
+      "recommendation": "Recommendation: if you use this device long term, install the desktop app and export backups regularly.",
+      "refreshChecking": "Checking...",
+      "refresh": "Refresh status",
+      "persistEnabled": "Persistent storage enabled",
+      "persistRequesting": "Requesting...",
+      "persistRequest": "Request persistent storage",
+      "exporting": "Exporting...",
+      "exportNow": "Export backup now",
+      "alertEnabledTitle": "Persistent storage enabled",
+      "alertUnavailableTitle": "Persistent storage unavailable",
+      "alertDeniedTitle": "Persistent storage not approved",
+      "alertUnsupported": "This browser or runtime does not support site persistent storage requests. Keep relying on regular backup exports.",
+      "alertGranted": "Site persistent storage is enabled. Even so, you should still keep periodic backups.",
+      "alertDeniedIntro": "A site persistent storage request was attempted, but the browser did not approve it.",
+      "alertDeniedSecureContext": "The current environment already meets the secure-context requirement. HTTPS is necessary, but it is not a guarantee.",
+      "alertDeniedInsecureContext": "The current environment is not a secure context, so browsers usually will not grant persistent storage.",
+      "alertDeniedFactors": "Browsers also decide based on site usage frequency, install state, storage policy, and disk pressure.",
+      "alertDeniedNotError": "This is not an API failure. The browser still considers this site ordinary storage that can be reclaimed.",
+      "alertDeniedBackup": "Export a backup as soon as possible and treat backups as the real safety net.",
+      "alertRequestFailed": "Failed to request persistent storage: {{message}}",
+      "status": {
+        "checking": "Checking",
+        "unsupported": "Unavailable",
+        "critical": "High risk",
+        "warning": "Elevated",
+        "normal": "Healthy"
+      }
+    },
+    "pwa": {
+      "title": "Install desktop app",
+      "summaryInstalled": "This app is already installed as a desktop app, so you can open it directly like standalone software.",
+      "summaryReady": "The browser is ready to install it right now, so you can add it to the desktop or app list.",
+      "summaryManual": "If you plan to use this device long term, install it manually from the browser menu to the desktop or home screen.",
+      "noteSecure": "After installing the desktop app, local usage is usually more stable, but exported backups are still recommended.",
+      "noteInsecure": "The current environment is not a secure context, so browsers usually will not treat it as an installable PWA.",
+      "buttonInstalled": "Installed",
+      "buttonInstallNow": "Install app now",
+      "buttonViewHelp": "View install guide",
+      "alertStartedTitle": "Installation started",
+      "alertStartedMessage": "The browser has started installing BigBanana AI Director. After installation, it will run in a standalone window.",
+      "alertDismissedTitle": "Installation cancelled",
+      "alertDismissedMessage": "You cancelled this installation. After using the same domain steadily for a while, you can try again later.",
+      "alertUnavailableTitle": "Direct install unavailable right now",
+      "alertUnavailableIntro": "The current browser has not exposed a direct install prompt to this page yet.",
+      "alertUnavailableRetry": "Keep using the same domain normally for a while, then come back and try again.",
+      "alertUnavailableDesktop": "On desktop Chrome / Edge, you can also install it manually from the browser menu.",
+      "helpTitle": "PWA installation guide",
+      "helpIntro": "If there is no direct install button yet, you can install it manually as follows:",
+      "helpDesktop": "Chrome / Edge (desktop): use the install icon on the right side of the address bar, or Browser menu -> Install BigBanana AI Director.",
+      "helpAndroid": "Android Chrome: Browser menu -> Install app / Add to Home screen.",
+      "helpIos": "iPhone / iPad Safari: Share -> Add to Home Screen.",
+      "helpOutro": "After installation as a PWA, it behaves more like a long-term app and is less likely to be reclaimed as an ordinary site, but it still cannot replace exported backups.",
+      "status": {
+        "installed": "Installed",
+        "available": "Installable",
+        "manual": "Manual install"
+      }
+    },
+    "backup": {
+      "invalidFileType": "Please choose a .json or .zip backup file.",
+      "exportSuccess": "Export completed and the backup file has been downloaded.",
+      "exportError": "Export failed: {{message}}",
+      "importConfirmTitle": "High-risk import confirmation",
+      "importConfirmIntro": "This is a high-risk data import that will write {{projectCount}} projects and {{assetCount}} assets into IndexedDB.",
+      "importConfirmModeTitle": "Import mode is merge:",
+      "importConfirmKeep": "- Non-conflicting data will be kept and imported.",
+      "importConfirmOverwrite": "- If IDs conflict, existing data with the same IDs will be overwritten.",
+      "importConfirmFooter": "Import will continue only after you explicitly confirm.",
+      "importConfirmConfirmText": "Continue import",
+      "importConfirmCancelText": "Cancel",
+      "importSuccess": "Import completed: {{projects}} projects, {{assets}} assets.",
+      "importError": "Import failed: {{message}}"
+    }
+  },
+  "libraryModal": {
+    "title": "Asset library",
+    "description": "Add characters and scenes into the shared library from projects and reuse them across projects.",
+    "searchPlaceholder": "Search asset name...",
+    "allProjects": "All projects",
+    "empty": "No assets yet. Add them to the asset library from Characters and Scenes inside a project.",
+    "unknownProject": "Unknown project",
+    "useInProject": "Use in a project",
+    "delete": "Delete"
+  },
+  "assetPicker": {
+    "title": "Choose a project",
+    "description": "Import asset “{{name}}” into one of the following projects",
+    "empty": "No projects available",
+    "lastModified": "Last modified: {{date}}"
+  },
+  "time": {
+    "justNow": "Updated just now",
+    "minutesAgo": "Updated {{count}} minutes ago",
+    "hoursAgo": "Updated {{count}} hours ago",
+    "daysAgo": "Updated {{count}} days ago",
+    "updatedOn": "Updated on {{date}}"
+  },
+  "alerts": {
+    "deleteProjectFailed": "Failed to delete project: {{message}}",
+    "deleteAssetConfirm": "Remove this asset from the library?",
+    "deleteAssetFailed": "Failed to delete asset: {{message}}",
+    "deleteAssetTitle": "Asset library delete confirmation",
+    "deleteAssetMessage": "Remove “{{name}}” from the asset library?\n\nIt will be removed from the shared library and future projects will no longer be able to reuse it from there.\nCopies that were already imported into projects will not be deleted automatically.",
+    "deleteProjectTitle": "High-risk delete confirmation",
+    "deleteProjectMessage": "Permanently delete project “{{name}}”?\n\nThis will permanently remove the following data from IndexedDB:\n- {{seriesCount}} series\n- {{episodeCount}} episodes\n- {{assetCount}} project assets\n\nThis action cannot be undone.",
+    "deleteProjectPreviewFailed": "Failed to load the project summary for deletion. Please try again later.",
+    "assetImported": "Asset “{{assetName}}” was imported into project “{{projectName}}”",
+    "assetImportFailed": "Failed to import asset: {{message}}"
+  },
+  "defaults": {
+    "newProjectWithTimestamp": "New Project {{date}} {{time}}",
+    "untitledProject": "Untitled project",
+    "unknownError": "Unknown error",
+    "firstSeason": "Season 1",
+    "episodeOne": "Episode 1",
+    "episodeNumber": "Episode {{count}}"
+  }
+}

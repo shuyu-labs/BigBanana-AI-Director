@@ -1,0 +1,57 @@
+{
+  "badge": "Confirmation required before first use",
+  "title": "Creator Service Agreement",
+  "description": "This agreement applies to individual creators such as independent comic artists, self-media creators, and personal IP operators. Please read and agree before entering the platform for the first time.",
+  "warning": "You can continue using the platform only after reading and checking the agreement. If you do not agree, please stop accessing or using the related services.",
+  "checkboxTitle": "I have read and agree to the Creator Service Agreement",
+  "checkboxHint": "Platform features stay unavailable until this is checked.",
+  "confirm": "Confirm and start using",
+  "sections": [
+    {
+      "title": "1. Scope and eligible users",
+      "paragraphs": [
+        "This agreement applies to individual creators such as independent comic artists, self-media creators, and personal IP operators.",
+        "The platform provides tooling for project planning, visual development, shot breakdown, material organization, generation collaboration, and delivery assistance."
+      ]
+    },
+    {
+      "title": "2. Usage rules",
+      "bullets": [
+        "You must ensure that any text, images, audio, video, character settings, and other submitted materials have lawful sources and usage rights.",
+        "The platform must not be used for illegal activity, infringement, fraud, sexual content, violence, hate, deceptive promotion, or similar harmful content creation and distribution.",
+        "You must not interfere with platform stability through technical means or bypass pricing, permission, or security restrictions."
+      ]
+    },
+    {
+      "title": "3. Fees and billing notes",
+      "bullets": [
+        "Some platform capabilities may consume model calls, rendering, storage, or third-party generation resources. Refer to the actual page and call results for specifics.",
+        "If memberships, credits, compute packages, or other paid capabilities are involved, review the related explanation before placing an order or calling the feature.",
+        "Unless the platform explicitly states otherwise, resource consumption caused by user-initiated generation, export, or rendering actions is generally irreversible once executed."
+      ]
+    },
+    {
+      "title": "4. Intellectual property and content responsibility",
+      "bullets": [
+        "Users bear full responsibility for content they provide, upload, or are otherwise authorized to use.",
+        "Subject to applicable law and any separate platform rule, users retain corresponding rights to their project outputs, while the platform processes content only as needed to provide the service.",
+        "If user content triggers third-party complaints, infringement disputes, or regulatory risks, the user must bear the related responsibility and cooperate with platform handling."
+      ]
+    },
+    {
+      "title": "5. Notes on AI-generated content",
+      "bullets": [
+        "AI-generated output may include factual errors, unstable style, repeated content, or unexpected results. Users should review it before publishing or commercial use.",
+        "When dealing with portraits, brands, real-world events, medical, legal, financial, or minor-related scenarios, users should apply additional review and compliance judgment.",
+        "For safety, compliance, and service stability reasons, the platform may limit, block, or manually review some generation requests."
+      ]
+    },
+    {
+      "title": "6. Effective date and updates",
+      "paragraphs": [
+        "Before first use, users must read and check agreement to this document before continuing on the platform.",
+        "The platform may update the agreement according to product capabilities, legal requirements, or operational needs, and will notify users through page notices, dialogs, or other reasonable means."
+      ]
+    }
+  ]
+}

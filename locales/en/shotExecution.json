@@ -1,0 +1,871 @@
+{
+  "shotCard": {
+    "more": "More actions for {{number}}",
+    "quality": {
+      "pass": "Pass",
+      "warning": "Needs polish",
+      "fail": "High risk"
+    },
+    "readiness": "Readiness {{score}}",
+    "deleteTitle": "Delete shot",
+    "previewAlt": "Shot {{index}}",
+    "videoGenerated": "Video ready",
+    "pendingVideo": "Video pending",
+    "clickToEdit": "Click to edit",
+    "nextStep": "Next: generate video",
+    "recommendedNextStep": "Recommended next step: generate video"
+  },
+  "status": {
+    "task": {
+      "start": "Start frame",
+      "end": "End frame",
+      "grid": "Storyboard grid",
+      "video": "Video",
+      "dubbing": "Audio"
+    },
+    "failure": {
+      "start": "Start frame failed",
+      "end": "End frame failed",
+      "grid": "Storyboard grid failed",
+      "video": "Video failed",
+      "dubbing": "Dubbing failed"
+    },
+    "running": "Generating: {{task}}",
+    "queued": "Queued",
+    "locked": "Locked",
+    "review": "Awaiting review",
+    "gridReady": "Grid ready",
+    "frameReady": "Start frame ready",
+    "noGrid": "Missing grid image",
+    "noFrame": "Missing start frame",
+    "previous": "Previous version kept: {{task}}",
+    "details": "See reason",
+    "unknown": "No failure reason was recorded. Check the inputs, model settings and provider task history before retrying.",
+    "retryCost": "Retrying sends a new request and may incur a new charge. Existing media will be kept if it fails. Check that the provider is not still processing the previous request.",
+    "mayCharge": "Retries may incur charges",
+    "retryOptions": "Review before retry",
+    "frameSetup": "Set up picture",
+    "videoSetup": "Check video inputs"
+  },
+  "dubbing": {
+    "sectionTitle": "Dubbing",
+    "readyStatus": "READY",
+    "modes": {
+      "narration": "Narration",
+      "dialogue": "Dialogue"
+    },
+    "selectModel": "Select dubbing model",
+    "modelSummary": "Default voice {{voice}} · Output {{format}}",
+    "enableModelFirst": "Enable a dubbing model in model settings first",
+    "selectVoice": "Select voice",
+    "voiceId": "Voice ID",
+    "voiceSummary": "Current voice {{voice}} · It will override the model default during generation",
+    "customVoiceHelp": "For non-GPT Audio models, enter a provider-supported voice name",
+    "textLabel": "Dubbing text",
+    "useSuggestedText": "Use suggested text",
+    "placeholders": {
+      "dialogue": "Enter dialogue text",
+      "narration": "Enter narration text"
+    },
+    "generating": "Generating...",
+    "generate": "Generate dubbing",
+    "clearTitle": "Clear current dubbing",
+    "generatedHelp": "Dubbing is ready. You can preview it here and include it in export later.",
+    "voiceSource": {
+      "character": "Character: {{character}}",
+      "episodeDefault": "Episode narration default",
+      "modelDefault": "Model default voice",
+      "manual": "Manual override",
+      "inheritedHint": " (inherited: {{inherited}})"
+    },
+    "resetToInherited": "Reset to inherited",
+    "batch": {
+      "title": "Batch dubbing",
+      "subtitle": "Dub the whole episode; retry failed items individually",
+      "scopeLabel": "Scope",
+      "scopeMissing": "Missing & failed only",
+      "scopeAll": "Regenerate all",
+      "overwriteTitle": "Confirm regeneration",
+      "overwriteHint": "Generate {{total}} voice clips, replacing {{count}} existing recordings. You may be charged again.",
+      "confirmRegenerate": "Confirm regeneration",
+      "bindVoice": "Set voice for {{name}}",
+      "source": { "dubbing": "Dubbing script", "dialogue": "Shot dialogue", "narration": "Action description" },
+      "willProcess": "{{count}} to process · {{skipped}} skipped (no text)",
+      "sharedDefault": "Multiple speakers or unidentified lines use the same default voice: {{voices}}. Assign voices before generating to distinguish them.",
+      "sharedLabel": "Shared default",
+      "unknownSpeaker": "Unidentified speaker",
+      "lineCount": "{{count}} lines",
+      "previewExisting": "Play existing audio for {{name}}",
+      "previewLocal": "Read {{name}}’s line locally",
+      "localHint": "Timing sample only, not the model voice",
+      "noLocalVoice": "No matching offline voice on this device",
+      "estimatedDuration": "Estimated {{seconds}} s",
+      "actualDuration": "Audio {{seconds}} s",
+      "planned": "Shot length {{seconds}} s",
+      "overrun": "Over time",
+      "columns": {
+        "shot": "Shot",
+        "mode": "Mode",
+        "text": "Text",
+        "voice": "Voice",
+        "status": "Status"
+      },
+      "modeDialogue": "Dialogue",
+      "modeNarration": "Narration",
+      "statusPending": "Not generated",
+      "statusRunning": "Generating",
+      "statusCompleted": "Done",
+      "statusFailed": "Failed",
+      "statusNoText": "Skipped: no text",
+      "voiceUnbound": "No voice bound, using default",
+      "start": "Start batch dubbing",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop",
+      "retryFailed": "Retry failed",
+      "progress": "Progress {{done}}/{{total}}",
+      "summaryMessage": "Finished: {{success}} succeeded, {{failed}} failed",
+      "interruptedError": "Interrupted by page reload. Please retry.",
+      "runningHint": "Generating sequentially; keep this page open",
+      "pausedHint": "Paused, {{count}} remaining",
+      "idleHint": "Previews are free. Generating or retrying may incur charges.",
+      "retryItem": "Retry"
+    },
+    "voiceFallbackHint": "Model switched; voice reset to this model's default"
+  },
+  "editModal": {
+    "defaultPlaceholder": "Enter content...",
+    "defaultInstructionPlaceholder": "Optional: describe how you want AI to adjust or strengthen it, such as pacing, mood, or action focus",
+    "aiGenerating": "AI is generating action suggestions...",
+    "aiGenerate": "Generate action suggestions with AI",
+    "instructionLabel": "User revision request (optional)",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "imagePreview": {
+    "title": "Image preview",
+    "fallbackAlt": "Preview image",
+    "clickAnywhereClose": "Click anywhere to close"
+  },
+  "sceneContext": {
+    "sectionTitle": "Scene context",
+    "unassignedScene": "No scene assigned",
+    "unsetTime": "Time not set",
+    "baseLook": "Base look",
+    "costume": "Outfit: {{name}}",
+    "removeCharacterTitle": "Remove character",
+    "addCharacterOption": "+ Add character to this shot",
+    "propsTitle": "Props",
+    "removePropTitle": "Remove prop",
+    "addPropOption": "+ Add prop to this shot",
+    "mergedReferencesTitle": "Auto-merged references",
+    "mergedReferenceLimitHint": "This preview reserves one system slot under the strictest 5-image limit so templates or continuity references can still be added later.",
+    "mergedTypes": {
+      "character": "Character panorama reference",
+      "prop": "Prop panorama reference",
+      "turnaround": "Storyboard merge reference"
+    },
+    "mergedDefaultTitle": "Merged reference",
+    "mergedClickHint": "Click to preview the merged reference image",
+    "mergedNotNeeded": "This shot does not currently need merged references. The system will use the original references directly."
+  },
+  "keyframe": {
+    "sectionTitle": "Visual production",
+    "aiEnhancement": "AI prompt enhancement",
+    "aiEnhancementOn": "Disable AI enhancement and generate quickly with the base prompt",
+    "aiEnhancementOff": "Enable AI enhancement to expand prompts into fuller shot descriptions",
+    "optimizeBothTitle": "Optimize start and end frame prompts with AI in one pass",
+    "optimizing": "Optimizing...",
+    "optimizeBoth": "Optimize both frames",
+    "startFrame": "Start frame",
+    "endFrame": "End frame",
+    "endFrameOptional": "End frame (optional)",
+    "optimizePromptTitle": "Optimize {{label}} prompt with AI",
+    "editPromptTitle": "Edit {{label}} prompt",
+    "deleteEndFrameTitle": "Delete the current end frame and move it to history",
+    "preview": "Click to preview",
+    "generating": "Generating...",
+    "regenerating": "Regenerating...",
+    "failed": "Generation failed",
+    "retry": "Retry",
+    "notGenerated": "Not generated",
+    "regenerate": "Regenerate",
+    "generate": "Generate",
+    "upload": "Upload",
+    "history": "History",
+    "versions": "{{count}} versions",
+    "viewLargeImage": "View large image",
+    "use": "Use",
+    "noHistory": "No history yet",
+    "copyPreviousEnd": "Copy previous shot end frame",
+    "copyNextStart": "Copy next shot start frame"
+  },
+  "workbench": {
+    "tabs": {
+      "picture": "Picture",
+      "action": "Action",
+      "sound": "Sound",
+      "review": "Review"
+    },
+    "preview": "Preview media",
+    "manual": {
+      "title": "Manual review",
+      "check": "Play the video and check picture, motion, audio and continuity. Technical checks cannot replace a review.",
+      "locked": "Approved. Unlock to edit, regenerate or delete this shot in Shot production.",
+      "noVideo": "Finish generating the video before approving this shot.",
+      "lock": "Approve and lock",
+      "unlock": "Unlock shot"
+    },
+    "header": {
+      "title": "Shot details",
+      "grid": "Back to grid",
+      "previous": "Previous shot",
+      "next": "Next shot",
+      "prompts": "Shot prompts",
+      "expandTitle": "Hide shot list and enlarge picture",
+      "collapseTitle": "Show shot list"
+    },
+    "keyframeMode": {
+      "startEnd": "Start / end frames",
+      "startFrameRefs": "Start frame / refs",
+      "keyframe": "Keyframe"
+    },
+    "keyframe": {
+      "optionalEndHint": "The end frame is optional. If you do not provide one, video generation will fall back to start-frame mode; adding an end frame gives you stronger control over the ending and transition."
+    },
+    "generateBlock": {
+      "needGrid": "Generate a storyboard grid first, then return to create the video.",
+      "recreateSingleStartFrame": "The current start frame is still a full storyboard-grid image. {{keyframeModeLabel}} mode needs a single start frame, so the full grid cannot be used directly for video generation. Switch to storyboard-grid mode or regenerate a single start frame first.",
+      "needStartFrame": "Generate a start frame first, then return to create the video."
+    },
+    "keyframeSubtitle": {
+      "gridMode": "Storyboard grid and start/end frames are mutually exclusive. Grid mode is active now.",
+      "endOptional": "Start with the start frame. The end frame is optional and the video will fall back to start-frame mode if it is missing.",
+      "supportsRefs": "Prepare a single start frame first. Character, scene, and prop references will also be included during video generation.",
+      "default": "Once the start frame is ready, you can move on to video generation."
+    },
+    "referenceMessages": {
+      "directRefs": "This shot does not exceed the reference-image limit, so the system will use the original references directly.",
+      "mergePreviewFailed": "Merged reference preview generation failed. The actual generation flow will still try to compress references automatically."
+    },
+    "quality": {
+      "grade": {
+        "pass": "Pass",
+        "warning": "Needs polish",
+        "fail": "High risk"
+      },
+      "sourceLabels": {
+        "v1": "Rule-based readiness V1",
+        "v2": "AI readiness V2"
+      },
+      "checkLabels": {
+        "promptReadiness": "Prompt completeness",
+        "assetBinding": "Asset binding",
+        "referenceReadiness": "Reference coverage",
+        "keyframeExecution": "Keyframe readiness",
+        "videoExecution": "Video-stage status",
+        "continuityRisk": "Continuity risk"
+      },
+      "advice": {
+        "promptReadiness": "Complete start-frame, end-frame, and video prompts first to avoid ambiguous execution.",
+        "assetBinding": "Confirm that the scene, characters, and props are correctly bound to this shot.",
+        "referenceReadiness": "Add character, scene, or prop references to improve constraints and stylistic consistency.",
+        "keyframeExecution": "Finish keyframe generation before moving into video generation.",
+        "videoExecution": "If the shot is already in the video stage, verify generation status and playback results. Not starting yet will not automatically lower readiness.",
+        "continuityRisk": "Add start/end anchors to keep continuity across shots."
+      },
+      "summary": {
+        "ready": "This shot is ready to move forward. Core readiness checks are already passing.",
+        "fail": "High delivery risk: {{items}}",
+        "warning": "Recommended fixes before delivery: {{items}}",
+        "minor": "Minor readiness issues remain: {{items}}"
+      },
+      "badge": "Readiness {{score}}",
+      "reassessTitle": "Re-evaluate this shot's delivery readiness with AI",
+      "reassessing": "Reassessing...",
+      "reassess": "AI reassess",
+      "nextSuggestion": "Next suggestion: {{hint}}",
+      "source": "Source: {{source}} · Evaluated: {{time}}",
+      "note": "This score measures whether the shot can be produced reliably, not its creative quality. The scoring changes by stage: video checks are hidden early on and are added only after the shot enters video generation. Click the ? on the right side of each item for details.",
+      "viewBasis": "View scoring basis",
+      "noBasis": "No scoring details yet."
+    },
+    "steps": {
+      "context": "1 Asset binding",
+      "narrative": "2 Action & dialogue",
+      "storyboardGrid": "3 Storyboard grid",
+      "keyframe": "3 Keyframes",
+      "video": "4 Video"
+    },
+    "flow": {
+      "title": "Flow progress",
+      "completed": "{{completed}}/{{total}} done"
+    },
+    "recommendations": {
+      "preferGrid": "The current model recommends storyboard-grid input.",
+      "supportsRefs": "The current model supports either a single start frame or a storyboard grid, and will include multiple references during video generation.",
+      "supportsGridAndEndpoints": "The current model supports storyboard grids as well as start/end frames.",
+      "flexibleInput": "Choose the input mode that best fits this shot."
+    },
+    "primaryAction": {
+      "completeNarrative": {
+        "label": "Next: complete action and dialogue",
+        "hint": "Keyframes and storyboard grids depend on the shot description, so complete the narrative first."
+      },
+      "generateGrid": {
+        "label": "Next: generate storyboard grid",
+        "hint": "Generate {{gridLabel}} first, then continue to video generation."
+      },
+      "generateStartFrame": {
+        "label": "Next: generate start frame",
+        "hint": "Generate the start frame first to establish the visual anchor for this shot."
+      },
+      "generateOptionalEndFrame": {
+        "label": "Optional: generate end frame",
+        "hint": "An end frame gives you stronger control over endings and transitions, but the video can still render with only the start frame."
+      },
+      "generateVideo": {
+        "generatingLabel": "This shot's video is generating...",
+        "generatingHint": "The current shot is already generating video. Please wait.",
+        "label": "Next: pick a model and generate video",
+        "hint": "Open the video section, choose a model, then click the generate button."
+      },
+      "reassess": {
+        "generatingLabel": "AI is reassessing...",
+        "label": "Next: AI reassess",
+        "hint": "The video is done. Run one final delivery-readiness assessment."
+      }
+    },
+    "sections": {
+      "quality": {
+        "title": "Technical readiness and scoring",
+        "subtitleWithVideo": "Checks are shown for the current stage, including video-stage validation.",
+        "subtitleWithoutVideo": "Checks are shown for the current stage. Video-stage validation is not counted yet.",
+        "noAssessment": "This shot does not have a delivery-readiness assessment yet."
+      },
+      "context": {
+        "title": "Asset context",
+        "subtitle": "Confirm scene, character, and prop bindings first.",
+        "noScriptData": "No script asset data is available."
+      },
+      "narrative": {
+        "title": "Action and dialogue",
+        "subtitle": "Define the narrative first, then move into framing and keyframes.",
+        "panelTitle": "Narrative",
+        "generateAiActionTitle": "Generate action suggestions with AI",
+        "editActionTitle": "Edit action text",
+        "editDialogueTitle": "Edit dialogue",
+        "noAction": "No action description yet.",
+        "noDialogue": "No dialogue yet. Click the speech-bubble icon above to add some."
+      },
+      "keyframe": {
+        "titleGrid": "Storyboard grid",
+        "titleKeyframe": "Keyframe production"
+      },
+      "video": {
+        "title": "Video generation",
+        "subtitle": "Check the inputs before submitting."
+      },
+      "dubbing": {
+        "title": "Dubbing generation",
+        "subtitle": "Generate narration or dialogue audio for this shot."
+      },
+      "advanced": {
+        "title": "Split shot",
+        "subtitle": "Break this shot into multiple consecutive shots"
+      }
+    },
+    "grid": {
+      "layouts": {
+        "4": "4-panel grid",
+        "6": "6-panel grid",
+        "9": "9-panel grid"
+      },
+      "modeTitle": "Shot input mode (choose 1)",
+      "storyboardMode": "Storyboard grid",
+      "keyframeMode": "Keyframes",
+      "actualMode": "Actual input: {{mode}}",
+      "exclusiveHint": "Storyboard-grid mode and keyframe mode are mutually exclusive. Once grid mode is enabled, the video flow will automatically ignore end-frame input.",
+      "defaultHint": "Small optimization: 8-second shots default to a 6-panel grid to reduce cut frequency.",
+      "generatingDescriptions": "Generating storyboard descriptions...",
+      "generatingImage": "Generating {{gridLabel}} image...",
+      "viewGrid": "View {{gridLabel}}",
+      "confirmGrid": "Confirm {{gridLabel}}",
+      "generateGrid": "Generate {{gridLabel}}",
+      "currentExisting": "A {{existingGridLabel}} result already exists. Clicking above will regenerate it as {{nextGridLabel}}.",
+      "historyCount": "{{count}} history versions",
+      "previewAlt": "{{gridLabel}} preview",
+      "clickView": "Click to view and choose a panel"
+    },
+    "advanced": {
+      "splitCountTitle": "Split count",
+      "splitCountHint": "Supports {{min}}-{{max}} shots. Use 2-3 for simple scenes and 4-5 for complex ones.",
+      "target": "Target",
+      "countUnit": "shots",
+      "shotCount": "{{count}} shots",
+      "splitting": "Splitting...",
+      "splitAction": "Split into {{count}} shots with AI"
+    }
+  },
+  "video": {
+    "currentProvider": "current provider",
+    "currentModel": "current model",
+    "seconds": "{{count}}s",
+    "expensiveModel": {
+      "message": "You selected “{{model}}”. {{message}}"
+    },
+    "header": {
+      "title": "Generate video",
+      "editPromptTitle": "Preview or edit the video prompt"
+    },
+    "status": {
+      "generated": "Video ready",
+      "notGenerated": "No video yet"
+    },
+    "helper": {
+      "needStartFrame": "Go back and generate a start frame first. Once that is ready, you can create the video here.",
+      "hasVideo": "This shot already has a video. You can preview it directly or adjust the model and regenerate.",
+      "ready": "The start frame is ready. Pick a video model, then use the button below to generate this shot's video."
+    },
+    "model": {
+      "selectLabel": "Choose video model",
+      "selectAria": "Choose video model",
+      "selectButton": "Choose video model",
+      "listAria": "Video model list",
+      "genericModel": "model",
+      "mode": {
+        "async": "Async",
+        "sync": "Sync"
+      },
+      "source": {
+        "directVidu": "Direct Vidu",
+        "builtinAntsk": "Built-in AntSK",
+        "builtinProvider": "Built-in {{provider}}",
+        "customProvider": "Custom {{provider}}"
+      },
+      "recommendedMode": {
+        "omni": "Opening image + references",
+        "gridOrStart": "Storyboard grid / first frame",
+        "startFrameRefs": "Start frame / refs",
+        "gridOrStartEnd": "Grid / start-end",
+        "startOrStartEnd": "Start / start-end",
+        "recommendGrid": "Storyboard grid recommended",
+        "startFrame": "Start frame",
+        "byShot": "Choose by shot"
+      },
+      "matchingCustom": "A built-in model is selected. If you want your own configured integration for the same upstream model, choose ID: {{id}}",
+      "summary": {
+        "async": "Supports {{aspectRatios}} with optional {{durations}}s durations",
+        "sync": "Sync mode, supports {{aspectRatios}}"
+      },
+      "unsupportedProjectRatio": "The current project ratio {{aspectRatio}} is not supported by this model. Changing models will not update the project ratio automatically, so switch the project ratio manually if needed."
+    },
+    "priceHint": "Price note: {{hint}}",
+    "apiKey": {
+      "global": "Uses the default key on this device. Changing it affects all projects that use it. Returning here never submits a job automatically.",
+      "dedicated": "Uses only a model-specific or {{provider}} key, not this device’s default key.",
+      "order": "Uses the model key first, then the {{provider}} key, then the default key on this device. These settings apply across projects.",
+      "requiredTitle": "This model requires a dedicated {{provider}} API key",
+      "requiredDetail": "No key was found for this model or the {{provider}} provider. This model will not use the global AntSK key, so configure it in model settings first.",
+      "footer": "Configure a {{provider}} API key first (model key or {{provider}} provider key)"
+    },
+    "capabilities": {
+      "title": "Model capability card",
+      "durationFixed": "Fixed at {{seconds}}s",
+      "durationSelectable": "{{durations}}s available",
+      "inputModeReference": "Start frame + refs (up to {{count}} total inputs)",
+      "inputModeStartOrStartEnd": "Start frame or start/end frames",
+      "inputModeViduQ3": "1 image / 2 start-end frames / 3-{{count}} references",
+      "inputModeOmni": "Opening image + scene/character/prop references (up to {{count}} total)",
+      "workflowOmni": "Always use reference mode; the opening image guides composition. No end frame is sent.",
+      "endFrameViduQ3": "Start/end mode only with two images",
+      "inputModeSingle": "Single-image input",
+      "referenceSupported": "Supported (up to {{count}} total inputs including the start frame)",
+      "supported": "Supported",
+      "unsupported": "Unsupported",
+      "workflowReference": "Start frame + scene/character/prop references",
+      "workflowGridThenStartEnd": "Prefer storyboard grid, then start/end frames",
+      "workflowGridThenStart": "Prefer storyboard grid, then a start frame",
+      "workflowStartEndThenStart": "Prefer start/end frames; simple shots can use only a start frame",
+      "workflowStartOnly": "Prefer a start frame",
+      "labels": {
+        "inputMode": "Input mode",
+        "endFrame": "End frame",
+        "referenceImages": "Reference images",
+        "duration": "Duration",
+        "aspectRatio": "Aspect ratio",
+        "workflow": "Workflow suggestion"
+      },
+      "ignoreEndFrame": "This model does not support an end frame. It will not be sent."
+    },
+    "plan": {
+      "send": "Sending: {{inputs}} · {{ratio}} · {{duration}} s",
+      "ignored": "Ignored: {{items}}",
+      "start": "1 start frame",
+      "grid": "1 full grid image",
+      "end": "1 end frame",
+      "endReference": "1 end frame as a reference",
+      "references": "References: {{count}}",
+      "alternateStart": "single start frame (grid mode)",
+      "alternateGrid": "grid (keyframe mode)",
+      "gridEnd": "end frame (grid mode)",
+      "modelEnd": "end frame (unsupported)",
+      "noReferences": "references: {{count}} (unsupported)",
+      "duplicates": "references: {{count}} (duplicates of frames)",
+      "limit": "references: {{count}} (over model limit)",
+      "composites": "The reference count includes the results of merging images.",
+      "q3Pair": "Vidu Q3 treats a pair of images as start and end frames. Add another distinct reference or remove the single reference.",
+      "preparing": "Checking inputs…",
+      "unavailable": "Model {{model}} is unavailable. Enable it or select another model.",
+      "failed": "Could not prepare references. Check the media before retrying."
+    },
+    "quality": {
+      "label": "Quality",
+      "standard": "Standard"
+    },
+    "settingsTitle": "Video settings",
+    "preview": {
+      "loadingTitle": "Loading video",
+      "unavailableTitle": "Video unavailable",
+      "loadingDetail": "Resolving the current video reference...",
+      "unavailableDetail": "A video record still exists for this shot, but the file can no longer be read. Common causes include switching browser/domain, clearing site data, or an expired external video URL.",
+      "empty": "The video preview will appear here after generation finishes"
+    },
+    "downloadFailure": {
+      "title": "Automatic download failed",
+      "detail": "The automatic download failed {{attempts}} times. Copy the original video link to download it manually in your browser.",
+      "copy": "Copy video link",
+      "copied": "Copied",
+      "copyTitle": "Copy the original video download link",
+      "copyFailed": "Could not copy the link. Try again or copy it manually."
+    },
+    "history": {
+      "title": "History",
+      "versions": "{{count}} versions",
+      "noHistory": "No history yet",
+      "loading": "Loading",
+      "use": "Use"
+    },
+    "button": {
+      "retry": "Retry this video",
+      "generate": "Generate this shot video",
+      "regenerate": "Regenerate this shot video",
+      "generating": "Generating this shot video ({{aspectRatio}}, {{target}})..."
+    },
+    "blockReasons": {
+      "needStartFrame": "Generate a start frame first, then come back and click “Generate this shot video”.",
+      "providerKey": "This model requires a dedicated {{provider}} API key before it can generate.",
+      "unsupportedRatio": "The current ratio {{aspectRatio}} is not supported by {{model}}. Switch the ratio or choose another model."
+    },
+    "brokenReference": "The current video reference is no longer valid. If the button is active, you can regenerate directly. If it is still disabled, complete the missing start frame or switch input mode first.",
+    "noEndFrameHint": "No end frame detected. Video generation will automatically fall back to start-frame mode."
+  },
+  "nineGrid": {
+    "title": "Storyboard grid preview",
+    "layout": {
+      "4": "4-panel grid",
+      "6": "6-panel grid",
+      "9": "9-panel grid"
+    },
+    "common": {
+      "cancel": "Cancel",
+      "save": "Save",
+      "use": "Use"
+    },
+    "alerts": {
+      "selectPanelAsStartFrame": {
+        "message": "Using one panel as the start frame will switch this shot into single-start-frame mode instead of storyboard-grid mode. Continue?",
+        "confirm": "Crop panel"
+      }
+    },
+    "validation": {
+      "countMismatch": "Panel count mismatch: got {{current}}, expected {{expected}}.",
+      "emptyFields": "Panel {{panelNo}} has empty fields. Fill in shot size, camera angle, and description.",
+      "indexMismatch": "Panel {{panelNo}} has an invalid index (got {{current}}, expected {{expected}}). Regenerate the descriptions.",
+      "wordCount": "Panel {{panelNo}} description must be 10-30 English words (current: {{count}}).",
+      "duplicateCombo": "Duplicate view combination found: {{shotSize}}/{{cameraAngle}}. Use a different shot size or camera angle.",
+      "shotSizeVariety": "Shot-size variety is too low: only {{current}} types found, at least {{minimum}} are required.",
+      "saveEmptyFields": "Panel {{panelNo}} has empty fields. Complete them before saving.",
+      "finishEditingFirst": "Save or cancel the panel currently being edited first.",
+      "reviseInstructionRequired": "Enter revision instructions first."
+    },
+    "header": {
+      "title": "{{gridName}} preview",
+      "regenerateImageTitle": "Keep the shot descriptions and regenerate only the {{gridName}} image",
+      "regenerateImage": "Regenerate image",
+      "regenerateAllTitle": "Regenerate descriptions and image",
+      "regenerateDescriptions": "Regenerate descriptions"
+    },
+    "badges": {
+      "pending": "Pending",
+      "advanced": "Advanced"
+    },
+    "loading": {
+      "panels": {
+        "title": "Generating shot descriptions...",
+        "description": "AI is splitting the shot into {{panelCount}} different viewpoints. Please wait."
+      },
+      "image": {
+        "title": "Generating {{gridName}} image...",
+        "description": "Creating the preview image from the confirmed shot descriptions. Please wait."
+      }
+    },
+    "failed": {
+      "title": "Generation failed",
+      "imageDescription": "The {{gridName}} image failed to generate. You can confirm again or revise the descriptions and retry.",
+      "panelDescription": "Shot-description generation failed. Please try again.",
+      "retryImage": "Retry image generation"
+    },
+    "review": {
+      "title": "AI generated {{panelCount}} shot descriptions. Review them before continuing.",
+      "description": "Click any panel to edit its shot size, camera angle, and description. When everything looks right, click Confirm and generate image.",
+      "translateTitle": "Translate the English descriptions into Chinese for display only",
+      "translating": "Translating...",
+      "translate": "Translate to Chinese",
+      "showEnglish": "Show English",
+      "showChinese": "Show Chinese",
+      "noChinese": "No Chinese translation yet",
+      "reviseLabel": "AI revision request",
+      "revisePlaceholder": "For example: increase the tension, start steady then add movement, use the first 3 panels to establish the space, and make the last 3 panels more emotional.",
+      "revising": "Revising...",
+      "revise": "Revise with AI",
+      "edit": "Edit",
+      "confirmHint": "After confirming these {{panelCount}} descriptions, the system will generate a {{cols}}x{{rows}} {{gridName}} preview image from them.",
+      "later": "Review later",
+      "confirmAndGenerate": "Confirm and generate image"
+    },
+    "edit": {
+      "shotSize": "Shot size",
+      "shotSizePlaceholder": "Example: medium shot",
+      "cameraAngle": "Camera angle",
+      "cameraAnglePlaceholder": "Example: eye level",
+      "description": "Visual description"
+    },
+    "completed": {
+      "panelList": "Panel list ({{panelCount}})",
+      "historyTitle": "History",
+      "historyVersions": "{{count}} versions",
+      "historyAlt": "History version {{index}}",
+      "noHistory": "No history yet",
+      "selectedMessage": "Selected panel {{index}}: {{shotSize}} / {{cameraAngle}}",
+      "noSelectionMessage": "You can use the full {{gridName}} image as the start frame, or click one panel to crop and use that instead.",
+      "cropSelected": "Crop selected panel as start frame",
+      "useWholeImage": "Use full image as start frame"
+    },
+    "pending": {
+      "title": "Storyboard grid preview",
+      "descriptionLine1": "AI will automatically split the current shot into multiple viewpoints,",
+      "descriptionLine2": "then generate a storyboard-grid preview to help you choose the strongest composition.",
+      "start": "Start generation"
+    }
+  },
+  "page": {
+    "currentProject": "Current project",
+    "frameLabels": {
+      "start": "Start frame",
+      "end": "End frame"
+    },
+    "common": {
+      "later": "Later",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "confirm": "Confirm"
+    },
+    "errors": {
+      "moderationBlocked": "This prompt may have been blocked by moderation. Revise it and try again.",
+      "serverBusy": "The server is busy. Please try again later.",
+      "retryLater": "Please try again later.",
+      "imageGenerationFailed": "Image generation failed. Please try again later."
+    },
+    "account": {
+      "goBilling": "Go to billing",
+      "goTokens": "Create token",
+      "goAccount": "Open account center",
+      "insufficientQuotaMessage": "The current account does not have enough balance or an active subscription, so generation will fail. Go to the account center to top up or enable a subscription, then come back and continue.",
+      "missingApiKeyMessage": "No usable API key is configured. You can still edit. In Account, create a token and set it as the default key on this device for projects using default settings. Dedicated models or providers need separate keys. Return here, check the inputs and submit manually.",
+      "insufficientQuotaTitle": "Insufficient quota",
+      "setupRequiredTitle": "Account setup required before generation"
+    },
+    "quality": {
+      "sourceAi": "AI V2",
+      "sourceFallback": "Rule fallback V1",
+      "updated": "Delivery readiness updated ({{sourceLabel}}): {{score}} points",
+      "updateFailed": "AI reassessment failed: {{message}}"
+    },
+    "delete": {
+      "confirm": "Delete {{displayName}}? You can undo the latest deletion while on this page.",
+      "undo": "Undo deletion",
+      "success": "{{displayName}} was deleted"
+    },
+    "keyframe": {
+      "referenceTrimNote": ", then further reduced to {{count}} images",
+      "characterPanoramaToast": "Too many character references were detected. The system stitched {{count}} character images into one panoramic reference{{trimNote}}.",
+      "limitNoteWithContinuity": " (including the continuity reference)",
+      "referenceLimitToast": "The reference-image count {{requested}} exceeds the model limit, so it was reduced to {{effective}}{{limitNote}}.",
+      "preflightFailed": "Keyframe preflight failed:\n{{issues}}",
+      "preflightNotice": "Keyframe preflight notice:\n{{issues}}",
+      "promptAutoAdjusted": "The prompt may have triggered image moderation. The system has already filled in a safer version for you, so you can retry directly.",
+      "generateFailed": "Generation failed: {{message}}",
+      "selectImageFile": "Choose an image file first.",
+      "readFileFailed": "Failed to read the file."
+    },
+    "notifications": {
+      "frameDoneTitle": "{{frameLabel}} complete: {{shotName}}",
+      "frameDoneBody": "{{frameLabel}} image generation finished",
+      "batchStartFramesTitle": "Batch start-frame generation complete",
+      "batchStartFramesBody": "Completed {{successCount}}/{{total}} shot start frames",
+      "nineGridPanelsReadyTitle": "{{gridName}} descriptions ready: {{shotName}}",
+      "nineGridPanelsReadyBody": "Return to the page to review the descriptions and generate the grid image",
+      "nineGridImageReadyTitle": "{{gridName}} image ready: {{shotName}}",
+      "nineGridImageReadyBody": "Storyboard-grid image generation finished"
+    },
+    "endFrameDelete": {
+      "confirm": "After deleting the current end frame, you can still restore it from history. Continue?",
+      "success": "The end frame was deleted. You can restore it from history."
+    },
+    "dubbing": {
+      "clearConfirm": "Clearing the current dubbing will remove the generated audio from this shot. Continue?",
+      "clearAction": "Clear dubbing",
+      "clearSuccess": "The current dubbing was cleared.",
+      "interrupted": "Task interrupted. Generate it again.",
+      "enterDialogue": "Enter dialogue text first",
+      "enterNarration": "Enter narration text first",
+      "generateSuccess": "Dubbing generated successfully",
+      "generateFailedFallback": "Dubbing generation failed. Please try again later.",
+      "generateFailed": "Dubbing generation failed: {{message}}"
+    },
+    "videoModes": {
+      "startFrameRefs": "Start frame / refs",
+      "startEnd": "Start / end frames",
+      "keyframe": "Keyframe"
+    },
+    "video": {
+      "needStoryboardGrid": "Generate a storyboard grid first.",
+      "needStartFrame": "Generate a start frame first.",
+      "startFrameStillGrid": "The current start frame is still a full storyboard-grid image. After switching to {{keyframeModeLabel}} mode, regenerate a single start frame before generating the video.",
+      "ignoredEndFrameGrid": "The end frame is ignored in grid mode.",
+      "ignoredEndFrameModel": "{{modelName}} does not support an end frame. It has been ignored.",
+      "promptCompressed": "Video prompt compressed by {{model}}: {{original}} -> {{final}} chars",
+      "preflightFailed": "Video preflight failed:\n{{issues}}",
+      "preflightNotice": "Video preflight notice:\n{{issues}}",
+      "generateFailed": "Video generation failed: {{message}}"
+    },
+    "copyPreviousEndMissing": "The previous shot does not have an end frame yet",
+    "copyNextStartMissing": "The next shot does not have a start frame yet",
+    "batch": {
+      "confirm": {
+        "missing": "Generate {{count}} missing single start frames? Existing videos and failed tasks will not be rerun. Charges may apply.",
+        "failed": "Retry only the {{count}} failed start frames? Successful tasks and videos will not be rerun. New requests may incur charges. Previous media is kept if a retry fails.",
+        "regenerate": "Regenerate {{count}} existing single start frames? Grids, locked shots and running tasks are excluded. New requests may incur charges."
+      },
+      "confirmRegenerate": "Regenerate all shot start frames? This will overwrite the current images.",
+      "progressRegenerate": "Regenerating all start frames...",
+      "progressGenerateMissing": "Generating missing start frames in batch...",
+      "progressShot": "Generating shot {{current}}/{{total}}...",
+      "completionTitle": "Start frames are ready",
+      "completionMessage": "Completed {{successCount}}/{{total}} start frames.\n\nNext, open a shot and generate its video to bring it to life.\nRecommended starting point: {{nextShotLabel}}.",
+      "nextShotFallback": "next shot",
+      "goGenerateVideoForShot": "Generate video for {{nextShotLabel}}",
+      "goGenerateVideo": "Generate video"
+    },
+    "aiAction": {
+      "needPrompts": "Generate or edit the start-frame and end-frame prompts first so AI can better understand the scene.",
+      "failed": "AI action generation failed: {{message}}"
+    },
+    "sceneMissing": "Scene information was not found",
+    "optimize": {
+      "singleSuccess": "{{frameLabel}} prompt optimized",
+      "bothSuccess": "Start-frame and end-frame prompts optimized",
+      "failed": "AI optimization failed: {{message}}"
+    },
+    "split": {
+      "title": "AI split shot",
+      "confirmAction": "Confirm split",
+      "confirmMessage": "AI shot splitting will break the current shot into multiple sub-shots with different shot sizes and viewpoints. The original shot will be replaced by the generated sub-shot sequence. This cannot be undone, so confirm the shot content before continuing.\n\nThis run will split it into exactly {{count}} sub-shots.\n\nContinue?",
+      "successRepaired": "The shot was split into {{count}} sub-shots. Dialogue conservation did not pass, so the dialogue was automatically restored into sub-shot {{repairedIndex}}.",
+      "successWithDialogueAudit": "The shot was split into {{count}} sub-shots and dialogue conservation passed.",
+      "success": "The shot was split into {{count}} sub-shots",
+      "failed": "Split failed: {{message}}"
+    },
+    "nineGrid": {
+      "panelsGenerated": "Generated {{count}} panel descriptions. Review and edit them before generating the image.",
+      "panelGenerationFailed": "Panel-description generation failed: {{message}}",
+      "referenceLimitToast": "The reference-image count {{count}} exceeded the model limit, so it was capped at 5.",
+      "referenceTrimNote": ", then reduced further to {{count}} images",
+      "characterPanoramaToast": "Too many character references were found. The system stitched {{count}} character images into one panoramic reference{{trimNote}}.",
+      "imageGenerated": "{{gridName}} image generated successfully.",
+      "imageGenerationFailed": "Grid-image generation failed: {{message}}",
+      "historyRestored": "Restored a storyboard-grid history version",
+      "translationSuccess": "Chinese translations were generated and can now be toggled on.",
+      "translationFailedFallback": "Translation failed. Please try again later.",
+      "translationFailed": "Translation failed: {{message}}",
+      "reviseInstructionRequired": "Enter revision instructions before running the AI rewrite.",
+      "reviseSuccess": "AI revised the storyboard-grid copy based on your request. Review it before generating the image.",
+      "reviseFailedFallback": "Rewrite failed. Please try again later.",
+      "reviseFailed": "AI rewrite failed: {{message}}",
+      "panelSelectedAsStartFrame": "Set “{{shotSize}}/{{cameraAngle}}” as the start-frame viewpoint",
+      "cropFailed": "Crop failed: {{message}}",
+      "wholeGridAsStartFrame": "Set the full grid image as the start frame"
+    },
+    "emptyState": "No shots yet. Generate a shot list from your script first.",
+    "openScript": "Open script",
+    "positionMoved": "The previous shot no longer exists. Moved to the nearest shot, {{number}}.",
+    "filters": {
+      "label": "Filter shots",
+      "all": "All",
+      "failed": "Failed only",
+      "missing": "Missing start",
+      "review": "To review",
+      "empty": "No shots match this filter.",
+      "reset": "Show all shots"
+    },
+    "toolbar": {
+      "title": "Shot production",
+      "more": "More",
+      "retryStarts": "Retry failed starts ({{count}})",
+      "inspectFailure": "Inspect failure",
+      "openShot": "View shot",
+      "subtitle": "Shot Production",
+      "aspectRatio": "Ratio",
+      "aiEnhancement": "AI prompt enhancement",
+      "readiness": "Readiness {{score}}",
+      "completed": "{{count}} / {{total}} done",
+      "startFrames": "Start frames {{count}}/{{total}}",
+      "videos": "Videos {{count}}/{{total}}",
+      "regenerateAllStartFrames": "Redo existing start frames",
+      "batchGenerateStartFrames": "Generate starts ({{count}})",
+      "voiceSettings": "Voice settings",
+      "batchDubbing": "Batch dubbing"
+    },
+    "videoGuide": {
+      "title": "All start frames are ready. Next, move on to video generation.",
+      "description": "{{startCount}}/{{shotCount}} shot start frames are complete, and {{videoCount}}/{{shotCount}} videos are done. Open a shot to continue with video generation. Recommended starting point: {{shotName}}.",
+      "cta": "Set up video {{shotName}}",
+      "dismiss": "Got it"
+    },
+    "loadedShots": "Load more ({{count}} / {{total}})",
+    "videoModelChanged": "Switched video model: {{modelName}}",
+    "editModal": {
+      "titles": {
+        "action": "Edit narrative action",
+        "dialogue": "Edit dialogue",
+        "keyframe": "Edit keyframe prompt",
+        "video": "Edit video prompt"
+      },
+      "placeholders": {
+        "action": "Describe the shot action and content...",
+        "dialogue": "Enter shot dialogue (leave blank for no dialogue)...",
+        "keyframe": "Enter the keyframe prompt...",
+        "video": "Enter the video-generation prompt..."
+      }
+    }
+  },
+  "voiceSettings": {
+    "title": "Voice settings",
+    "description": "Set the episode's default audio model and narration voice. Narration shots without a bound voice use these settings.",
+    "defaultModel": "Default audio model",
+    "narrationVoice": "Narration voice",
+    "narrationVoiceHint": "Default narration voice: {{voice}}",
+    "clearNarration": "Clear narration default"
+  }
+}

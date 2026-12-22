@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI漫剧案例拆解：龙女角色从定妆到成片 - BigBanana AI Director</title>
+    <meta
+      name="description"
+      content="以「龙女」项目为例拆解 AI漫剧的完整制作过程：角色定妆与世界观先行、场景与道具资产化、九宫格预演、关键帧生成到成片交付，看一条可控的漫剧产线实际怎么运转。"
+    />
+    <meta
+      name="keywords"
+      content="AI漫剧案例,AI漫剧成品,AI漫剧制作实例,动态漫画案例,AI短剧案例,龙女AI漫剧,AI漫剧作品"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://director.tree456.com/dragon-girl-case-study.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://director.tree456.com/dragon-girl-case-study.html" />
+    <meta property="og:title" content="AI漫剧案例拆解：龙女角色从定妆到成片" />
+    <meta
+      property="og:description"
+      content="以龙女项目为例，走一遍从角色定妆、场景资产、九宫格预演到成片交付的完整制作过程。"
+    />
+    <meta property="og:image" content="https://director.tree456.com/showcase/dragon-girl-poster.jpg" />
+    <meta property="og:site_name" content="BigBanana AI Director" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI漫剧案例拆解：龙女角色从定妆到成片" />
+    <meta name="twitter:description" content="看一条可控的 AI漫剧产线怎么运转：定妆 → 资产 → 分镜 → 关键帧 → 成片。" />
+    <meta name="twitter:image" content="https://director.tree456.com/showcase/dragon-girl-poster.jpg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/styles/seo-landing.css" />
+    <link rel="stylesheet" href="/styles/seo-article.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "AI漫剧案例拆解：龙女角色从定妆到成片",
+        "description": "以龙女项目为例拆解 AI漫剧完整制作过程：定妆、资产化、九宫格预演、关键帧生成与成片交付。",
+        "image": "https://director.tree456.com/showcase/dragon-girl-poster.jpg",
+        "author": { "@type": "Organization", "name": "BigBanana Team", "url": "https://director.tree456.com/" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BigBanana",
+          "logo": { "@type": "ImageObject", "url": "https://director.tree456.com/logo.png" }
+        },
+        "mainEntityOfPage": "https://director.tree456.com/dragon-girl-case-study.html",
+        "inLanguage": "zh-CN",
+        "about": ["AI漫剧案例", "角色定妆", "制作流程"],
+        "associatedMedia": {
+          "@type": "VideoObject",
+          "name": "龙女 AI漫剧片段",
+          "contentUrl": "https://director.tree456.com/showcase/dragon-girl.mp4",
+          "thumbnailUrl": "https://director.tree456.com/showcase/dragon-girl-poster.jpg",
+          "uploadDate": "2026-10-04"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://director.tree456.com/" },
+          { "@type": "ListItem", "position": 2, "name": "教程与指南", "item": "https://director.tree456.com/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "龙女案例拆解", "item": "https://director.tree456.com/dragon-girl-case-study.html" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="landing-shell">
+      <header class="topbar">
+        <a class="topbar-brand" href="/">
+          <img src="/logo.png" alt="BigBanana AI Director logo" />
+          <span>BigBanana AI Director</span>
+        </a>
+        <nav class="topbar-links" aria-label="站内导航">
+          <a class="nav-link" href="/ai-short-drama-generator.html">AI短剧</a>
+          <a class="nav-link" href="/ai-motion-comic-generator.html">AI漫剧</a>
+          <a class="nav-link" href="/ai-motion-comic-source-code.html">商业版源码</a>
+          <a class="nav-link" href="/ai-storyboard-generator.html">AI分镜</a>
+          <a class="nav-link active" href="/guides.html">教程与指南</a>
+          <a class="nav-link" href="/workspace">返回工作台</a>
+        </nav>
+      </header>
+
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/guides.html">教程与指南</a><span>/</span><span class="crumb-current">龙女案例拆解</span>
+      </nav>
+
+      <main>
+        <section class="hero">
+          <span class="eyebrow">Case Study</span>
+          <div class="hero-grid">
+            <div>
+              <h1>AI漫剧案例拆解：龙女从定妆到成片</h1>
+              <p class="article-lead">
+                讲一百遍流程，不如拆一个成品。「龙女」是 BigBanana AI Director 工作流产出的展示项目：一个龙族少女角色的短篇漫剧片段。这篇按制作顺序拆它——定妆怎么做、场景怎么定、镜头怎么预演、关键帧怎么落，看看"先画后动"在实际项目里长什么样。
+              </p>
+              <div class="chips" aria-label="关键词">
+                <span class="chip">AI漫剧案例</span>
+                <span class="chip">角色定妆</span>
+                <span class="chip">场景资产</span>
+                <span class="chip">九宫格预演</span>
+                <span class="chip">关键帧</span>
+                <span class="chip">成片交付</span>
+              </div>
+            </div>
+            <aside class="hero-side">
+              <div class="metric-card">
+                <strong>成品预览</strong>
+                <span>龙女 · 漫剧片段</span>
+                <p>成片可在工作台 Showcase 区观看；本篇配图来自制作过程界面与项目素材。</p>
+              </div>
+              <div class="metric-card">
+                <strong>适合谁读</strong>
+                <span>看过流程想看实例的人</span>
+                <p>建议先读<a href="/ai-motion-comic-tutorial.html">全流程教程</a>再看本篇，对照理解每个阶段产出。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="article-body">
+            <h2>先看成片</h2>
+            <p>
+              龙女项目的最终呈现是一个短篇漫剧片段：单一主角、单一场景体系、完整的一段叙事。选它做展示，是因为它恰好覆盖了 AI漫剧的全部关键环节，又足够短——适合把流程完整走给你看。
+            </p>
+            <figure>
+              <img src="/showcase/dragon-girl-poster.jpg" alt="龙女 AI漫剧片段海报：龙族少女角色定妆形象" loading="lazy" width="1200" height="675" />
+              <figcaption>龙女项目海报：主角形象在全片所有镜头中保持同一张脸。</figcaption>
+            </figure>
+
+            <h2>第一步：定妆——把"龙女"变成一个确定的人</h2>
+            <p>
+              项目从角色定妆开始。龙女的设定包含龙族特征（角、鳞、瞳色）与少女形态，这类"人外特征 + 人形结构"的角色最容易在生成中漂移——角的位置、鳞片密度、瞳色深浅每次都可能不一样。
+            </p>
+            <p>
+              所以定妆阶段反复调整的就是这三处龙族特征的稳定性：<strong>角的位置与形态、鳞片的分布范围、瞳色基准</strong>。定妆照锁定之后，这些特征成为 Base Look 的一部分，后续所有镜头不再重新决定"龙女长什么样"。
+            </p>
+            <figure>
+              <img src="/images/character-assets.png" alt="角色资产界面：龙女定妆照与造型管理" loading="lazy" width="1200" height="631" />
+              <figcaption>角色资产库：定妆照锁定龙族特征，作为全片视觉锚点。</figcaption>
+            </figure>
+
+            <h2>第二步：世界观与场景——先有片场，再开机</h2>
+            <p>
+              龙女的故事发生在特定场景体系里。场景概念图确定了两件事：空间结构（哪里能站、哪里能走）和光影基调（光源方向、色温）。之后的每个镜头都在这套概念图之上渲染，镜头之间才不会有"换了片场"的突兀感。
+            </p>
+            <figure>
+              <img src="/images/world-building.png" alt="世界观构建界面：场景概念图与空间设定" loading="lazy" width="1200" height="569" />
+              <figcaption>世界观构建：场景概念图统一空间结构与光影基调。</figcaption>
+            </figure>
+
+            <h2>第三步：镜头预演——九宫格选出对的构图</h2>
+            <p>
+              关键镜头先过九宫格：同一镜头出九个机位方案，比较后选定构图。以龙女的主出场镜头为例，预演阶段比较的维度是视线引导和特征展示——哪个机位能让观众第一眼看清角色、又把龙族特征带到画面里。
+            </p>
+            <figure>
+              <img src="/images/grid-storyboard.png" alt="九宫格分镜预演界面：龙女镜头的多个机位方案" loading="lazy" width="1200" height="631" />
+              <figcaption>九宫格预演：关键镜头先比较方案，再定构图。</figcaption>
+            </figure>
+
+            <h2>第四步：关键帧与视频——起止明确，插值过渡</h2>
+            <p>
+              构图选定后进入关键帧制作：生成起始帧与结束帧，两帧都挂着龙女的定妆照和场景概念图。确认起止画面符合分镜意图后，再插值生成视频过渡。这个项目里镜头的过稿率明显高于纯文生视频的抽卡方式——因为每个镜头在生成视频之前，画面内容已经是确认过的。
+            </p>
+            <figure>
+              <img src="/images/shots-keyframes.png" alt="镜头与关键帧界面：起止帧的确认与生成" loading="lazy" width="1200" height="631" />
+              <figcaption>关键帧制作：起止画面先确认，视频生成只负责中间过渡。</figcaption>
+            </figure>
+
+            <h2>第五步：交付——时间轴上收口</h2>
+            <p>
+              所有镜头就绪后进入剪辑交付：排时间轴、配音、字幕、转场，导出前统一复查镜头状态与成片节奏。龙女的成片就是从这条时间轴上出来的。
+            </p>
+            <figure>
+              <img src="/images/cutos-editing.png" alt="CutOS 剪辑界面：龙女项目的时间轴与交付" loading="lazy" width="1200" height="569" />
+              <figcaption>剪辑交付：镜头在时间轴上收口，导出成片。</figcaption>
+            </figure>
+
+            <h2>这个案例验证了什么</h2>
+            <ul>
+              <li><strong>人外角色也能锁住</strong>：角、鳞、瞳色这类易漂移特征，靠定妆照锚定后可以跨镜头稳定；</li>
+              <li><strong>预演降低返工</strong>：关键镜头九宫格先选后做，视频环节的重复生成明显减少；</li>
+              <li><strong>流程可复现</strong>：从定妆到成片的每一步都在工作台里有对应界面——这是"工作流"而不是"手气"的区别。</li>
+            </ul>
+            <p>
+              龙女是短篇展示项目。把同一套流程放大到多集连载，就是小说改编漫剧的路径——角色和场景资产跨集复用，越做越快。
+            </p>
+            <p class="article-meta">
+              更新时间：2026-10-04 ｜ 延伸阅读：<a href="/ai-motion-comic-tutorial.html">制作全流程教程</a>、<a href="/novel-to-motion-comic.html">小说改编漫剧</a>、<a href="/ai-character-consistency.html">角色一致性</a>
+            </p>
+          </div>
+        </section>
+
+        <section class="cta">
+          <div>
+            <h2>用同样的流程做你的角色</h2>
+            <p>在工作台里新建项目，从定妆开始走一遍完整流程。需要把这条产线装进自己团队的品牌与服务器，走商业版咨询。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="pill-link primary" href="/workspace">进入工作台</a>
+            <a class="pill-link" href="/guides.html">更多教程</a>
+            <a class="pill-link" href="/ai-motion-comic-source-code.html">商业版源码</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>BigBanana AI Director 案例：龙女漫剧片段，由定妆、资产、预演、关键帧到成片的完整工作流产出。</div>
+        <div class="footer-note">如需商业版或商业授权，欢迎联系客服（antskpro@qq.com）。商业版提供完整源码交付，支持二次开发与商用落地。</div>
+        <div class="footer-links">
+          <a class="nav-link" href="/">首页</a>
+          <a class="nav-link" href="/ai-short-drama-generator.html">AI短剧生成平台</a>
+          <a class="nav-link" href="/ai-motion-comic-generator.html">AI漫剧制作平台</a>
+          <a class="nav-link" href="/ai-motion-comic-source-code.html">AI漫剧商业版源码</a>
+          <a class="nav-link" href="/ai-storyboard-generator.html">AI分镜生成器</a>
+          <a class="nav-link" href="/guides.html">教程与指南</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

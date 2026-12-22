@@ -1,0 +1,264 @@
+{
+  "title": "项目库",
+  "stats": {
+    "assets": "{{count}} 个资产"
+  },
+  "buttons": {
+    "backHome": "返回首页",
+    "newProject": "新建项目",
+    "openAccount": "打开账号中心",
+    "viewHelp": "查看帮助",
+    "openSettings": "打开设置",
+    "continueEditing": "继续编辑",
+    "overview": "项目概览",
+    "example": "打开示例项目",
+    "restoreBackup": "从备份恢复",
+    "deleteProject": "删除项目「{{title}}」",
+    "clearSearch": "清空搜索"
+  },
+  "start": {
+    "createTitle": "新建短剧项目",
+    "title": "片名",
+    "placeholder": "给你的故事起个名字",
+    "aspectRatio": "画幅",
+    "createAction": "创建项目",
+    "exampleTitle": "示例项目 · 龙女",
+    "exampleHint": "复制后，你可以离线查看和修改剧本、分镜与视频。示例原件不会改变，也不会调用生成服务。",
+    "exampleAction": "复制到项目库并编辑",
+    "scriptTitle": "新建第一集草稿",
+    "scriptAction": "重试",
+    "saving": "正在保存到本地…",
+    "failed": "未能保存项目。请检查本地存储空间和示例文件是否可用，然后重试。"
+  },
+  "resume": {
+    "shot": "镜头 {{number}}",
+    "videoFailed": "视频生成失败",
+    "episodeGone": "上次编辑的剧集已移除，请从项目概览选择其他剧集。",
+    "noEpisodes": "还没有剧集。请从项目概览新建。",
+    "shotMoved": "上次选中的镜头已移除，将打开相邻镜头。",
+    "shotGone": "上次选中的镜头已移除，将打开原剧集。",
+    "unavailable": "暂时无法读取上次的编辑位置，请打开项目概览。"
+  },
+  "search": {
+    "placeholder": "搜索项目名称或描述",
+    "matching": "匹配项目",
+    "recent": "最近编辑"
+  },
+  "allProjects": {
+    "showing": "显示 {{visible}} / {{total}}",
+    "loading": "正在加载项目…",
+    "emptyTitle": "创建你的第一部短剧",
+    "emptyDescription": "填好片名、选好画幅，就可以写第一集。项目保存在当前浏览器，请定期导出备份。",
+    "notFoundTitle": "没有找到匹配项目"
+  },
+  "footerCards": {
+    "groupTitle": "加入交流群",
+    "groupDescription": "获取产品动态、交流用法和反馈问题。",
+    "directorHubTitle": "DirectorHub 资源共创平台",
+    "directorHubDescription": "上传、下载和共享创作资源，扩展可复用素材。",
+    "creativeTitle": "自媒体创作平台",
+    "creativeDescription": "延展图文和视频内容生产，用同一套素材继续分发。",
+    "commercialTitle": "商业版 / 商业授权",
+    "commercialDescription": "点击查看授权方案、交付范围与联系方式。"
+  },
+  "groupModal": {
+    "title": "加入交流群",
+    "description": "扫码进入产品体验群，获取最新更新和使用建议。",
+    "primaryQrAlt": "交流群二维码",
+    "backupQrAlt": "备用微信群二维码",
+    "expiry": "二维码有效期请以实际为准"
+  },
+  "commercialModal": {
+    "title": "商业版 / 商业授权",
+    "description": "查看授权方案、交付范围和商务联系信息。",
+    "plan1Title": "方案 1：源码授权版（20,000 元）",
+    "plan1Description": "适用于希望掌握完整代码资产、具备自主迭代能力，并计划独立部署和商业化运营的团队。",
+    "plan2Title": "方案 2：贴牌运营版（10,000 元）",
+    "plan2Description": "适用于希望以自有品牌快速开展业务，但暂不需要源码交付和独立部署能力的团队。",
+    "included": "包含内容",
+    "excluded": "不包含内容",
+    "notes": "补充说明",
+    "contactTitle": "联系方式",
+    "contactEmail": "邮箱：{{email}}",
+    "contactWechat": "微信：13469996907",
+    "businessEmail": "商务邮箱：{{email}}",
+    "close": "关闭",
+    "plan1Included": [
+      "提供与当前在线商业版本一致的完整源码交付",
+      "允许二次开发、功能调整与业务流程改造",
+      "允许修改 Logo、产品名称、品牌文案等前台展示信息",
+      "支持独立部署、独立运营和商业化",
+      "永久授权",
+      "包含后续标准版本更新交付"
+    ],
+    "plan1Excluded": [
+      "驻场、远程代开发、代部署、代接模型等人力技术服务",
+      "定制功能开发与专项实施服务",
+      "第三方基础设施费用与模型调用费用"
+    ],
+    "plan1Notes": [
+      "如需人力技术服务，按双方确认的人天单独报价",
+      "后续版本更新默认提供标准版本更新包或源码，不包含合作方自定义二开分支的代合并服务",
+      "如需培训、专项技术支持或 SLA，另行约定服务范围与费用"
+    ],
+    "plan2Included": [
+      "修改 Logo、产品名称及基础品牌展示信息",
+      "在现有产品能力范围内进行贴牌运营",
+      "使用我方模型中转服务开展业务",
+      "合作方可在我方基础结算规则上自定义对外销售价格",
+      "允许以自有品牌进行市场推广和客户承接"
+    ],
+    "plan2Excluded": [
+      "源码交付",
+      "源码级二次开发权",
+      "独立部署或脱离我方模型中转的运行授权",
+      "私有化模型网关替换与深度定制开发"
+    ],
+    "plan2Notes": [
+      "若后续需要源码、私有化部署或深度定制，可升级至源码授权版或另行报价",
+      "模型调用结算、配额、可用模型范围与服务边界以单独商务协议为准"
+    ]
+  },
+  "settingsModal": {
+    "title": "系统设置",
+    "description": "管理模型配置、资产库以及数据导入导出。",
+    "languageTitle": "界面语言",
+    "languageDescription": "切换中文或英文界面。",
+    "modelConfigTitle": "模型配置",
+    "modelConfigDescription": "管理模型与 API 设置",
+    "assetLibraryTitle": "资产库",
+    "assetLibraryDescription": "浏览并复用角色与场景资产",
+    "exportTitle": "导出数据",
+    "exportDescription": "导出全部项目与资产库备份",
+    "importTitle": "导入数据",
+    "importDescription": "导入全部项目与资产库备份",
+    "storage": {
+      "title": "本地存储监测",
+      "unknownSize": "未知",
+      "bannerWarning": "本地存储偏高，建议尽快备份",
+      "summaryChecking": "正在检查当前设备上的本地可用空间...",
+      "summaryUnsupported": "当前浏览器暂时无法读取本地存储空间，请继续定期导出备份。",
+      "summaryUsage": "当前本地已使用 {{usage}} / {{quota}}，可用空间约 {{available}}。",
+      "policyChecking": "这里会帮助你判断现在是否需要尽快备份。",
+      "policyNotPersistent": "当前浏览器还没有把这份本地数据设为长期保留；如果设备空间紧张，被清理的风险会更高。",
+      "policyPersistent": "当前浏览器会更积极地保留这份本地数据，但重要项目仍建议定期备份。",
+      "policyUnknown": "暂时无法确认浏览器的保留状态，建议继续把导出备份当作默认动作。",
+      "usageRatioHint": "当前空间占用约 {{value}}%。如果后续项目会继续变大，建议提前做一次备份。",
+      "recommendation": "建议：长期在这台设备上使用时，可以同时安装桌面应用并定期导出备份。",
+      "refreshChecking": "检测中...",
+      "refresh": "刷新状态",
+      "persistEnabled": "已启用持久存储",
+      "persistRequesting": "申请中...",
+      "persistRequest": "申请持久存储",
+      "exporting": "导出中...",
+      "exportNow": "立即导出备份",
+      "alertEnabledTitle": "持久存储已启用",
+      "alertUnavailableTitle": "暂不支持持久存储",
+      "alertDeniedTitle": "持久存储未获批准",
+      "alertUnsupported": "当前浏览器或运行环境不支持站点持久存储申请，请继续依赖定期导出备份。",
+      "alertGranted": "已启用站点持久存储。即便如此，仍建议继续保留周期性备份。",
+      "alertDeniedIntro": "已尝试申请站点持久存储，但浏览器没有批准。",
+      "alertDeniedSecureContext": "当前环境已经满足安全上下文要求，HTTPS 只是必要条件，不是保证条件。",
+      "alertDeniedInsecureContext": "当前环境不是安全上下文，浏览器通常不会授予持久存储。",
+      "alertDeniedFactors": "浏览器还会结合站点使用频率、安装状态、存储策略以及磁盘压力决定是否授予。",
+      "alertDeniedNotError": "这不是接口报错，而是浏览器仍将当前站点视为可被回收的普通存储。",
+      "alertDeniedBackup": "请尽快导出备份，把备份当作真正的硬兜底。",
+      "alertRequestFailed": "申请持久存储失败：{{message}}",
+      "status": {
+        "checking": "检测中",
+        "unsupported": "不支持检测",
+        "critical": "高风险",
+        "warning": "偏高",
+        "normal": "正常"
+      }
+    },
+    "pwa": {
+      "title": "安装桌面应用",
+      "summaryInstalled": "当前已经安装为桌面应用，后续可以像独立软件一样直接打开，使用会更顺手。",
+      "summaryReady": "当前浏览器已经允许安装，你现在就可以把它添加到桌面或应用列表。",
+      "summaryManual": "如果你会长期在这台设备上使用，建议从浏览器菜单手动安装到桌面或主屏幕。",
+      "noteSecure": "安装桌面应用后，本地使用体验通常会更稳定一些，但仍建议保留导出备份。",
+      "noteInsecure": "当前环境不是安全上下文，浏览器通常不会把它当成可安装 PWA。",
+      "buttonInstalled": "已安装",
+      "buttonInstallNow": "立即安装应用",
+      "buttonViewHelp": "查看安装说明",
+      "alertStartedTitle": "安装流程已启动",
+      "alertStartedMessage": "浏览器已开始安装 BigBanana AI Director。安装完成后，它会以独立窗口运行。",
+      "alertDismissedTitle": "已取消安装",
+      "alertDismissedMessage": "你已取消这次安装。继续在同一域名下稳定使用后，稍后仍可再次尝试。",
+      "alertUnavailableTitle": "暂时无法直接安装",
+      "alertUnavailableIntro": "当前浏览器还没有向页面提供直接安装提示。",
+      "alertUnavailableRetry": "你可以先继续在同一域名下正常使用一段时间，再回来重试。",
+      "alertUnavailableDesktop": "如果是 Chrome / Edge 桌面版，也可以直接从浏览器菜单里手动安装。",
+      "helpTitle": "PWA 安装说明",
+      "helpIntro": "如果当前没有直接安装按钮，可以按下面方式手动安装：",
+      "helpDesktop": "Chrome / Edge（桌面）：地址栏右侧安装图标，或浏览器菜单 -> 安装 BigBanana AI Director。",
+      "helpAndroid": "Android Chrome：浏览器菜单 -> 安装应用 / 添加到主屏幕。",
+      "helpIos": "iPhone / iPad Safari：分享 -> 添加到主屏幕。",
+      "helpOutro": "安装成 PWA 后会更像长期应用，数据更不容易被浏览器当作普通站点回收，但仍不能替代导出备份。",
+      "status": {
+        "installed": "已安装",
+        "available": "可安装",
+        "manual": "可手动安装"
+      }
+    },
+    "backup": {
+      "invalidFileType": "请选择 .json 或 .zip 备份文件。",
+      "exportSuccess": "导出完成，备份文件已下载。",
+      "exportError": "导出失败: {{message}}",
+      "importConfirmTitle": "高风险导入确认",
+      "importConfirmIntro": "这是一次高风险数据导入，将向 IndexedDB 写入 {{projectCount}} 个项目和 {{assetCount}} 个资产。",
+      "importConfirmModeTitle": "导入模式为 merge：",
+      "importConfirmKeep": "- 未冲突的数据会保留并导入。",
+      "importConfirmOverwrite": "- 如果 ID 冲突，现有同 ID 数据会被覆盖。",
+      "importConfirmFooter": "只有你主动确认后才会继续导入。",
+      "importConfirmConfirmText": "继续导入",
+      "importConfirmCancelText": "取消",
+      "importSuccess": "导入完成：项目 {{projects}} 个，资产 {{assets}} 个。",
+      "importError": "导入失败: {{message}}"
+    }
+  },
+  "libraryModal": {
+    "title": "资产库",
+    "description": "在项目里将角色与场景加入资产库，跨项目复用",
+    "searchPlaceholder": "搜索资产名称...",
+    "allProjects": "全部项目",
+    "empty": "暂无资产。可在项目的“角色与场景”中加入资产库。",
+    "unknownProject": "未知项目",
+    "useInProject": "选择项目使用",
+    "delete": "删除"
+  },
+  "assetPicker": {
+    "title": "选择项目使用",
+    "description": "将资产“{{name}}”导入到以下项目",
+    "empty": "暂无项目可用",
+    "lastModified": "最后修改：{{date}}"
+  },
+  "time": {
+    "justNow": "刚刚更新",
+    "minutesAgo": "{{count}} 分钟前更新",
+    "hoursAgo": "{{count}} 小时前更新",
+    "daysAgo": "{{count}} 天前更新",
+    "updatedOn": "{{date}} 更新"
+  },
+  "alerts": {
+    "deleteProjectFailed": "删除项目失败: {{message}}",
+    "deleteAssetConfirm": "确定从资产库删除该资源吗？",
+    "deleteAssetFailed": "删除资产失败: {{message}}",
+    "deleteAssetTitle": "资产库删除确认",
+    "deleteAssetMessage": "确定从资产库删除“{{name}}”吗？\n\n这会把它从公共资产库移除，后续项目将无法继续从资产库复用它。\n已经导入到项目中的副本不会自动删除。",
+    "deleteProjectTitle": "高风险删除确认",
+    "deleteProjectMessage": "确定永久删除项目“{{name}}”吗？\n\n这会从 IndexedDB 永久删除以下内容：\n- 剧系 {{seriesCount}} 个\n- 剧集 {{episodeCount}} 个\n- 项目资产 {{assetCount}} 个\n\n此操作不可撤销。",
+    "deleteProjectPreviewFailed": "读取待删除项目摘要失败，请稍后重试。",
+    "assetImported": "已将资产“{{assetName}}”导入到项目“{{projectName}}”",
+    "assetImportFailed": "导入资产失败: {{message}}"
+  },
+  "defaults": {
+    "newProjectWithTimestamp": "新建项目 {{date}} {{time}}",
+    "untitledProject": "未命名项目",
+    "unknownError": "未知错误",
+    "firstSeason": "第一季",
+    "episodeOne": "第 1 集",
+    "episodeNumber": "第 {{count}} 集"
+  }
+}

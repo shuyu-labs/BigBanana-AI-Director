@@ -1,0 +1,212 @@
+{
+  "modal": {
+    "title": "Model Configuration",
+    "subtitle": "MODEL CONFIGURATION",
+    "localOnly": "Settings are stored only in this browser",
+    "done": "Done"
+  },
+  "tabs": {
+    "global": "Global",
+    "chat": "Chat Models",
+    "image": "Image Models",
+    "video": "Video Models",
+    "audio": "Voice Models"
+  },
+  "global": {
+    "promo": {
+      "title": "Recommended: BigBanana API",
+      "description": "Supports GPT-5 series, Claude 4.6 / 4.5, Gemini 3.1 Pro Preview, Gemini-3, Veo 3.1, Sora-2, and more. Stable, fast, and cost-effective. This open-source project is supported by BigBanana API.",
+      "buy": "Buy now",
+      "tutorial": "Setup guide"
+    },
+    "apiKey": {
+      "label": "Global API Key",
+      "placeholder": "Enter your API key...",
+      "configured": "API key is configured",
+      "enterRequired": "Please enter an API key",
+      "saved": "Verification succeeded. The API key was saved.",
+      "verifyFailedStatus": "Verification failed: {{status}}",
+      "verificationSuccess": "API key verified",
+      "invalidResponse": "Unexpected response format",
+      "networkError": "Network error",
+      "verifyError": "Verification failed",
+      "hint": "Saved in this browser across projects. Model keys take priority, then provider keys. Dedicated-key models cannot use the global default.",
+      "clear": "Clear key",
+      "verifyAndSave": "Verify and save",
+      "verifying": "Verifying..."
+    },
+    "guide": {
+      "title": "Configuration notes",
+      "globalKey": "The global API key is this browser’s default across projects. It does not override model or provider keys.",
+      "adjustParams": "You can adjust model parameters by category, such as temperature and token limits.",
+      "customModels": "Purchase the commercial source code edition to use custom models.",
+      "localOnly": "All settings are stored locally in the browser and are never uploaded to the server."
+    }
+  },
+  "list": {
+    "typeDescriptions": {
+      "chat": "Used for script parsing, storyboard generation, prompt refinement, and other text-generation tasks.",
+      "image": "Used for character design, scene generation, and keyframe image generation.",
+      "video": "Used for video clip generation.",
+      "audio": "Used for narration and dialogue dubbing, producing audio clips that can be previewed directly."
+    },
+    "current": {
+      "title": "Currently active",
+      "none": "Not selected"
+    },
+    "info": "Click Use to switch the active model. Expand a card to adjust model parameters. Custom models send requests to their bound provider endpoint as well.",
+    "thirdParty": {
+      "title": "Third-party models",
+      "description": "Volcengine and Vidu are direct third-party providers. Each provider only needs one Provider API Key, and every model in that group shares it automatically.",
+      "configuredKey": "Provider key set",
+      "missingKey": "Provider key missing",
+      "groupHint": "The {{count}} models in this group share one API key, so you do not need to fill it in model by model.",
+      "sharedKeyLabel": "Shared provider API key",
+      "sharedKeyPlaceholder": "Enter the {{provider}} provider key once and every model in this group will share it",
+      "saveKey": "Save",
+      "sharedKeyHint": "After saving, every direct {{provider}} video model in this group will prefer this Provider Key."
+    },
+    "addCustomModel": "Add custom model",
+    "alerts": {
+      "switched": "Switched to {{model}}{{providerSuffix}}",
+      "providerSuffix": " ({{provider}})",
+      "setActiveFailed": "Failed to activate the model. Make sure the model is enabled.",
+      "confirmDelete": "Delete this model?",
+      "deleted": "Model deleted",
+      "addSuccess": "Model added successfully",
+      "addFailed": "Failed to add model",
+      "customModelCommercialOnly": "Purchase the commercial source code edition to use custom models.",
+      "providerNotFound": "Provider not found",
+      "providerKeySaved": "{{provider}} API key saved",
+      "providerKeySaveFailed": "Failed to save the {{provider}} API key"
+    }
+  },
+  "card": {
+    "badges": {
+      "builtIn": "Built-in"
+    },
+    "fields": {
+      "apiModel": "API model",
+      "internalId": "Internal ID",
+      "priceHint": "Price hint",
+      "temperature": "Temperature",
+      "gpt6TemperatureHint": "GPT-6 only supports the API default temperature (1).",
+      "maxTokens": "Max tokens",
+      "maxTokensPlaceholder": "Leave blank for no limit",
+      "maxTokensHint": "Leave blank to remove the max token limit",
+      "protocol": "Protocol",
+      "defaultAspectRatio": "Default aspect ratio",
+      "defaultDuration": "Default duration",
+      "mode": "Mode",
+      "defaultVoice": "Default voice",
+      "outputFormat": "Output format"
+    },
+    "aspectRatios": {
+      "16:9": "Landscape",
+      "9:16": "Portrait",
+      "1:1": "Square"
+    },
+    "durationSeconds": "{{value}} sec",
+    "modeValues": {
+      "sync": "Sync (Chat Completions)",
+      "asyncVidu": "Async (Vidu tasks)",
+      "asyncVolcengine": "Async (Volcengine tasks)",
+      "asyncSora": "Async (Sora-style)"
+    },
+    "actions": {
+      "useThisModel": "Use this model",
+      "use": "Use",
+      "current": "Currently active",
+      "enable": "Enable",
+      "disable": "Disable",
+      "delete": "Delete"
+    },
+    "apiKey": {
+      "dedicatedLabel": "API key (model key, or leave blank to use the Provider Key)",
+      "globalLabel": "API key (leave blank to use the global key)",
+      "dedicatedWarning": "{{provider}} models do not use the global API key. Enter a model key or configure the {{provider}} Provider Key instead.",
+      "dedicatedPlaceholder": "Leave blank to use the shared Provider Key",
+      "globalPlaceholder": "Leave blank to use the global API key",
+      "missingDedicatedKey": "No {{provider}} key is configured, so this model cannot be called and will not fall back to the global key.",
+      "configuredModelKey": "A dedicated model key is configured",
+      "sharedTitle": "This model shares the {{provider}} API key with other models from the same provider",
+      "sharedHint": "Configure the shared Provider Key in the provider group card above. You do not need to enter a separate key for this model.",
+      "sharedMissing": "No {{provider}} provider API key is configured yet, so this model is currently unavailable.",
+      "sharedConfigured": "A shared Provider Key was detected"
+    }
+  },
+  "form": {
+    "title": "Add custom model",
+    "alerts": {
+      "fillRequired": "Please enter a model name and API model name",
+      "fillCustomProvider": "Please enter a custom provider name and API base URL"
+    },
+    "fields": {
+      "name": "Model name *",
+      "namePlaceholder": "Example: GPT-4 Turbo",
+      "apiModel": "API model name * (may duplicate a built-in model)",
+      "apiModelPlaceholder": "Example: gpt-4-turbo, claude-3-opus",
+      "apiModelHint": "This value is sent as the model parameter in API requests. The internal ID is generated automatically.",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Optional description",
+      "priceHint": "Price hint (optional)",
+      "priceHintPlaceholder": "Example: expensive / budget / recommended only for key shots",
+      "imageApiFormat": "Image API protocol",
+      "imageApiFormatOpenAI": "OpenAI Images (supports reference images)",
+      "imageApiFormatHint": "Without reference images, OpenAI protocol uses /v1/images/generations. With references, it automatically uses /v1/images/edits.",
+      "defaultVoice": "Default voice",
+      "defaultVoicePlaceholder": "Example: alloy",
+      "outputFormat": "Output format",
+      "endpoint": "API endpoint",
+      "endpointHint": "Leave blank to use the default endpoint",
+      "apiKeyOptional": "API key (optional)",
+      "apiKeyOptionalPlaceholder": "Leave blank to use the global API key",
+      "apiKeyOptionalHint": "Configure a dedicated API key for this model, or leave it blank to use the global key"
+    },
+    "provider": {
+      "label": "API provider",
+      "useExisting": "Use existing provider",
+      "addNew": "Add new provider",
+      "name": "Provider name *",
+      "namePlaceholder": "Example: OpenAI Official",
+      "baseUrl": "API base URL *",
+      "baseUrlPlaceholder": "Example: https://api.openai.com",
+      "apiKey": "Provider API key *",
+      "apiKeyPlaceholder": "Enter the provider API key",
+      "apiKeyHint": "This API key is used for every model under the provider"
+    },
+    "videoModes": {
+      "label": "API mode",
+      "sync": "Sync mode (Chat Completion-style)",
+      "async": "Async mode (Sora-style)",
+      "viduCompat": "Async mode (Vidu Q3/Q4 bridge)",
+      "task": "Async mode (Volcengine task-style)",
+      "hintEndpoints": "Sync mode: /v1/chat/completions; Sora-style async or Vidu Q3/Q4 bridge: /v1/videos; Volcengine tasks: /api/v3/contents/generations/tasks",
+      "hintVidu": "Set API Base to https://api.antsk.cn and API Model to viduq3-turbo, viduq3-pro, or viduq4-preview. Q3 supports 1-16s: two images are start/end frames and 3-7 images are references. Q4 supports 3-16s and up to 15 reference images, with no start/end mode."
+    },
+    "actions": {
+      "addModel": "Add model",
+      "cancel": "Cancel"
+    }
+  },
+  "legacyTab": {
+    "providerDeleteConfirm": "Delete this provider?",
+    "providerDeleted": "Provider deleted",
+    "providerNamePlaceholder": "Provider name",
+    "providerBaseUrlPlaceholder": "API base URL (for example https://api.example.com)",
+    "providerApiKeyPlaceholder": "Dedicated API key (optional, falls back to the global key)",
+    "editProviderApiKeyPlaceholder": "Dedicated API key (optional)",
+    "addProviderConfirm": "Add Provider",
+    "defaultBadge": "Default",
+    "defaultGenerationSettings": "Default Generation Settings"
+  },
+  "notices": {
+    "expensiveVideo": {
+      "title": "Expensive model warning",
+      "message": "This model is very expensive. Please confirm before using it.",
+      "selectedModelMessage": "The current selection is {{model}}. {{message}}",
+      "confirmText": "Continue",
+      "cancelText": "Cancel"
+    }
+  }
+}

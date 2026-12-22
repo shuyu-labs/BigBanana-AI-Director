@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>九宫格分镜怎么用：先预演，再开工 - BigBanana AI Director</title>
+    <meta
+      name="description"
+      content="九宫格分镜是 AI漫剧控制镜头语言的核心手段：把一个镜头拆成九个机位方案先比较，选定构图再进关键帧。这篇讲清楚九宫格预演的流程、什么镜头值得预演、以及它和关键帧的关系。"
+    />
+    <meta
+      name="keywords"
+      content="九宫格分镜,AI分镜,AI漫剧分镜,分镜预演,镜头设计,故事板,AI分镜生成,漫剧镜头语言"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://director.tree456.com/ai-storyboard-grid.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://director.tree456.com/ai-storyboard-grid.html" />
+    <meta property="og:title" content="九宫格分镜怎么用：先预演，再开工" />
+    <meta
+      property="og:description"
+      content="把一个镜头拆成九个机位方案先比较，选定构图再进关键帧——把返工成本压在视频生成之前。"
+    />
+    <meta property="og:image" content="https://director.tree456.com/og-studio-overview.png" />
+    <meta property="og:site_name" content="BigBanana AI Director" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="九宫格分镜怎么用：先预演，再开工" />
+    <meta name="twitter:description" content="先比较九个方案，再选一个进关键帧——AI分镜的正确打开方式。" />
+    <meta name="twitter:image" content="https://director.tree456.com/og-studio-overview.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/styles/seo-landing.css" />
+    <link rel="stylesheet" href="/styles/seo-article.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "九宫格分镜怎么用：先预演，再开工",
+        "description": "九宫格分镜的流程、适用场景与关键帧衔接方法，帮助 AI漫剧团队把返工压在视频生成之前。",
+        "image": "https://director.tree456.com/og-studio-overview.png",
+        "author": { "@type": "Organization", "name": "BigBanana Team", "url": "https://director.tree456.com/" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BigBanana",
+          "logo": { "@type": "ImageObject", "url": "https://director.tree456.com/logo.png" }
+        },
+        "mainEntityOfPage": "https://director.tree456.com/ai-storyboard-grid.html",
+        "inLanguage": "zh-CN",
+        "about": ["九宫格分镜", "AI分镜", "镜头设计", "关键帧"],
+        "proficiencyLevel": "入门"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "九宫格分镜适合什么类型的镜头？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "最值得预演的是三类镜头：多角色同框（站位与视线关系复杂）、关键情绪节点（构图直接影响表达）、动作转场（起止状态需要明确）。纯对话正反打和空镜可以直接进关键帧，不必每个镜头都过九宫格。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "不会画画能做九宫格分镜吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "能。九宫格的方案是 AI 生成的，你要做的不是画，而是比较和选择——哪张构图讲故事讲得最清楚。这正是九宫格对非美术背景创作者友好的原因：判断比手绘门槛低得多。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "九宫格和关键帧是什么关系？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "九宫格确定构图与动作方向，关键帧确定镜头的起止画面。选中九宫格里合适的格子后，把它的构图意图带进起始帧与结束帧的生成，两帧确认后再插值生成视频。九宫格是选择题，关键帧是定稿。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "一集大概需要多少个镜头？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "取决于集数时长和节奏。以 2-3 分钟的漫剧集为例，常见密度在 30-60 个镜头。重点不是数量，而是把镜头预算花在关键情绪节点上——次要过场镜头用简单构图，高潮镜头值得反复预演。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://director.tree456.com/" },
+          { "@type": "ListItem", "position": 2, "name": "教程与指南", "item": "https://director.tree456.com/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "九宫格分镜怎么用", "item": "https://director.tree456.com/ai-storyboard-grid.html" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="landing-shell">
+      <header class="topbar">
+        <a class="topbar-brand" href="/">
+          <img src="/logo.png" alt="BigBanana AI Director logo" />
+          <span>BigBanana AI Director</span>
+        </a>
+        <nav class="topbar-links" aria-label="站内导航">
+          <a class="nav-link" href="/ai-short-drama-generator.html">AI短剧</a>
+          <a class="nav-link" href="/ai-motion-comic-generator.html">AI漫剧</a>
+          <a class="nav-link" href="/ai-motion-comic-source-code.html">商业版源码</a>
+          <a class="nav-link" href="/ai-storyboard-generator.html">AI分镜</a>
+          <a class="nav-link active" href="/guides.html">教程与指南</a>
+          <a class="nav-link" href="/workspace">返回工作台</a>
+        </nav>
+      </header>
+
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/guides.html">教程与指南</a><span>/</span><span class="crumb-current">九宫格分镜</span>
+      </nav>
+
+      <main>
+        <section class="hero">
+          <span class="eyebrow">Storyboard / Nine Grid</span>
+          <div class="hero-grid">
+            <div>
+              <h1>九宫格分镜怎么用：先预演，再开工</h1>
+              <p class="article-lead">
+                AI 生成视频最贵的不是钱，是返工——一段十几秒的镜头生成五次还不对味，时间就全烧进去了。九宫格分镜的作用是把「生成后返工」变成「生成前选择」：一个镜头先出九个机位方案，比较清楚再定构图，然后才进关键帧。
+              </p>
+              <div class="chips" aria-label="关键词">
+                <span class="chip">九宫格分镜</span>
+                <span class="chip">AI分镜</span>
+                <span class="chip">镜头预演</span>
+                <span class="chip">构图选择</span>
+                <span class="chip">关键帧</span>
+                <span class="chip">镜头语言</span>
+              </div>
+            </div>
+            <aside class="hero-side">
+              <div class="metric-card">
+                <strong>适合谁读</strong>
+                <span>镜头总返工的团队</span>
+                <p>生成的视频总是"差点意思"、反复重roll的创作者；以及没有美术背景、担心自己分不了镜的新手。</p>
+              </div>
+              <div class="metric-card">
+                <strong>核心动作</strong>
+                <span>比较 → 选择 → 定稿</span>
+                <p>九宫格把镜头设计从"凭空想象"变成"看着选"，判断门槛远低于手绘门槛。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="article-body">
+            <h2>为什么直接生成视频是低效的</h2>
+            <p>
+              直接文字生成视频的问题在于：你在用最贵的环节做探索。构图不满意、机位不对、动作方向错了——这些本该在设计阶段就发现的问题，只有等视频生成出来才看得见，而每发现一次就重生成一次。
+            </p>
+            <p>
+              静态图便宜、快、可批量比较。九宫格分镜的本质，就是把探索成本从视频环节挪到静态图环节：<strong>同一个镜头，一次出九个方案，先看再选。</strong>
+            </p>
+
+            <h2>九宫格的完整流程：四步</h2>
+            <h3>第一步：写清镜头意图</h3>
+            <p>
+              进入九宫格之前，先把这个镜头的意图写明白：谁在画面里、在做什么、情绪是什么、这段戏要传达什么。意图模糊的镜头，出多少方案都选不出来——你不是在选构图，是在找"这段戏到底想说什么"。
+            </p>
+            <h3>第二步：一次生成九个方案</h3>
+            <p>
+              在工作台里对同一镜头发起九宫格预演，AI 会给出九个不同机位与动作安排的方案：远景、中景、特写、俯仰角、过肩……所有方案都基于已沉淀的角色定妆照与场景概念图，所以<strong>预演阶段就能看到角色和场景的真实样子</strong>。
+            </p>
+            <figure>
+              <img src="/images/grid-storyboard.png" alt="九宫格分镜界面：同一镜头的九个机位与动作方案" loading="lazy" width="1200" height="631" />
+              <figcaption>九宫格预演：九个方案都带着角色定妆照与场景约束，所见即所得。</figcaption>
+            </figure>
+            <h3>第三步：比较，选出对的构图</h3>
+            <p>
+              选格子的标准只有一个：<strong>哪个方案把这个镜头的意图讲得最清楚</strong>。情绪镜头看视线与留白，动作镜头看方向与动势，关系镜头看站位与距离。选中之后，其他八张就是这次决策的"废案"——但它们的存在让这次决策有依据。
+            </p>
+            <h3>第四步：把选中的构图带进关键帧</h3>
+            <p>
+              选中格子的构图与动作方向，作为起始帧与结束帧的生成依据。两帧确认后，再由模型插值生成视频过渡。到这里，视频生成已经不再是探索，而是<strong>执行一个已经确认过的方案</strong>。
+            </p>
+            <figure>
+              <img src="/images/director-desk.png" alt="导演工作台：镜头管理与预演结果查看" loading="lazy" width="1200" height="631" />
+              <figcaption>导演工作台：镜头逐个推进，预演结果直接衔接关键帧制作。</figcaption>
+            </figure>
+
+            <h2>哪些镜头值得过九宫格</h2>
+            <p>
+              不是每个镜头都要预演。按投入产出排序，优先级从高到低：
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>镜头类型</th>
+                  <th>是否预演</th>
+                  <th>原因</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>多角色同框</td>
+                  <td>必预演</td>
+                  <td>站位、视线、遮挡关系复杂，返工率最高</td>
+                </tr>
+                <tr>
+                  <td>关键情绪节点</td>
+                  <td>必预演</td>
+                  <td>构图直接决定情绪表达，值得多方案比较</td>
+                </tr>
+                <tr>
+                  <td>动作转场</td>
+                  <td>建议预演</td>
+                  <td>起止状态要明确，直接影响关键帧质量</td>
+                </tr>
+                <tr>
+                  <td>常规对话正反打</td>
+                  <td>可跳过</td>
+                  <td>机位模式固定，直接进关键帧</td>
+                </tr>
+                <tr>
+                  <td>空镜 / 过场</td>
+                  <td>可跳过</td>
+                  <td>成本低，不满意直接重生成</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h2>给非美术背景的人：判断比手绘重要</h2>
+            <p>
+              传统分镜的门槛是手绘，九宫格把这个门槛移走了。你需要的能力是<strong>判断</strong>：看出哪个方案讲故事讲得清楚。这种判断力你在看剧看电影时已经练了十几年——知道哪个镜头"对味"，就能做九宫格的选择题。至于运镜术语，中景、俯拍、过肩，在工作台的镜头描述里用起来就行，AI 能理解。
+            </p>
+            <p class="article-meta">
+              更新时间：2026-10-04 ｜ 延伸阅读：<a href="/keyframe-driven-generation.html">关键帧驱动生成</a>、<a href="/ai-motion-comic-tutorial.html">制作全流程教程</a>、<a href="/ai-character-consistency.html">角色一致性</a>
+            </p>
+          </div>
+        </section>
+
+        <section class="faq">
+          <h2>常见问题</h2>
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3>九宫格分镜适合什么镜头？</h3>
+              <p>多角色同框、关键情绪节点、动作转场最值得预演；纯对话正反打和空镜可以直接进关键帧。</p>
+            </article>
+            <article class="faq-item">
+              <h3>不会画画能做吗？</h3>
+              <p>能。方案由 AI 生成，你负责比较和选择。判断构图好坏的门槛，远低于手绘分镜的门槛。</p>
+            </article>
+            <article class="faq-item">
+              <h3>九宫格和关键帧什么关系？</h3>
+              <p>九宫格是选择题，确定构图与动作方向；关键帧是定稿，确定镜头起止画面。选中的九宫格方案直接衔接关键帧生成。</p>
+            </article>
+            <article class="faq-item">
+              <h3>一集要多少镜头？</h3>
+              <p>2-3 分钟的漫剧集常见 30-60 个镜头。把预演预算留给关键情绪节点，次要过场别恋战。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="cta">
+          <div>
+            <h2>把下一个镜头先预演一遍</h2>
+            <p>在工作台里挑一个总返工的镜头，走一遍九宫格：出方案、比较、定构图、进关键帧。需要连载产能与私有化部署的团队，走商业版咨询。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="pill-link primary" href="/workspace">进入工作台</a>
+            <a class="pill-link" href="/guides.html">更多教程</a>
+            <a class="pill-link" href="/ai-storyboard-generator.html">AI分镜平台</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>BigBanana AI Director：九宫格分镜预演与关键帧制作，把 AI漫剧的返工压在视频生成之前。</div>
+        <div class="footer-note">如需商业版或商业授权，欢迎联系客服（antskpro@qq.com）。商业版提供完整源码交付，支持二次开发与商用落地。</div>
+        <div class="footer-links">
+          <a class="nav-link" href="/">首页</a>
+          <a class="nav-link" href="/ai-short-drama-generator.html">AI短剧生成平台</a>
+          <a class="nav-link" href="/ai-motion-comic-generator.html">AI漫剧制作平台</a>
+          <a class="nav-link" href="/ai-motion-comic-source-code.html">AI漫剧商业版源码</a>
+          <a class="nav-link" href="/ai-storyboard-generator.html">AI分镜生成器</a>
+          <a class="nav-link" href="/guides.html">教程与指南</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

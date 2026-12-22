@@ -1,0 +1,25 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY scripts/build-obfuscated-server.mjs ./scripts/build-obfuscated-server.mjs
+COPY server/newApiDashboardAuth.mjs ./server/newApiDashboardAuth.mjs
+COPY server/newApiProxyCore.mjs ./server/newApiProxyCore.mjs
+COPY server/newApiProxyServer.mjs ./server/newApiProxyServer.mjs
+RUN npm run build:server:protected -- new-api-proxy
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY --from=builder /app/.protected-server/new-api-proxy.cjs ./protected/new-api-proxy.cjs
+
+ENV NEW_API_PROXY_PORT=8788
+
+EXPOSE 8788
+
+CMD ["node", "protected/new-api-proxy.cjs"]
+

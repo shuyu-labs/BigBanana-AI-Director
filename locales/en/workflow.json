@@ -1,0 +1,37 @@
+{
+  "navItems": {
+    "script": "Story Planning",
+    "assets": "Visual Development",
+    "director": "Shot Design",
+    "export": "Delivery",
+    "prompts": "Prompt Library"
+  },
+  "backToOverview": "Back to project overview",
+  "backToList": "Back to project list",
+  "leaveTitle": "There is an active generation task. Leaving now may discard intermediate results.",
+  "currentProject": "Current project",
+  "currentEpisode": "Current episode",
+  "episodeLabel": "Episode {{count}}",
+  "episodeTotal": "{{count}} episodes",
+  "loadingEpisodes": "Loading...",
+  "unnamedProject": "Untitled project",
+  "taskRunning": "Task running",
+  "taskRunningDescription": "Switching pages may lose the current generation progress",
+  "lockLeaveTitle": "An active generation task may lose intermediate results if you leave now",
+  "lockSwitchEpisodeTitle": "An active generation task will ask for confirmation before switching episodes",
+  "lockSwitchPageTitle": "An active generation task may lose intermediate results if you switch pages",
+  "manual": "User Manual",
+  "agent": "Agent",
+  "agentHint": "Click to open · Drag up or down",
+  "tasks": "AI Tasks",
+  "modelConfig": "Model Settings",
+  "accountCenter": "Account Center",
+  "officialWebsite": "Website",
+  "creativeHome": "Creator Home",
+  "stageStatus": {
+    "done": "Done",
+    "progress": "{{done}}/{{total}}",
+    "ariaDone": "{{stage}}: done",
+    "ariaProgress": "{{stage}}: {{done}} of {{total}} done"
+  }
+}

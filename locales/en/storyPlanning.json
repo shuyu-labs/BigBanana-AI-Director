@@ -1,0 +1,370 @@
+{
+  "characterList": {
+    "title": "Cast",
+    "promptPlaceholder": "Enter a visual description for this character...",
+    "emptyPrompt": "No visual description yet"
+  },
+  "sceneList": {
+    "title": "Scene List"
+  },
+  "inlineEditor": {
+    "placeholder": "Enter content...",
+    "empty": "No content yet",
+    "editTitle": "Edit",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "sceneBreakdown": {
+    "title": "Shot Manifest",
+    "subtitle": "Script Manifest",
+    "project": "Project",
+    "duration": "Duration",
+    "autoProductionMode": "Auto Mode",
+    "autoProductionRunning": "Auto production running...",
+    "backToEdit": "Back to editor",
+    "storySummary": "Story Summary",
+    "addShot": "Add Shot",
+    "addShotTitle": "Add a shot. If the group already exists, a sub-shot will be created automatically.",
+    "emptyShots": "There are no shots in this scene yet. Click “Add Shot” to start filling it in.",
+    "unassignedTitle": "Unassigned Scenes",
+    "unassignedCount": "{{count}} shots waiting to be rebound",
+    "unassignedHint": "You can reselect their scene later in shot design.",
+    "directorQa": "Director QA",
+    "qualityScore": "{{score}} pts",
+    "pendingCheck": "Needs review",
+    "qualityReportTitle": "Director quality report: {{summary}}",
+    "qualityMetrics": "Dialogue coverage {{dialogue}}% · Character binding {{binding}}% · Beat coverage {{beat}}% · Duplicate shots {{duplicate}} · Repair rounds {{repair}}"
+  },
+  "shotRow": {
+    "addSubShot": "Add sub-shot",
+    "deleteShot": "Delete shot",
+    "actionDescription": "Action description",
+    "actionPlaceholder": "Enter the action description...",
+    "dialogueOptional": "Dialogue (optional)",
+    "dialoguePlaceholder": "Enter dialogue, or leave blank if there is none...",
+    "editActionAndDialogue": "Edit action and dialogue",
+    "characters": "Characters",
+    "editCharacterList": "Edit character list",
+    "currentCharacters": "Current characters",
+    "noCharacters": "No characters",
+    "removeCharacter": "Remove character",
+    "addCharacters": "Add characters",
+    "addCharacter": "Add character",
+    "allCharactersAdded": "All characters have been added",
+    "visualPrompt": "Visual prompt",
+    "editPrompt": "Edit prompt",
+    "visualPromptPlaceholder": "Enter the visual prompt..."
+  },
+  "scriptEditor": {
+    "title": "Script Editor",
+    "markdownSupported": "MARKDOWN SUPPORTED",
+    "aiContinue": "AI Continue",
+    "aiContinueLoading": "Continuing...",
+    "aiRewrite": "AI Rewrite",
+    "aiRewriteLoading": "Rewriting...",
+    "selectionRewrite": "Rewrite Selection",
+    "selectionRewriteLoading": "Rewriting selection...",
+    "undoRewrite": "Undo Rewrite",
+    "rewriteInstructionPlaceholder": "Enter rewrite instructions, for example: make it tenser, add more conflict, make the dialogue more conversational...",
+    "selectedCharacters": "{{count}} characters selected",
+    "selectParagraph": "Select a passage below first",
+    "lockedSelection": "Locked Selection",
+    "creationMode": "Creation Mode",
+    "storyboardToStoryboard": "Use existing shot list",
+    "novelToStoryboard": "Break down a story",
+    "inputGuide": "Input guide and examples",
+    "insertTemplate": "Insert example at cursor",
+    "storyboardModeDescription": "The system will prioritize converting the shot blocks you already wrote into structured storyboard data, preserving the original order, dialogue, action tasks, and notes whenever possible.",
+    "novelModeDescription": "The system will first understand the story structure, then automatically split it into storyboard shots that fit the current duration and pacing.",
+    "recommendedInput": "Recommended input: original chapter text, plot outline, character goals, conflict beats, and climax turns. The more complete the input, the more stable the automatic shot breakdown will be.",
+    "characters": "{{count}} chars",
+    "lines": "{{count}} lines",
+    "ready": "Ready",
+    "limitError": "Over the single-episode limit {{current}}/{{limit}}. Please split it into multiple episodes.",
+    "limitWarning": "Approaching the limit {{current}}/{{limit}} (recommended per episode <= {{softLimit}})",
+    "limitNormal": "Recommended single-episode length <= {{softLimit}} characters",
+    "storyboardPlaceholder": "Paste the storyboard script you already wrote here. We recommend filling scene, shot action, dialogue, and shot notes in the structure shown below...",
+    "novelPlaceholder": "Enter the story outline, original chapter text, or paste the script directly here...",
+    "templateA": {
+      "title": "Template A · Standard storyboard",
+      "content": "### Scene 1: Bedroom / Early morning\n\n[Shot 1]\nImage: The alarm clock rings at 8:30, and the camera slowly pushes from the window to the bedside.\nAction task: Lin Bufan is woken up, frowns first, then suddenly sits up.\nDialogue: Lin Bufan (half asleep): \"I'm done for... I'm late again...\"\nShot note: Medium shot -> close shot, slow then urgent rhythm.\n\n[Shot 2]\nImage: Lin Bufan looks down for the phone. The bedside and floor are in a mess.\nAction task: Show the state of someone who has just been through a chaotic life.\nDialogue: None\nShot note: Keep the environmental details when possible. Do not remove props."
+    },
+    "templateB": {
+      "title": "Template B · Dialogue driven",
+      "content": "### Scene 2: Office cubicle / Morning\n\n[Shot 3]\nImage: The supervisor walks to the desk and slaps a file onto it.\nAction task: Start with pressure, then cut to the protagonist's reaction.\nDialogue: Supervisor: \"The meeting starts in ten minutes. You'd better have an explanation.\"\nShot note: Preserve the supervisor's line as much as possible.\n\n[Shot 4]\nImage: Lin Bufan looks up with panicked eyes, his hands still hovering above the keyboard.\nAction task: Emphasize the pause, guilt, and forced composure.\nDialogue: Lin Bufan: \"I'll fix it right away. Right away.\"\nShot note: If shot parameters are missing, only补 the visual language and do not change the dialogue."
+    }
+  },
+  "assetMatchDialog": {
+    "aiParsedResult": "AI parsed result",
+    "hasReferenceImage": "Has reference image",
+    "noReferenceImage": "No reference image",
+    "reuse": "Reuse",
+    "createNew": "Create new",
+    "title": "Matching project library assets found",
+    "summary": "Found {{matchCount}} matches. {{reuseCount}} are currently set to reuse. Reused assets will keep their reference images and prompts.",
+    "characters": "Characters ({{count}})",
+    "scenes": "Scenes ({{count}})",
+    "props": "Props ({{count}})",
+    "createAllNew": "Create all new",
+    "confirm": "Confirm (reuse {{count}})"
+  },
+  "autoProduction": {
+    "badge": "Auto Mode",
+    "title": "Review scope and budget",
+    "description": "The full plan fills missing episode assets first, then generates frames and videos shot by shot. You can also try one shot first.",
+    "close": "Close",
+    "aiRefiningTitle": "AI is refining recommendations from shot content",
+    "aiRefiningHint": "You can adjust things manually right now. When the AI result comes back, it will not overwrite shots you already changed by hand.",
+    "remainingImages": "Images remaining",
+    "remainingImagesHint": "Images still missing for this automatic run",
+    "remainingImagesBreakdown": "Characters {{characters}} · Scenes {{scenes}} · Props {{props}} · First/last frames {{keyframes}} · Storyboard grids {{nineGrid}}",
+    "remainingVideos": "Videos remaining",
+    "remainingVideosHint": "Videos still to be completed automatically",
+    "remainingVideosBreakdown": "When everything is done, the run will include {{images}} images / {{videos}} videos in total",
+    "nineGridShots": "Storyboard-grid shots",
+    "nineGridShotsHint": "Best for complex action, blocking, or multi-beat shots",
+    "keyframeShots": "First/last-frame shots",
+    "keyframeShotsHint": "Best for steady compositions, emotional close-ups, or simple actions",
+    "defaultAspectRatio": "Default aspect ratio",
+    "defaultAspectRatioHint": "Shots without custom settings will follow the current ratio and default video model",
+    "shotPlanningTitle": "Shot Planning",
+    "shotPlanningHint": "Change the model, duration, keyframes or grid to update the quantities and estimate.",
+    "existingVideo": "Final video already exists",
+    "shotDone": "Done. Auto production will skip this shot",
+    "shotRemaining": "{{images}} images / {{videos}} videos still needed",
+    "storyboardGrid": "Storyboard grid",
+    "keyframes": "Keyframes",
+    "panelCount": "Panels",
+    "panelCountValue": "{{count}} panels",
+    "reuseExistingVideoHint": "This shot already has a final video. The automatic run will reuse it instead of generating it again.",
+    "executionOrderTitle": "Execution order",
+    "executionOrderStep1": "1. Fill in missing character, scene, and prop images first.",
+    "executionOrderStep2": "2. Then generate storyboard-grid or first/last-frame images in shot order.",
+    "executionOrderStep3": "3. After a shot's images are ready, call the video generation API in sequence.",
+    "executionOrderStep4": "4. The call order stays the same as manual clicks. The flow simply chains the steps together automatically.",
+    "preflightTitle": "Before you confirm",
+    "preflightSummary": "This run will generate {{images}} images and {{videos}} videos.",
+    "preflightHint": "If you still want to revise shot content, character settings, or scene descriptions, it is better to go back and adjust them before starting auto mode.",
+    "preflightNoWork": "Most media is already ready. Starting again mainly rechecks and fills the remaining gaps.",
+    "starting": "Starting auto production...",
+    "confirmAndStart": "Confirm and start auto production"
+  },
+  "configPanel": {
+    "title": "Episode settings",
+    "advanced": "Language, model and quality",
+    "shotCount": "≈ {{count}} shots",
+    "projectTitle": "Episode title",
+    "projectTitlePlaceholder": "Enter episode title...",
+    "generationMode": "Creation mode",
+    "generationModeHelpStoryboard": "Advanced mode tries to generate shot by shot from the storyboard you already wrote, preserving order, dialogue, action tasks, and shot notes whenever possible.",
+    "generationModeHelpNovel": "Standard mode works well when you paste a novel excerpt, chapter text, or plot outline and let the system understand the story first.",
+    "outputLanguage": "Output language",
+    "aspectRatio": "Aspect ratio",
+    "aspectRatioHint": "Characters, scenes, storyboards, and videos in this project will follow this ratio by default unless you change it later.",
+    "targetDuration": "Target duration",
+    "targetDurationPlaceholder": "Enter a duration, for example 90s or 3m",
+    "durationCurrent": "The storyboard will be planned for {{seconds}}s ({{formatted}}).",
+    "durationEstimate": "Based on the current default single-shot duration of {{shotDuration}}s, the system estimates around {{shotCount}} shots. {{hint}}",
+    "durationInvalid": "Invalid duration format. Supported examples: 90s, 3m, 3min, 2m30s, 2:30.",
+    "durationSupport": "Supported formats: 90s, 3m, 3min, 2m30s, 2:30.",
+    "storyboardModel": "Storyboard generation model",
+    "modelConfigPrefix": "You can add more models in",
+    "modelConfigLink": "Model settings",
+    "modelConfigSuffix": ".",
+    "visualStyle": "Visual style",
+    "visualStylePlaceholder": "Enter a style, for example watercolor, pixel art, or realistic",
+    "visualStylePreviewLabel": "Inferred reference image",
+    "inferStyleLoading": "Inferring style...",
+    "inferStyle": "Upload an image to infer the style",
+    "inferStyleHint": "Upload a style image you like and the system will infer a style prompt automatically.",
+    "qualityControl": "Quality control",
+    "qualityControlToggle": "Enable storyboard quality checks and auto-fix (recommended)",
+    "qualityControlHint": "When enabled, the system scores the storyboard and fixes common issues automatically, such as missing fields, broken keyframe structures, and invalid asset IDs.",
+    "analyzing": "Analyzing...",
+    "generateStoryboard": "Generate storyboard script",
+    "cancelGeneration": "Cancel generation",
+    "durationHintShort": "Very short durations work best when you keep only one core story beat.",
+    "durationHintMedium": "It is usually best to keep this to 2-4 key story beats to avoid information overload.",
+    "durationHintLong": "This duration can support a fuller setup, development, and emotional progression.",
+    "options": {
+      "durations": {
+        "30s": "30s (Ad)",
+        "60s": "60s (Trailer)",
+        "120s": "2 min (Teaser)",
+        "300s": "5 min (Short film)",
+        "custom": "Custom"
+      },
+      "languages": {
+        "zh": "Chinese",
+        "en": "English (US)",
+        "ja": "Japanese",
+        "fr": "French",
+        "es": "Spanish"
+      },
+      "modes": {
+        "novel": {
+          "label": "Story text",
+          "desc": "Best for pasting a novel excerpt, chapter text, or plot outline and letting the system plan the shots automatically."
+        },
+        "storyboard": {
+          "label": "Existing shots",
+          "desc": "Best for pasting an existing storyboard and preserving shot order, action tasks, and dialogue whenever possible."
+        }
+      },
+      "styles": {
+        "anime": {
+          "label": "Anime",
+          "desc": "Japanese animation style with strong linework"
+        },
+        "2d-animation": {
+          "label": "2D Animation",
+          "desc": "Classic flat-shaded animation language"
+        },
+        "3d-animation": {
+          "label": "3D Animation",
+          "desc": "Stylized 3D animation look"
+        },
+        "cyberpunk": {
+          "label": "Cyberpunk",
+          "desc": "High-tech neon cyberpunk aesthetics"
+        },
+        "oil-painting": {
+          "label": "Oil Painting",
+          "desc": "Painterly textures and fine-art surfaces"
+        },
+        "live-action": {
+          "label": "Live Action",
+          "desc": "Photoreal film and TV style"
+        },
+        "custom": {
+          "label": "Other (Custom)",
+          "desc": "Enter your own style manually"
+        }
+      }
+    },
+    "units": {
+      "hours": "{{count}} hr",
+      "minutes": "{{count}} min",
+      "seconds": "{{count}} sec"
+    }
+  },
+  "optionSelector": {
+    "uploadedStyleReference": "Uploaded style reference image",
+    "stylePreviewHint": "Click a style button to preview its reference image",
+    "helpPrefix": "Tip:"
+  },
+  "validation": {
+    "scriptRequired": "Please enter script content.",
+    "scriptTooLong": "The current script is {{current}} characters long, which exceeds the limit of {{limit}}. Please split it into multiple episodes before generating the storyboard.",
+    "durationRequired": "Please select a target duration.",
+    "durationInvalid": "Invalid target duration. Please use a format such as 90s, 3m, or 2min.",
+    "modelRequired": "Please select or enter a model name.",
+    "styleRequired": "Please select or enter a visual style."
+  },
+  "page": {
+    "projectFallback": "Current project",
+    "continueAction": "Continue",
+    "confirmHighRiskTitle": "{{operation}} will overwrite the current content",
+    "duration": {
+      "secondsOnly": "{{count}} sec",
+      "minutesOnly": "{{count}} min",
+      "minutesAndSeconds": "{{minutes}} min {{seconds}} sec",
+      "planningShots": "{{count}} storyboard entries written",
+      "planningScenes": "{{count}} scenes",
+      "warningLine1": "The current target duration is {{targetDurationLabel}} (about {{targetSeconds}} seconds).",
+      "warningLine2": "Based on the current default shot duration of {{defaultShotDuration}} seconds, the recommended shot budget is about {{recommendedShotBudget}} shots.",
+      "warningLine3": "However, the current content already has {{planningBasisLabel}}. At the current creative density, it needs at least about {{minimumDurationSeconds}} seconds ({{formattedDuration}}).",
+      "warningLine4": "If you continue, the system will try to compress the pacing, but the final cut may still be noticeably longer than the target. We recommend simplifying the scenes first or increasing the target duration.",
+      "warningTitle": "Duration may not match",
+      "continueGenerate": "Continue generating",
+      "adjustDuration": "Adjust duration first"
+    },
+    "styleInference": {
+      "modelRequired": "Please choose or enter a chat model first.",
+      "invalidImage": "Please select an image file (PNG/JPG/WebP).",
+      "confidence": " (confidence {{value}}%)",
+      "success": "Style prompt generated{{confidence}}"
+    },
+    "account": {
+      "goTopUp": "Top up",
+      "goCreateToken": "Create token",
+      "goAccountCenter": "Open account center",
+      "insufficientQuotaTitle": "Insufficient balance",
+      "setupRequiredTitle": "Account setup required before generation",
+      "later": "Later",
+      "missingApiKeyGuide": "No API key for this model. Editing remains available. Set the browser default in Account or a dedicated key in Model Settings. Return to confirm generation.",
+      "insufficientQuotaGuide": "The current account balance is insufficient or no usable subscription is configured, so generation will fail. Please top up or activate a subscription in the account center and come back after it is available.",
+      "missingModelApiKey": "The current model does not have an available API key yet. Please complete the setup first."
+    },
+    "analyze": {
+      "reusedLog": "The configuration has not changed. Reused the existing storyboard result.",
+      "reusedAlert": "No changes were detected. Reused the existing storyboard result.",
+      "reparseScript": "Re-parse script",
+      "continueParse": "Continue parsing",
+      "regenerateShots": "Regenerate storyboard",
+      "continueGenerate": "Continue generating",
+      "preparing": "Preparing the generation flow...",
+      "parsingStructure": "Parsing script structure...",
+      "parsingStructureLog": "Started parsing script structure...",
+      "checkingDuration": "Checking whether the story matches the target duration...",
+      "durationRiskLog": "Duration risk detected: target {{targetDurationLabel}}, but {{planningBasisLabel}} already needs at least {{minimumDuration}}",
+      "cancelledForDurationLog": "Canceled this generation. Please adjust the duration or simplify the story first.",
+      "cancelledForDurationError": "Generation canceled. Please adjust the target duration or simplify the script and try again.",
+      "confirmedContinueLog": "User confirmed continuing. The system will try to compress the pacing.",
+      "incrementalVisuals": "Incremental completion",
+      "fullVisuals": "Full rebuild",
+      "generatingVisualPrompts": "Generating character/scene/prop visual prompts ({{mode}})...",
+      "generatingVisualPromptsLog": "Started generating visual prompts ({{mode}})...",
+      "generatingShots": "Generating storyboard shots...",
+      "generatingShotsReuseLog": "Generating storyboard shots with unchanged-scene reuse enabled...",
+      "generatingShotsLog": "Generating storyboard shots...",
+      "qualityEnabledLog": "Storyboard quality checks and auto-fix are enabled.",
+      "qualityDisabledLog": "Storyboard quality checks are disabled.",
+      "pendingAssetMatchTitle": "Storyboard generated, waiting for asset match confirmation",
+      "pendingAssetMatchBody": "{{count}} shots have been generated. Return to the page to confirm the matches and continue.",
+      "completedTitle": "Storyboard script generated",
+      "completedBody": "{{count}} shots have been generated",
+      "cancelledError": "Generation canceled. Click \"Continue generating storyboard script\" to resume from the checkpoint.",
+      "cancelledLog": "Generation canceled. You can continue from the checkpoint.",
+      "genericErrorPrefix": "Error:",
+      "defaultAiConnectionFailure": "AI connection failed",
+      "cancelling": "Canceling generation...",
+      "cancellingLog": "Canceling the current generation flow...",
+      "continueButton": "Continue generating storyboard script",
+      "generateButton": "Generate storyboard script",
+      "toastGeneratingScript": "Generating script...",
+      "cancelButton": "Cancel generation",
+      "selectedModelLog": "Selected model: {{model}}",
+      "finalModelLog": "Final model: {{model}}",
+      "visualStyleLog": "Visual style: {{style}}",
+      "resumeCheckpointLog": "Checkpoint detected. Resuming from step {{step}}."
+    },
+    "scriptActions": {
+      "needBaseScript": "Please enter some script content first.",
+      "selectModel": "Please choose or enter a model name.",
+      "continueHardLimit": "The current script has reached the single-episode limit of {{limit}} characters. It cannot be continued. Please split it into multiple episodes first.",
+      "continueInProgress": "AI continuing...",
+      "continueTruncated": "The continued content was automatically truncated at the single-episode limit (maximum total length {{limit}} characters).",
+      "continueFailedPrefix": "AI continuation failed",
+      "connectionFailed": "Connection failed",
+      "needScript": "Please enter script content first.",
+      "rewriteInProgress": "AI rewriting...",
+      "noRewriteContent": "AI did not return rewritten content",
+      "rewriteTruncated": "The rewritten result was automatically truncated at the single-episode limit (maximum {{limit}} characters).",
+      "rewriteFailedRestorePrefix": "AI rewrite failed and the original draft was restored",
+      "selectParagraph": "Please select the paragraph to rewrite in the editor first.",
+      "inputInstruction": "Please enter rewrite instructions.",
+      "emptySelection": "The selected content is empty. Please select a paragraph again.",
+      "selectionRewriteInProgress": "AI rewriting selection...",
+      "selectionRewriteFailedPrefix": "AI selection rewrite failed",
+      "undoSuccess": "Reverted the last rewrite"
+    },
+    "shotDefaults": {
+      "actionSummary": "Describe the action here",
+      "cameraMovement": "Pan",
+      "shotSize": "Medium shot",
+      "deleteConfirm": "Are you sure you want to delete {{name}}? This action cannot be undone.",
+      "deleteSuccess": "{{name}} deleted"
+    }
+  }
+}

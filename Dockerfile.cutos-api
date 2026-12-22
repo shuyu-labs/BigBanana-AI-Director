@@ -1,0 +1,29 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY scripts/build-obfuscated-server.mjs ./scripts/build-obfuscated-server.mjs
+COPY server/agent ./server/agent
+COPY server/cutosApiCore.mjs ./server/cutosApiCore.mjs
+COPY server/cutosApiServer.mjs ./server/cutosApiServer.mjs
+COPY server/jianyingApiCore.mjs ./server/jianyingApiCore.mjs
+COPY server/cutos ./server/cutos
+RUN npm run build:server:protected -- cutos-api
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+COPY --from=builder /app/.protected-server/cutos-api.cjs ./protected/cutos-api.cjs
+
+ENV CUTOS_API_PORT=8789
+
+EXPOSE 8789
+
+CMD ["node", "protected/cutos-api.cjs"]

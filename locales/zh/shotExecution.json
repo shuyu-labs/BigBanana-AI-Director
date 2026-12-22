@@ -1,0 +1,871 @@
+{
+  "shotCard": {
+    "more": "{{number}} 更多操作",
+    "quality": {
+      "pass": "通过",
+      "warning": "需优化",
+      "fail": "高风险"
+    },
+    "readiness": "就绪度 {{score}}",
+    "deleteTitle": "删除镜头",
+    "previewAlt": "镜头 {{index}}",
+    "videoGenerated": "视频已生成",
+    "pendingVideo": "待生成视频",
+    "clickToEdit": "点击编辑",
+    "nextStep": "下一步：进入生成视频",
+    "recommendedNextStep": "推荐下一步：进入生成视频"
+  },
+  "status": {
+    "task": {
+      "start": "首帧",
+      "end": "尾帧",
+      "grid": "网格分镜",
+      "video": "视频",
+      "dubbing": "配音"
+    },
+    "failure": {
+      "start": "首帧失败",
+      "end": "尾帧失败",
+      "grid": "网格分镜失败",
+      "video": "视频失败",
+      "dubbing": "配音失败"
+    },
+    "running": "{{task}}生成中",
+    "queued": "排队中",
+    "locked": "已锁定",
+    "review": "待人工审片",
+    "gridReady": "网格分镜已就绪",
+    "frameReady": "首帧已就绪",
+    "noGrid": "缺网格分镜图",
+    "noFrame": "缺首帧",
+    "previous": "已保留上版{{task}}",
+    "details": "查看原因",
+    "unknown": "没有保存失败原因。请先核对输入、模型配置及任务记录，确认服务商未在处理后再重试。",
+    "retryCost": "重试将提交一次新请求，可能重新计费。重试失败时保留已有素材。请先确认服务商没有仍在处理的任务。",
+    "mayCharge": "重试可能重新计费",
+    "retryOptions": "检查后重试",
+    "frameSetup": "设置画面",
+    "videoSetup": "检查视频输入"
+  },
+  "dubbing": {
+    "sectionTitle": "配音模块",
+    "readyStatus": "已就绪",
+    "modes": {
+      "narration": "旁白",
+      "dialogue": "对话"
+    },
+    "selectModel": "选择配音模型",
+    "modelSummary": "默认音色 {{voice}} · 输出 {{format}}",
+    "enableModelFirst": "请先在模型配置中启用配音模型",
+    "selectVoice": "选择音色",
+    "voiceId": "音色 ID",
+    "voiceSummary": "当前音色 {{voice}} · 生成时会覆盖模型默认音色",
+    "customVoiceHelp": "非 GPT Audio 模型可填写该提供方支持的 voice 名称",
+    "textLabel": "配音文本",
+    "useSuggestedText": "使用建议文本",
+    "placeholders": {
+      "dialogue": "请输入对话文本",
+      "narration": "请输入旁白文本"
+    },
+    "generating": "生成中...",
+    "generate": "生成配音",
+    "clearTitle": "清除当前配音",
+    "generatedHelp": "配音已生成，可单独预览并用于后续导出。",
+    "voiceSource": {
+      "character": "继承角色：{{character}}",
+      "episodeDefault": "剧集旁白默认",
+      "modelDefault": "音频模型默认音色",
+      "manual": "手动覆盖",
+      "inheritedHint": "（继承来源：{{inherited}}）"
+    },
+    "resetToInherited": "恢复继承",
+    "batch": {
+      "title": "批量配音",
+      "subtitle": "整集一次完成，失败可单条重试",
+      "scopeLabel": "范围",
+      "scopeMissing": "仅补缺失与失败项",
+      "scopeAll": "全部重新生成",
+      "overwriteTitle": "确认重新配音",
+      "overwriteHint": "将重新生成 {{total}} 条配音，其中 {{count}} 条已有音频将被替换。生成可能再次计费。",
+      "confirmRegenerate": "确认重新生成",
+      "bindVoice": "设置{{name}}的音色",
+      "source": { "dubbing": "配音稿", "dialogue": "镜头对白", "narration": "动作描述" },
+      "willProcess": "将处理 {{count}} 条 · 跳过 {{skipped}} 条（无文本）",
+      "sharedDefault": "多位说话人或未标明说话人的对白共用默认音色：{{voices}}。如需区分角色，请先绑定音色。",
+      "sharedLabel": "共用默认音色",
+      "unknownSpeaker": "未指定说话人",
+      "lineCount": "{{count}} 条",
+      "previewExisting": "试听{{name}}已有配音",
+      "previewLocal": "本机试听{{name}}",
+      "localHint": "仅预听台词节奏，不代表模型音色",
+      "noLocalVoice": "设备无匹配的离线朗读音色",
+      "estimatedDuration": "估读 {{seconds}} 秒",
+      "actualDuration": "音频 {{seconds}} 秒",
+      "planned": "镜头计划 {{seconds}} 秒",
+      "overrun": "超时",
+      "columns": {
+        "shot": "镜头",
+        "mode": "模式",
+        "text": "文本",
+        "voice": "音色",
+        "status": "状态"
+      },
+      "modeDialogue": "对白",
+      "modeNarration": "旁白",
+      "statusPending": "未生成",
+      "statusRunning": "生成中",
+      "statusCompleted": "已完成",
+      "statusFailed": "失败",
+      "statusNoText": "跳过：无文本",
+      "voiceUnbound": "未绑定音色，使用默认",
+      "start": "开始批量配音",
+      "pause": "暂停",
+      "resume": "继续",
+      "stop": "停止",
+      "retryFailed": "重试失败项",
+      "progress": "进度 {{done}}/{{total}}",
+      "summaryMessage": "完成：成功 {{success}} 条，失败 {{failed}} 条",
+      "interruptedError": "页面刷新导致中断，请重试",
+      "runningHint": "正在串行生成，请保持页面打开",
+      "pausedHint": "已暂停，剩余 {{count}} 条",
+      "idleHint": "试听不计费；生成或重试可能计费",
+      "retryItem": "重试"
+    },
+    "voiceFallbackHint": "已切换模型，音色已回退为该模型默认音色"
+  },
+  "editModal": {
+    "defaultPlaceholder": "输入内容...",
+    "defaultInstructionPlaceholder": "可选：输入你希望 AI 调整或强化的要求（如节奏、情绪、动作重点）",
+    "aiGenerating": "AI 正在生成动作建议...",
+    "aiGenerate": "AI 生成动作建议",
+    "instructionLabel": "用户修改要求（可选）",
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "imagePreview": {
+    "title": "图片预览",
+    "fallbackAlt": "预览图",
+    "clickAnywhereClose": "点击任意位置关闭"
+  },
+  "sceneContext": {
+    "sectionTitle": "场景环境",
+    "unassignedScene": "未绑定场景",
+    "unsetTime": "未设置时间",
+    "baseLook": "基础造型",
+    "costume": "服装: {{name}}",
+    "removeCharacterTitle": "移除角色",
+    "addCharacterOption": "+ 添加角色到此镜头",
+    "propsTitle": "道具",
+    "removePropTitle": "移除道具",
+    "addPropOption": "+ 添加道具到此镜头",
+    "mergedReferencesTitle": "自动合并参考图",
+    "mergedReferenceLimitHint": "预览按最严格的 5 张上限预留 1 个系统槽位，确保模板图或连贯性参考图加入后仍然够用。",
+    "mergedTypes": {
+      "character": "角色全景参考",
+      "prop": "道具全景参考",
+      "turnaround": "九宫格合并参考"
+    },
+    "mergedDefaultTitle": "合并参考图",
+    "mergedClickHint": "点击查看合并后的参考图效果",
+    "mergedNotNeeded": "当前镜头参考图暂时不需要合并，系统会直接使用原始参考图。"
+  },
+  "keyframe": {
+    "sectionTitle": "视觉制作",
+    "aiEnhancement": "AI增强提示词",
+    "aiEnhancementOn": "关闭 AI 增强，使用基础提示词快速生成",
+    "aiEnhancementOff": "开启 AI 增强，自动扩展为更完整的镜头提示词",
+    "optimizeBothTitle": "AI 一次性优化起始帧和结束帧提示词",
+    "optimizing": "优化中...",
+    "optimizeBoth": "AI优化两帧",
+    "startFrame": "起始帧",
+    "endFrame": "结束帧",
+    "endFrameOptional": "结束帧（可选）",
+    "optimizePromptTitle": "AI优化{{label}}提示词",
+    "editPromptTitle": "编辑{{label}}提示词",
+    "deleteEndFrameTitle": "删除当前结束帧并移入历史",
+    "preview": "点击预览",
+    "generating": "生成中...",
+    "regenerating": "正在重新生成...",
+    "failed": "生成失败",
+    "retry": "重试",
+    "notGenerated": "未生成",
+    "regenerate": "重新生成",
+    "generate": "生成",
+    "upload": "上传",
+    "history": "历史记录",
+    "versions": "{{count}} 个版本",
+    "viewLargeImage": "查看大图",
+    "use": "使用",
+    "noHistory": "暂无历史版本",
+    "copyPreviousEnd": "复制上一镜头尾帧",
+    "copyNextStart": "复制下一镜头首帧"
+  },
+  "workbench": {
+    "tabs": {
+      "picture": "画面",
+      "action": "动作",
+      "sound": "声音",
+      "review": "检查"
+    },
+    "preview": "预览素材",
+    "manual": {
+      "title": "人工审片",
+      "check": "请播放视频，核对画面、动作、声音与衔接。技术就绪评分不代替人工审片。",
+      "locked": "本镜头已确认。解锁后才能在镜头制作中编辑、重新生成或删除。",
+      "noVideo": "请先完成视频，再确认并锁定。",
+      "lock": "确认并锁定镜头",
+      "unlock": "解锁镜头"
+    },
+    "header": {
+      "title": "镜头详情",
+      "grid": "返回网格",
+      "previous": "上一镜头",
+      "next": "下一镜头",
+      "prompts": "本镜提示词",
+      "expandTitle": "隐藏镜头列表，放大画面",
+      "collapseTitle": "显示镜头列表"
+    },
+    "keyframeMode": {
+      "startEnd": "首尾帧",
+      "startFrameRefs": "首帧/参考图",
+      "keyframe": "关键帧"
+    },
+    "keyframe": {
+      "optionalEndHint": "尾帧为可选项。未提供尾帧时，视频会自动使用首帧模式；补充尾帧可增强镜头结尾和过渡控制。"
+    },
+    "generateBlock": {
+      "needGrid": "请先生成网格分镜，然后再回来生成视频。",
+      "recreateSingleStartFrame": "当前首帧是整张网格分镜图，{{keyframeModeLabel}}模式需要单张首帧，不能直接用整张宫格图生成视频。请切换到“网格分镜”，或先重新生成单张首帧。",
+      "needStartFrame": "请先生成首帧，然后再回来生成视频。"
+    },
+    "keyframeSubtitle": {
+      "gridMode": "网格分镜与首尾帧二选一，当前为网格模式",
+      "endOptional": "先完成首帧；尾帧为可选项，未提供时会使用首帧模式进入视频",
+      "supportsRefs": "先完成单张首帧；角色、场景、道具等参考图会在生成视频时一并带入",
+      "default": "完成首帧后，就可以进入视频生成"
+    },
+    "referenceMessages": {
+      "directRefs": "当前镜头参考图数量未超限，系统会直接使用原始参考图。",
+      "mergePreviewFailed": "参考图合并预览生成失败，实际生成时仍会继续尝试自动压缩参考图。"
+    },
+    "quality": {
+      "grade": {
+        "pass": "通过",
+        "warning": "需优化",
+        "fail": "高风险"
+      },
+      "sourceLabels": {
+        "v1": "规则就绪评分 V1",
+        "v2": "AI就绪评估 V2"
+      },
+      "checkLabels": {
+        "promptReadiness": "提示词完整度",
+        "assetBinding": "已绑定资产",
+        "referenceReadiness": "参考图完备度",
+        "keyframeExecution": "关键帧就绪度",
+        "videoExecution": "视频阶段状态",
+        "continuityRisk": "连贯性风险"
+      },
+      "advice": {
+        "promptReadiness": "建议先补全首帧/尾帧/视频提示词，避免执行歧义。",
+        "assetBinding": "建议先确认场景、角色、道具是否已正确绑定到当前镜头。",
+        "referenceReadiness": "建议补角色/场景/道具参考图，提高生成约束和风格一致性。",
+        "keyframeExecution": "建议先完成关键帧出图，再进入视频生成。",
+        "videoExecution": "如已进入视频阶段，建议确认生成状态和可播放结果；未开始不会直接拉低就绪度。",
+        "continuityRisk": "建议补齐首尾锚点，确保跨镜头连贯。"
+      },
+      "summary": {
+        "ready": "可进入出片流程，核心就绪项已通过。",
+        "fail": "出片风险较高：{{items}}",
+        "warning": "出片前建议优化：{{items}}",
+        "minor": "存在轻微就绪问题：{{items}}"
+      },
+      "badge": "就绪度 {{score}}",
+      "reassessTitle": "使用大模型重新评估当前镜头的出片就绪度",
+      "reassessing": "评估中...",
+      "reassess": "AI重评估",
+      "nextSuggestion": "下一步建议：{{hint}}",
+      "source": "来源：{{source}} · 评估时间：{{time}}",
+      "note": "注：这里衡量的是“能否稳定出片”的就绪度，不是镜头创意质量。评分按阶段动态变化：前期不显示视频项，进入视频生成后才纳入总分。点击每项右侧 ? 可查看依据。",
+      "viewBasis": "查看评分依据",
+      "noBasis": "暂无评分依据。"
+    },
+    "steps": {
+      "context": "1 资产绑定",
+      "narrative": "2 动作台词",
+      "storyboardGrid": "3 网格分镜",
+      "keyframe": "3 关键帧",
+      "video": "4 视频生成"
+    },
+    "flow": {
+      "title": "流程进度",
+      "completed": "{{completed}}/{{total}} 完成"
+    },
+    "recommendations": {
+      "preferGrid": "当前模型推荐网格分镜",
+      "supportsRefs": "当前模型支持单张首帧或网格分镜，生成视频时会附带多参考图",
+      "supportsGridAndEndpoints": "当前模型支持网格分镜与首尾帧",
+      "flexibleInput": "当前模型可按镜头需求选择输入方式"
+    },
+    "primaryAction": {
+      "completeNarrative": {
+        "label": "下一步：完善动作与台词",
+        "hint": "关键帧与网格分镜依赖动作描述，建议先补齐叙事内容。"
+      },
+      "generateGrid": {
+        "label": "下一步：生成网格分镜",
+        "hint": "先生成{{gridLabel}}，再进入视频生成。"
+      },
+      "generateStartFrame": {
+        "label": "下一步：生成首帧",
+        "hint": "先生成首帧，建立镜头视觉锚点。"
+      },
+      "generateOptionalEndFrame": {
+        "label": "可选：生成尾帧",
+        "hint": "补齐尾帧可增强结尾和过渡控制；不提供也会自动使用首帧模式生成视频。"
+      },
+      "generateVideo": {
+        "generatingLabel": "当前镜头视频生成中...",
+        "generatingHint": "当前镜头正在生成视频，请稍候。",
+        "label": "下一步：选择模型并生成视频",
+        "hint": "展开视频区后，先选一个视频模型，再点击“生成当前镜头视频”。"
+      },
+      "reassess": {
+        "generatingLabel": "AI评估中...",
+        "label": "下一步：AI重评估",
+        "hint": "视频已完成，建议做一次最终出片就绪评估。"
+      }
+    },
+    "sections": {
+      "quality": {
+        "title": "技术检查与评分依据",
+        "subtitleWithVideo": "按当前阶段展示就绪项，已纳入视频阶段检查",
+        "subtitleWithoutVideo": "按当前阶段展示就绪项，前期默认不纳入视频阶段检查",
+        "noAssessment": "当前镜头还没有出片就绪度评估结果。"
+      },
+      "context": {
+        "title": "资产上下文",
+        "subtitle": "先确认场景、角色与道具绑定",
+        "noScriptData": "暂无脚本资产数据。"
+      },
+      "narrative": {
+        "title": "动作与台词",
+        "subtitle": "先明确叙事动作，再进入分镜与关键帧",
+        "panelTitle": "叙事内容",
+        "generateAiActionTitle": "AI生成动作建议",
+        "editActionTitle": "编辑动作文本",
+        "editDialogueTitle": "编辑台词",
+        "noAction": "暂无动作描述。",
+        "noDialogue": "暂无台词，点击上方气泡图标添加。"
+      },
+      "keyframe": {
+        "titleGrid": "网格分镜",
+        "titleKeyframe": "关键帧制作"
+      },
+      "video": {
+        "title": "视频生成",
+        "subtitle": "确认本次输入后再提交"
+      },
+      "dubbing": {
+        "title": "配音生成",
+        "subtitle": "为当前镜头生成旁白或角色台词音频"
+      },
+      "advanced": {
+        "title": "拆分镜头",
+        "subtitle": "将当前镜头拆分为多个连续镜头"
+      }
+    },
+    "grid": {
+      "layouts": {
+        "4": "四宫格",
+        "6": "六宫格",
+        "9": "九宫格"
+      },
+      "modeTitle": "镜头驱动模式（2 选 1）",
+      "storyboardMode": "网格分镜",
+      "keyframeMode": "关键帧",
+      "actualMode": "当前实际输入：{{mode}}",
+      "exclusiveHint": "网格分镜与关键帧模式互斥：切换为网格模式后，视频将自动忽略尾帧输入。",
+      "defaultHint": "小优化：8 秒镜头默认推荐六宫格，减少切镜频率。",
+      "generatingDescriptions": "分镜描述生成中...",
+      "generatingImage": "{{gridLabel}}出图中...",
+      "viewGrid": "查看{{gridLabel}}分镜",
+      "confirmGrid": "确认{{gridLabel}}分镜",
+      "generateGrid": "生成{{gridLabel}}分镜",
+      "currentExisting": "当前已有 {{existingGridLabel}} 结果，点击上方按钮将重新生成 {{nextGridLabel}}。",
+      "historyCount": "历史版本 {{count}} 个",
+      "previewAlt": "{{gridLabel}}分镜预览",
+      "clickView": "点击查看并选择镜头"
+    },
+    "advanced": {
+      "splitCountTitle": "拆分镜头数",
+      "splitCountHint": "支持 {{min}}-{{max}} 个；简单场景建议 2-3，复杂场景建议 4-5。",
+      "target": "目标",
+      "countUnit": "个",
+      "shotCount": "{{count}} 镜头",
+      "splitting": "拆镜中...",
+      "splitAction": "AI拆分为 {{count}} 镜头"
+    }
+  },
+  "video": {
+    "currentProvider": "当前提供商",
+    "currentModel": "当前模型",
+    "seconds": "{{count}}秒",
+    "expensiveModel": {
+      "message": "当前选择的是「{{model}}」，{{message}}"
+    },
+    "header": {
+      "title": "生成视频",
+      "editPromptTitle": "预览或编辑视频提示词"
+    },
+    "status": {
+      "generated": "视频已生成",
+      "notGenerated": "未生成视频"
+    },
+    "helper": {
+      "needStartFrame": "请先回到上一步生成首帧；首帧完成后，就可以在这里生成视频。",
+      "hasVideo": "当前镜头视频已生成，你可以直接预览，也可以调整模型后重新生成。",
+      "ready": "首帧已准备好：先选一个视频模型，再点击下方按钮生成这个镜头的视频。"
+    },
+    "model": {
+      "selectLabel": "选择视频模型",
+      "selectAria": "选择视频模型",
+      "selectButton": "选择视频模型",
+      "listAria": "视频模型列表",
+      "genericModel": "模型",
+      "mode": {
+        "async": "异步",
+        "sync": "同步"
+      },
+      "source": {
+        "directVidu": "直连 Vidu",
+        "builtinAntsk": "内置 AntSK",
+        "builtinProvider": "内置 {{provider}}",
+        "customProvider": "自定义 {{provider}}"
+      },
+      "recommendedMode": {
+        "omni": "首帧 + 多参考图",
+        "gridOrStart": "九宫格/首帧",
+        "startFrameRefs": "首帧/参考图",
+        "gridOrStartEnd": "网格/首尾帧",
+        "startOrStartEnd": "首帧/首尾帧",
+        "recommendGrid": "推荐网格分镜",
+        "startFrame": "首帧",
+        "byShot": "按镜头选择"
+      },
+      "matchingCustom": "当前选中的是预置模型。如需切换到你自己配置的同名接入，可选 ID: {{id}}",
+      "summary": {
+        "async": "支持 {{aspectRatios}}，可选 {{durations}}秒",
+        "sync": "同步模式，支持 {{aspectRatios}}"
+      },
+      "unsupportedProjectRatio": "当前项目比例 {{aspectRatio}} 不受该模型支持。切换模型不会自动改写项目比例，如需继续请手动切换项目比例。"
+    },
+    "priceHint": "价格提示: {{hint}}",
+    "apiKey": {
+      "global": "使用本机默认 Key；修改后将影响使用默认 Key 的所有项目。返回此页不会自动提交。",
+      "dedicated": "仅使用模型或 {{provider}} 提供方的专用 Key，不使用本机默认 Key。",
+      "order": "优先使用模型 Key，其次是 {{provider}} 提供方 Key，最后使用本机默认 Key。设置跨项目生效。",
+      "requiredTitle": "当前模型需要 {{provider}} 专用 API Key",
+      "requiredDetail": "未检测到该模型或 {{provider}} 提供商的 Key。此模型不会使用 AntSK 全局 Key，请先到模型配置里设置后再生成。",
+      "footer": "请选择并配置 {{provider}} API Key（模型 Key 或 {{provider}} 提供商 Key）"
+    },
+    "capabilities": {
+      "title": "模型能力卡",
+      "durationFixed": "固定 {{seconds}} 秒",
+      "durationSelectable": "{{durations}} 秒可选",
+      "inputModeReference": "首帧 + 参考图（总输入最多 {{count}} 张）",
+      "inputModeStartOrStartEnd": "首帧或首尾帧",
+      "inputModeViduQ3": "1 张图生视频 / 2 张首尾帧 / 3-{{count}} 张多参考图",
+      "inputModeOmni": "首帧 + 场景/角色/道具参考图（合计最多 {{count}} 张）",
+      "workflowOmni": "固定多参考图模式，首帧作为起始构图参考；不传尾帧",
+      "endFrameViduQ3": "仅两张图时支持首尾帧",
+      "inputModeSingle": "单图驱动",
+      "referenceSupported": "支持（总输入最多 {{count}} 张，含首帧）",
+      "supported": "支持",
+      "unsupported": "不支持",
+      "workflowReference": "首帧 + 场景/角色/道具参考图",
+      "workflowGridThenStartEnd": "优先九宫格分镜，其次首尾帧",
+      "workflowGridThenStart": "优先九宫格分镜，其次首帧图",
+      "workflowStartEndThenStart": "优先首尾帧，简单镜头可只用首帧",
+      "workflowStartOnly": "优先首帧图",
+      "labels": {
+        "inputMode": "输入方式",
+        "endFrame": "尾帧",
+        "referenceImages": "参考图",
+        "duration": "时长",
+        "aspectRatio": "画幅",
+        "workflow": "工作流建议"
+      },
+      "ignoreEndFrame": "当前模型不支持尾帧，本次不会发送尾帧。"
+    },
+    "plan": {
+      "send": "本次发送：{{inputs}} · {{ratio}} · {{duration}} 秒",
+      "ignored": "忽略：{{items}}",
+      "start": "首帧 1 张",
+      "grid": "网格分镜整图 1 张",
+      "end": "尾帧 1 张",
+      "endReference": "尾帧 1 张（作为参考图）",
+      "references": "参考图 {{count}} 张",
+      "alternateStart": "单张首帧（已选网格）",
+      "alternateGrid": "网格分镜（已选关键帧）",
+      "gridEnd": "尾帧（网格模式）",
+      "modelEnd": "尾帧（模型不支持）",
+      "noReferences": "参考图 {{count}} 张（模型不支持）",
+      "duplicates": "参考图 {{count}} 张（与关键帧重复）",
+      "limit": "参考图 {{count}} 张（超出模型上限）",
+      "composites": "部分参考图已合并，张数按实际合并结果计算。",
+      "q3Pair": "Vidu Q3 的两张输入会被当作首尾帧。当前缺尾帧，请补充至少一张不同的参考图，或移除参考图。",
+      "preparing": "正在核对本次输入…",
+      "unavailable": "模型 {{model}} 不可用。请先启用它，或手动切换模型。",
+      "failed": "未能准备参考图。请检查素材后重试。"
+    },
+    "quality": {
+      "label": "清晰度",
+      "standard": "标准"
+    },
+    "settingsTitle": "视频设置",
+    "preview": {
+      "loadingTitle": "视频加载中",
+      "unavailableTitle": "视频文件不可用",
+      "loadingDetail": "正在解析当前视频文件引用...",
+      "unavailableDetail": "当前镜头仍保留了视频记录，但文件已经无法读取。常见原因是切换浏览器/域名、清理站点数据，或外部视频链接已失效。",
+      "empty": "生成完成后，可在这里预览视频"
+    },
+    "downloadFailure": {
+      "title": "自动下载失败",
+      "detail": "自动下载连续 {{attempts}} 次失败，可复制原始视频链接并在浏览器中手动下载。",
+      "copy": "复制视频链接",
+      "copied": "已复制",
+      "copyTitle": "复制原始视频下载链接",
+      "copyFailed": "复制失败，请稍后重试或手动复制链接。"
+    },
+    "history": {
+      "title": "历史记录",
+      "versions": "{{count}} 个版本",
+      "noHistory": "暂无历史版本",
+      "loading": "加载中",
+      "use": "使用"
+    },
+    "button": {
+      "retry": "重试本镜视频",
+      "generate": "生成当前镜头视频",
+      "regenerate": "重新生成当前镜头视频",
+      "generating": "正在生成当前镜头视频 ({{aspectRatio}}, {{target}})..."
+    },
+    "blockReasons": {
+      "needStartFrame": "请先生成首帧，再回来点击“生成当前镜头视频”。",
+      "providerKey": "当前模型需要 {{provider}} 专用 API Key，配置后才能生成。",
+      "unsupportedRatio": "当前比例 {{aspectRatio}} 不受 {{model}} 支持，请切换比例或更换模型。"
+    },
+    "brokenReference": "当前视频文件引用已失效。若按钮可点击，可直接重新生成；若仍是灰色，请先按上面的提示补齐首帧或切换输入模式。",
+    "noEndFrameHint": "未检测到尾帧，将自动使用首帧模式生成视频"
+  },
+  "nineGrid": {
+    "title": "网格分镜预览",
+    "layout": {
+      "4": "四宫格",
+      "6": "六宫格",
+      "9": "九宫格"
+    },
+    "common": {
+      "cancel": "取消",
+      "save": "保存",
+      "use": "使用"
+    },
+    "alerts": {
+      "selectPanelAsStartFrame": {
+        "message": "选择某一格作为首帧将进入「单帧首帧」模式，不再是网格分镜模式。是否确认？",
+        "confirm": "确认裁剪"
+      }
+    },
+    "validation": {
+      "countMismatch": "面板数量异常：当前 {{current}}，应为 {{expected}}。",
+      "emptyFields": "第 {{panelNo}} 格存在空字段，请补全景别、机位和描述。",
+      "indexMismatch": "第 {{panelNo}} 格 index 异常（当前 {{current}}，应为 {{expected}}），请重新生成描述。",
+      "wordCount": "第 {{panelNo}} 格 description 需为 10-30 个英文词（当前 {{count}}）。",
+      "duplicateCombo": "存在重复视角组合：{{shotSize}}/{{cameraAngle}}。请调整为不同机位或景别。",
+      "shotSizeVariety": "景别多样性不足：当前仅 {{current}} 种，至少需要 {{minimum}} 种。",
+      "saveEmptyFields": "第 {{panelNo}} 格存在空字段，请补全后再保存。",
+      "finishEditingFirst": "请先保存或取消当前正在编辑的面板。",
+      "reviseInstructionRequired": "请先输入改写要求。"
+    },
+    "header": {
+      "title": "{{gridName}}分镜预览",
+      "regenerateImageTitle": "保留镜头描述，仅重新生成{{gridName}}图片",
+      "regenerateImage": "重新生成图片",
+      "regenerateAllTitle": "重新生成镜头描述和图片",
+      "regenerateDescriptions": "重新生成描述"
+    },
+    "badges": {
+      "pending": "待确认",
+      "advanced": "高级"
+    },
+    "loading": {
+      "panels": {
+        "title": "正在生成镜头描述...",
+        "description": "AI正在将镜头拆分为{{panelCount}}个不同视角，请耐心等待"
+      },
+      "image": {
+        "title": "正在生成{{gridName}}图片...",
+        "description": "根据确认的镜头描述生成预览图，请耐心等待"
+      }
+    },
+    "failed": {
+      "title": "生成失败",
+      "imageDescription": "{{gridName}}图片生成失败，您可以重新确认生成或修改描述后重试",
+      "panelDescription": "镜头描述生成失败，请重试",
+      "retryImage": "重试生成图片"
+    },
+    "review": {
+      "title": "AI已生成{{panelCount}}个镜头描述，请检查后确认",
+      "description": "点击任意镜头可编辑其景别、机位角度和描述内容。确认无误后点击「确认并生成图片」按钮。",
+      "translateTitle": "将英文描述翻译为中文展示（不替换英文原文）",
+      "translating": "翻译中...",
+      "translate": "AI翻译为中文",
+      "showEnglish": "显示英文原文",
+      "showChinese": "显示中文译文",
+      "noChinese": "尚未生成中文译文",
+      "reviseLabel": "AI修改要求",
+      "revisePlaceholder": "例如：加强紧张感，镜头从稳到动，前3格偏建立环境，后3格强化人物情绪。",
+      "revising": "AI修改中...",
+      "revise": "AI按要求修改",
+      "edit": "编辑",
+      "confirmHint": "确认{{panelCount}}个镜头描述无误后，将根据这些描述生成一张{{cols}}x{{rows}}{{gridName}}分镜预览图",
+      "later": "稍后确认",
+      "confirmAndGenerate": "确认并生成图片"
+    },
+    "edit": {
+      "shotSize": "景别",
+      "shotSizePlaceholder": "例如：中景",
+      "cameraAngle": "机位",
+      "cameraAnglePlaceholder": "例如：平视",
+      "description": "画面描述"
+    },
+    "completed": {
+      "panelList": "视角列表 ({{panelCount}})",
+      "historyTitle": "历史记录",
+      "historyVersions": "{{count}} 个版本",
+      "historyAlt": "历史版本 {{index}}",
+      "noHistory": "暂无历史版本",
+      "selectedMessage": "已选择面板 {{index}}: {{shotSize}} / {{cameraAngle}}",
+      "noSelectionMessage": "可直接使用整张{{gridName}}图作为首帧，或点击选择某个格子裁剪使用",
+      "cropSelected": "裁剪选中格用作首帧",
+      "useWholeImage": "整图用作首帧"
+    },
+    "pending": {
+      "title": "网格分镜预览",
+      "descriptionLine1": "AI将自动将当前镜头拆分为多视角，",
+      "descriptionLine2": "生成网格分镜预览图，帮助你选择最佳构图方案",
+      "start": "开始生成"
+    }
+  },
+  "page": {
+    "currentProject": "当前项目",
+    "frameLabels": {
+      "start": "首帧",
+      "end": "尾帧"
+    },
+    "common": {
+      "later": "稍后",
+      "delete": "删除",
+      "cancel": "取消",
+      "confirm": "确认"
+    },
+    "errors": {
+      "moderationBlocked": "提示词可能被风控拦截，请修改提示词后重试。",
+      "serverBusy": "服务器繁忙，请稍后重试。",
+      "retryLater": "请稍后重试。",
+      "imageGenerationFailed": "图片生成失败，请稍后重试。"
+    },
+    "account": {
+      "goBilling": "去充值",
+      "goTokens": "去创建令牌",
+      "goAccount": "去账户中心",
+      "insufficientQuotaMessage": "当前账户余额不足或未配置可用订阅，继续生成会失败。请先前往账户中心充值或开通订阅，到账后再返回继续生成。",
+      "missingApiKeyMessage": "尚未配置可用的 API Key，不影响继续编辑。可在账户中心创建令牌并设为本机默认 Key，对使用默认配置的项目生效。专用模型或提供方需单独设置。返回后请确认输入并手动提交。",
+      "insufficientQuotaTitle": "当前额度不足",
+      "setupRequiredTitle": "生成前需要先完成账户准备"
+    },
+    "quality": {
+      "sourceAi": "AI V2",
+      "sourceFallback": "规则回退 V1",
+      "updated": "出片就绪度已更新（{{sourceLabel}}）：{{score}} 分",
+      "updateFailed": "AI重评估失败：{{message}}"
+    },
+    "delete": {
+      "confirm": "确定要删除 {{displayName}} 吗？本页可撤销最近一次删除。",
+      "undo": "撤销删除",
+      "success": "{{displayName}} 已删除"
+    },
+    "keyframe": {
+      "referenceTrimNote": "，并已进一步限制为 {{count}} 张",
+      "characterPanoramaToast": "角色参考图过多，已自动将 {{count}} 张角色图拼成 1 张全景参考图{{trimNote}}。",
+      "limitNoteWithContinuity": "（含连贯性参考图）",
+      "referenceLimitToast": "参考图数量 {{requested}} 超过模型上限，已自动限制为 {{effective}} 张{{limitNote}}。",
+      "preflightFailed": "关键帧预检未通过：\n{{issues}}",
+      "preflightNotice": "关键帧预检提醒：\n{{issues}}",
+      "promptAutoAdjusted": "提示词疑似触发图片风控，系统已自动回填一版更稳妥的提示词，可直接再次尝试。",
+      "generateFailed": "生成失败: {{message}}",
+      "selectImageFile": "请选择图片文件！",
+      "readFileFailed": "读取文件失败！"
+    },
+    "notifications": {
+      "frameDoneTitle": "{{frameLabel}}已完成: {{shotName}}",
+      "frameDoneBody": "{{frameLabel}}图片生成完成",
+      "batchStartFramesTitle": "首帧批量生成已完成",
+      "batchStartFramesBody": "完成 {{successCount}}/{{total}} 个镜头首帧",
+      "nineGridPanelsReadyTitle": "{{gridName}}分镜描述已就绪: {{shotName}}",
+      "nineGridPanelsReadyBody": "可以回到页面确认描述并生成宫格图",
+      "nineGridImageReadyTitle": "{{gridName}}宫格图已完成: {{shotName}}",
+      "nineGridImageReadyBody": "九宫格分镜图片生成完成"
+    },
+    "endFrameDelete": {
+      "confirm": "删除当前结束帧后，可在历史记录中重新选回。是否继续？",
+      "success": "结束帧已删除，可在历史记录中恢复。"
+    },
+    "dubbing": {
+      "clearConfirm": "清除当前配音后，已生成的音频会从当前分镜中移除。是否继续？",
+      "clearAction": "清除配音",
+      "clearSuccess": "当前配音已清除。",
+      "interrupted": "任务中断，请重新生成",
+      "enterDialogue": "请先填写对话文本",
+      "enterNarration": "请先填写旁白文本",
+      "generateSuccess": "配音生成成功",
+      "generateFailedFallback": "配音生成失败，请稍后重试。",
+      "generateFailed": "配音生成失败: {{message}}"
+    },
+    "videoModes": {
+      "startFrameRefs": "首帧/参考图",
+      "startEnd": "首尾帧",
+      "keyframe": "关键帧"
+    },
+    "video": {
+      "needStoryboardGrid": "请先生成网格分镜！",
+      "needStartFrame": "请先生成起始帧！",
+      "startFrameStillGrid": "当前首帧仍是整张网格分镜图。切换到{{keyframeModeLabel}}模式后，请先重新生成单张首帧，再生成视频。",
+      "ignoredEndFrameGrid": "网格分镜模式已忽略尾帧。",
+      "ignoredEndFrameModel": "{{modelName}} 不支持尾帧，已忽略尾帧。",
+      "promptCompressed": "视频提示词已由 {{model}} 压缩：{{original}} -> {{final}} 字符",
+      "preflightFailed": "视频预检未通过：\n{{issues}}",
+      "preflightNotice": "视频预检提醒：\n{{issues}}",
+      "generateFailed": "视频生成失败: {{message}}"
+    },
+    "copyPreviousEndMissing": "上一个镜头还没有生成结束帧",
+    "copyNextStartMissing": "下一个镜头还没有生成起始帧",
+    "batch": {
+      "confirm": {
+        "missing": "仅生成 {{count}} 个缺失的单张首帧，不会重跑已有视频或失败任务。提交后可能计费。",
+        "failed": "仅重试 {{count}} 个失败的首帧任务，不会重跑视频和成功项。将提交新请求，可能重新计费；失败时保留已有素材。",
+        "regenerate": "重新生成 {{count}} 个已有单张首帧？不包括网格、已锁定或处理中的镜头。将提交新请求，可能重新计费。"
+      },
+      "confirmRegenerate": "确定要重新生成所有镜头的首帧吗？这将覆盖现有图片。",
+      "progressRegenerate": "正在重新生成所有首帧...",
+      "progressGenerateMissing": "正在批量生成缺失的首帧...",
+      "progressShot": "正在生成镜头 {{current}}/{{total}}...",
+      "completionTitle": "首帧已准备好",
+      "completionMessage": "已完成 {{successCount}}/{{total}} 个镜头首帧。\n\n下一步请点击进入镜头生成视频，让画面动起来。\n建议从 {{nextShotLabel}} 开始。",
+      "nextShotFallback": "下一个镜头",
+      "goGenerateVideoForShot": "去生成 {{nextShotLabel}} 视频",
+      "goGenerateVideo": "去生成视频"
+    },
+    "aiAction": {
+      "needPrompts": "请先生成或编辑首帧和尾帧的提示词，以便AI更好地理解场景",
+      "failed": "AI动作生成失败: {{message}}"
+    },
+    "sceneMissing": "找不到场景信息",
+    "optimize": {
+      "singleSuccess": "{{frameLabel}}提示词已优化",
+      "bothSuccess": "起始帧和结束帧提示词已优化",
+      "failed": "AI优化失败: {{message}}"
+    },
+    "split": {
+      "title": "AI拆分镜头",
+      "confirmAction": "确认拆分",
+      "confirmMessage": "AI拆分镜头会将当前镜头按不同景别与视角拆分为多个子镜头，原镜头将被替换为拆分后的子镜头序列。此操作不可撤销，建议在拆分前确认镜头内容已编辑完成。\n\n本次将严格拆分为 {{count}} 个子镜头。\n\n确定要继续拆分吗？",
+      "successRepaired": "镜头已拆分为 {{count}} 个子镜头，台词守恒校验未通过，已自动回填到第 {{repairedIndex}} 个子镜头。",
+      "successWithDialogueAudit": "镜头已拆分为 {{count}} 个子镜头，台词守恒校验通过。",
+      "success": "镜头已拆分为 {{count}} 个子镜头",
+      "failed": "拆分失败: {{message}}"
+    },
+    "nineGrid": {
+      "panelsGenerated": "已生成 {{count}} 个镜头描述，请检查并编辑后确认生成图片",
+      "panelGenerationFailed": "镜头描述生成失败: {{message}}",
+      "referenceLimitToast": "参考图数量 {{count}} 超过模型上限，已自动限制为 5 张。",
+      "referenceTrimNote": "，并已进一步限制为 {{count}} 张",
+      "characterPanoramaToast": "角色参考图过多，已自动将 {{count}} 张角色图拼成 1 张全景参考图{{trimNote}}。",
+      "imageGenerated": "{{gridName}}分镜图片生成完成！",
+      "imageGenerationFailed": "网格图片生成失败: {{message}}",
+      "historyRestored": "已恢复九宫格历史版本",
+      "translationSuccess": "已生成中文翻译展示，可切换查看。",
+      "translationFailedFallback": "翻译失败，请稍后重试。",
+      "translationFailed": "翻译失败: {{message}}",
+      "reviseInstructionRequired": "请输入改写要求后再执行 AI 修改。",
+      "reviseSuccess": "AI 已按你的要求改写九宫格文案，请复核后生成图片。",
+      "reviseFailedFallback": "改写失败，请稍后重试。",
+      "reviseFailed": "AI修改失败: {{message}}",
+      "panelSelectedAsStartFrame": "已将「{{shotSize}}/{{cameraAngle}}」视角设为首帧",
+      "cropFailed": "裁剪失败: {{message}}",
+      "wholeGridAsStartFrame": "已将网格整图设为首帧"
+    },
+    "emptyState": "还没有镜头。请先在剧本阶段生成分镜表。",
+    "openScript": "前往剧本",
+    "positionMoved": "原镜头已不存在，已定位到相邻的 {{number}}。",
+    "filters": {
+      "label": "筛选镜头",
+      "all": "全部",
+      "failed": "仅失败",
+      "missing": "缺首帧",
+      "review": "待审",
+      "empty": "没有符合筛选条件的镜头。",
+      "reset": "查看全部镜头"
+    },
+    "toolbar": {
+      "title": "镜头制作",
+      "more": "更多",
+      "retryStarts": "仅重试失败首帧（{{count}}）",
+      "inspectFailure": "检查失败项",
+      "openShot": "查看镜头",
+      "subtitle": "Shot Production",
+      "aspectRatio": "比例",
+      "aiEnhancement": "AI增强提示词",
+      "readiness": "就绪度 {{score}}",
+      "completed": "{{count}} / {{total}} 完成",
+      "startFrames": "首帧 {{count}}/{{total}}",
+      "videos": "视频 {{count}}/{{total}}",
+      "regenerateAllStartFrames": "重做已有单张首帧",
+      "batchGenerateStartFrames": "批量生成首帧（{{count}}）",
+      "voiceSettings": "声音设置",
+      "batchDubbing": "批量配音"
+    },
+    "videoGuide": {
+      "title": "首帧已全部就绪，下一步请进入镜头生成视频",
+      "description": "已完成 {{startCount}}/{{shotCount}} 个镜头首帧，视频完成 {{videoCount}}/{{shotCount}}。现在请点击进入镜头继续生成视频，建议从 {{shotName}} 开始。",
+      "cta": "设置 {{shotName}} 视频",
+      "dismiss": "我知道了"
+    },
+    "loadedShots": "加载更多（{{count}} / {{total}}）",
+    "videoModelChanged": "已切换视频模型：{{modelName}}",
+    "editModal": {
+      "titles": {
+        "action": "编辑叙事动作",
+        "dialogue": "编辑台词",
+        "keyframe": "编辑关键帧提示词",
+        "video": "编辑视频提示词"
+      },
+      "placeholders": {
+        "action": "描述镜头的动作和内容...",
+        "dialogue": "输入镜头台词（留空表示无台词）...",
+        "keyframe": "输入关键帧的提示词...",
+        "video": "输入视频生成的提示词..."
+      }
+    }
+  },
+  "voiceSettings": {
+    "title": "声音设置",
+    "description": "设置本集默认配音模型与旁白音色。未绑定音色的旁白镜头会自动使用这里的配置。",
+    "defaultModel": "默认配音模型",
+    "narrationVoice": "旁白音色",
+    "narrationVoiceHint": "旁白默认音色：{{voice}}",
+    "clearNarration": "清除旁白默认"
+  }
+}

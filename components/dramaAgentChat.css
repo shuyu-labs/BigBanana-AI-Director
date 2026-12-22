@@ -1,0 +1,119 @@
+/* One conversation, with the same warm paper and ink as the studio. */
+.drama-agent-dialog[role="dialog"] {
+  --da-gutter: clamp(18px, 3vw, 32px);
+  --da-paper: color-mix(in srgb, var(--bg-primary) 62%, var(--bg-base));
+  --da-gold: #ffda69;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: min(660px, calc(100vw - 40px));
+  max-width: none;
+  height: min(760px, 84dvh);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 22px;
+  background: var(--da-paper);
+  color: var(--text-primary);
+  box-shadow: 0 24px 80px #140b0326, 0 4px 16px #140b0312;
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.drama-agent-dialog button { transition: background-color .15s, color .15s; }
+.drama-agent-dialog button:disabled { cursor: not-allowed; opacity: .48; }
+.drama-agent-dialog :is(button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.drama-agent-dialog svg { flex-shrink: 0; }
+.drama-agent-dialog summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; }
+.drama-agent-dialog summary::-webkit-details-marker { display: none; }
+.drama-agent-dialog details[open] > summary svg:last-child { transform: rotate(180deg); }
+.da-header { display: flex; align-items: center; flex-shrink: 0; gap: 8px; padding: 14px 18px 14px 24px; }
+.da-header h2 { font-size: 16px; font-weight: 650; white-space: nowrap; }
+.da-header p { flex: 1; min-width: 0; font-size: 13px; color: var(--text-tertiary); }
+.da-header p::before { content: ''; display: inline-block; height: 12px; vertical-align: -1px; border-left: 1px solid var(--border-secondary); margin: 0 13px 0 5px; }
+.da-brand { transform: rotate(-8deg); color: var(--accent-text); }
+.da-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--text-secondary); flex-shrink: 0; }
+.da-icon:hover, .da-icon[aria-expanded=true], .da-menu button:enabled:hover, .da-quiet:enabled:hover { background: var(--nav-hover-bg); color: var(--text-primary); }
+.da-more { position: relative; }
+.da-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 3; width: max-content; min-width: 170px; padding: 5px; background: var(--bg-surface); border: 1px solid var(--border-primary); border-radius: 14px; box-shadow: 0 8px 26px #0001; }
+.da-menu button { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; font-size: 14px; width: 100%; }
+.da-menu svg { width: 16px; height: 16px; color: var(--text-tertiary); }
+.da-thread, .da-panel { position: relative; flex: 1; min-height: 0; }
+.da-scroll { height: 100%; overflow-anchor: none; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+.da-welcome { min-height: 100%; padding: 14px var(--da-gutter) 26px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+.da-welcome > img { height: clamp(72px, 12dvh, 118px); margin-bottom: 16px; filter: drop-shadow(0 5px 5px #66352312); }
+.da-welcome h2 { font-weight: 650; font-size: clamp(21px, 3vw, 26px); line-height: 1.4; letter-spacing: -.025em; text-wrap: balance; }
+.da-welcome p { margin: 6px 0 24px; color: var(--text-tertiary); font-size: 14px; text-wrap: balance; }
+.da-ideas { display: grid; gap: 7px; width: min(100%, 334px); }
+.da-ideas button { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-secondary); font-size: 14px; }
+.da-ideas svg:first-child { color: var(--accent-text); }
+.da-ideas svg:last-child { margin-left: auto; opacity: .65; }
+.da-ideas button:hover, .da-template:hover { color: var(--text-primary); background: var(--accent-bg); border-color: var(--accent-border); }
+.da-messages { display: flex; flex-direction: column; padding: 14px var(--da-gutter) 18px; gap: 23px; }
+.da-user { align-self: flex-end; white-space: pre-wrap; background: var(--bg-elevated); padding: 10px 16px; max-width: 85%; border-radius: 18px 18px 4px 18px; }
+.da-response { display: flex; align-items: flex-start; gap: 12px; padding-right: 12px; }
+.da-response > img { margin-top: -4px; width: 32px; height: 33px; flex-shrink: 0; }
+.da-response .agent-markdown { min-width: 0; line-height: 1.8; }
+.da-response[data-tone=error], .da-receipt[data-tone=error] { color: var(--error-text); }
+.da-receipt, .da-progress, .da-notice { font-size: 13px; color: var(--text-tertiary); }
+.da-progress, .da-notice { display: flex; align-items: center; gap: 9px; }
+.da-notice { margin: 0 0 7px 8px; }
+.da-receipt { margin-left: 44px; }
+.da-receipt[data-tone=success] summary svg:first-child { color: var(--success-text); }
+.da-receipt p { padding: 6px 0 0 21px; }
+.da-progress svg { color: var(--accent-text); }
+.da-latest { position: absolute; right: var(--da-gutter); bottom: 8px; background: var(--bg-surface); border: 1px solid var(--border-primary); box-shadow: 0 2px 6px #0001; }
+.da-proposal { margin-left: 44px; border: 1px solid var(--accent-border); border-radius: 16px; background: var(--bg-surface); padding: 16px 18px; }
+.da-response + .da-proposal { margin-top: -10px; }
+.da-proposal > div + div:not(.da-actions) { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border-subtle); }
+.da-proposal h3, .da-change h3 { font-weight: 600; }
+.da-proposal p, .da-change p, .da-settings p, .da-template p { margin-top: 4px; font-size: 13px; color: var(--text-secondary); white-space: pre-wrap; }
+.da-proposal summary { font-size: 13px; color: var(--accent-text); margin-top: 6px; }
+.da-proposal .da-caution { display: flex; align-items: center; gap: 6px; color: var(--warning-text); margin-top: 10px; }
+.da-actions, .da-tools { display: flex; align-items: center; gap: 6px; }
+.da-actions { margin-top: 16px; flex-wrap: wrap; }
+.da-primary, .da-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 4px 10px; border-radius: 10px; color: var(--text-tertiary); font-size: 13px; }
+.da-primary { padding: 6px 15px; background: var(--btn-primary-bg); color: var(--btn-primary-text); font-weight: 600; }
+.da-primary:enabled:hover { background: var(--btn-primary-hover); }
+.da-footer { padding: 10px 22px 22px; flex-shrink: 0; }
+.da-compose { padding: 14px 12px 10px; background: var(--bg-surface); border: 1px solid var(--border-secondary); border-radius: 19px; box-shadow: 0 4px 14px #20150708; }
+.da-compose:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-bg); }
+.da-compose textarea { display: block; width: 100%; min-height: 44px; max-height: min(190px, 24dvh); resize: none; padding: 0 6px; line-height: 1.55; background: transparent; outline: none; }
+.da-compose textarea::placeholder, .da-fields input::placeholder { color: var(--text-muted); }
+.da-tools { margin-top: 6px; }
+.da-tools .da-quiet { padding: 3px 7px; }
+.da-send { flex-shrink: 0; margin-left: auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--da-gold); color: #2a1c16; }
+.da-send:enabled:hover { background: #ffcf39; }
+.drama-agent-dialog .da-send:disabled { background: var(--bg-deep); color: var(--text-muted); opacity: 1; }
+.da-panel { padding: 12px var(--da-gutter) var(--da-gutter); }
+.da-settings details, .da-change { border-bottom: 1px solid var(--border-subtle); padding: 16px 0; }
+.da-settings summary { justify-content: space-between; font-weight: 600; }
+.da-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 14px; padding: 16px 0 4px; font-size: 13px; }
+.da-fields :is(input,textarea) { display: block; width: 100%; padding: 8px 12px; margin-top: 4px; border-radius: 9px; border: 1px solid var(--border-secondary); background: var(--bg-surface); outline-color: var(--accent); }
+.da-template { width: 100%; text-align: left; padding: 14px 38px 14px 14px; border-radius: 12px; position: relative; }
+.da-template span { font-weight: 600; }
+.da-template svg { position: absolute; top: 20px; right: 12px; }
+.da-change button { margin-top: 8px; border: 1px solid var(--border-secondary); }
+.da-reset { margin: 12dvh auto 0; width: min(360px, 100%); }
+.da-reset > .da-quiet { margin: 24px 0 0 -10px; color: var(--error-text); }
+@media (max-width: 600px) {
+  .drama-agent-dialog[role="dialog"] { width: 100vw; height: 100dvh; right: 0; bottom: 0; border: none; border-radius: 0; }
+  .da-header { padding: max(10px, env(safe-area-inset-top)) 10px 10px 16px; gap: 6px; }
+  .da-header p { font-size: 12px; }
+  .da-header p::before { margin: 0 8px 0 2px; }
+  .da-footer { padding: 10px 12px max(14px, env(safe-area-inset-bottom)); }
+  .da-compose textarea { font-size: 16px; }
+  .da-proposal, .da-receipt { margin-left: 0; }
+  .da-response { gap: 8px; padding-right: 0; }
+}
+@media (max-height: 760px) {
+  .da-welcome { padding-block: 8px; }
+  .da-welcome > img { height: 62px; margin-bottom: 7px; }
+  .da-welcome p { margin-bottom: 12px; }
+  .da-ideas button { padding: 6px 12px; }
+  .da-header { padding-block: 8px; }
+  .da-footer { padding-block: 5px 10px; }
+}
+@media (max-height: 650px) {
+  .drama-agent-dialog[role="dialog"] { height: calc(100dvh - 16px); bottom: 8px; }
+  .da-compose textarea { min-height: 24px; max-height: 16dvh; }
+}

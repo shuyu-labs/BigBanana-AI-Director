@@ -1,0 +1,620 @@
+{
+	"quick": {
+		"title": "先写一条世界规则",
+		"hint": "跨集沿用的规则写在这里。地图、地点和势力可以以后再补。",
+		"rule": "世界规则",
+		"example": "例如：每天午夜，全城的钟会同时停下，只有河上的渡船还能移动。",
+		"skip": "暂时跳过，返回概览",
+		"discard": "这条规则尚未保存，确定放弃吗？",
+		"advanced": "完整编辑器与 AI 起草",
+		"saveAndEdit": "保存并继续编辑",
+		"save": "保存规则并返回",
+		"saveError": "未能保存规则：{{message}}"
+	},
+	"section_faction_layer_description": "势力是剧情冲突、联盟、交易和角色站位的核心锚点。建议至少补 2-4 个。",
+	"section_core_worldview_description": "这是全局规则层，会直接影响剧情解析、续写、改写，以及角色、场景、镜头和音乐氛围的后续生成。",
+	"section_long_form_additions_description": "这些内容更适合长线连载或重度世界观项目，漫剧项目可以先不填。",
+	"disclosure_ai_workflow_debug_title": "AI 工作流与调试（可选）",
+	"empty_historical_events_description": "补 1-2 个关键历史事件，就能让世界观从“设定表”更接近“正在运转的世界”。",
+	"select_unassigned_faction": "未绑定势力",
+	"field_home_region": "归属区域",
+	"field_home_location": "归属地点",
+	"select_unassigned_location": "未绑定地点",
+	"editor": {
+		"language": {
+			"chinese": "中文"
+		},
+		"tabs": {
+			"settings": "母设定",
+			"map": "地图",
+			"regions": "区域",
+			"locations": "地点"
+		},
+		"fields": {
+			"world": {
+				"name": {
+					"label": "世界观名称",
+					"placeholder": "例如：雾海联邦与深海遗迹并存的工业漫剧世界"
+				},
+				"era": {
+					"label": "时代背景",
+					"placeholder": "例如：蒸汽工业末期，电力刚被少数人掌握"
+				},
+				"climate": {
+					"label": "宏观气候",
+					"placeholder": "例如：近海潮湿闷热，外海极寒高压"
+				},
+				"techLevel": {
+					"label": "技术水平",
+					"placeholder": "例如：蒸汽机械与原始电力并存，尚未普及现代电子"
+				},
+				"culturalTone": {
+					"label": "文化基调",
+					"placeholder": "例如：殖民扩张、未知崇拜、科学与迷信并行"
+				},
+				"coreConflict": {
+					"label": "核心冲突",
+					"placeholder": "例如：帝国资源争夺与深海未知力量的对撞"
+				},
+				"concept": {
+					"label": "世界观描述",
+					"placeholder": "写清楚这个世界为什么独特，它和现实有哪些偏差，角色会在这里遭遇什么。"
+				},
+				"consistencyRules": {
+					"label": "一致性规则",
+					"placeholder": "例如：服装材质不可出现现代尼龙；命名沿用既有地图体系；深海设备统一走黄铜与蒸汽风格。"
+				},
+				"visualIdentity": {
+					"label": "视觉识别",
+					"placeholder": "例如：旧铜、潮盐、深墨蓝、铆钉结构、雾灯、湿木甲板"
+				},
+				"soundtrackDirection": {
+					"label": "整体音乐方向",
+					"placeholder": "例如：低频铜管与潮汐打击乐，强调探索感、机械压迫感和未知回响"
+				}
+			},
+			"region": {
+				"name": {
+					"label": "区域名称",
+					"placeholder": "例如：北境冻海带 / 赤潮群岛 / 旧港核心区"
+				},
+				"climate": {
+					"label": "气候与水文",
+					"placeholder": "例如：终年冷雾、高盐强风、潮汐变化剧烈"
+				},
+				"terrain": {
+					"label": "地貌",
+					"placeholder": "例如：群岛海沟、断崖海岸、沉船浅滩"
+				},
+				"architecture": {
+					"label": "建筑风格",
+					"placeholder": "例如：铆钉钢架、浮动码头、石砌灯塔群"
+				},
+				"summary": {
+					"label": "区域定位",
+					"placeholder": "概括资源、势力、危险性和剧情用途，方便后续快速复用。"
+				},
+				"culture": {
+					"label": "文化与势力",
+					"placeholder": "例如：海商同盟、旧贵族据点、矿工公社"
+				},
+				"visualStyle": {
+					"label": "视觉风格",
+					"placeholder": "例如：潮湿工业、灰蓝石墙、橙黄雾灯"
+				},
+				"colorPalette": {
+					"label": "配色建议",
+					"placeholder": "例如：海雾灰、铜绿、旧金色"
+				},
+				"musicStyle": {
+					"label": "区域音乐风格",
+					"placeholder": "例如：低频铜管 + 海潮鼓点 / 冷弦乐 + 金属敲击"
+				},
+				"ambientSound": {
+					"label": "环境声音",
+					"placeholder": "例如：蒸汽泄压、金属拉索、海鸟与远雷"
+				},
+				"landmarks": {
+					"label": "地标",
+					"placeholder": "例如：黑灯塔、沉船船厂、火山观测站"
+				}
+			},
+			"location": {
+				"name": {
+					"label": "地点名称",
+					"placeholder": "例如：赤潮中转港 / 雾灯瞭望台 / 沉船黑市"
+				},
+				"type": {
+					"label": "地点类型",
+					"placeholder": "例如：港口 / 废墟 / 工业城 / 军事前哨"
+				},
+				"summary": {
+					"label": "地点描述",
+					"placeholder": "说明这个地点的地理身份、历史背景和常见活动，让后续场景调用更稳定。"
+				},
+				"visualAnchor": {
+					"label": "视觉锚点",
+					"placeholder": "例如：铁轨吊桥、雾灯塔、半沉船坞、潮水反射的铜牌"
+				},
+				"storyFunction": {
+					"label": "叙事功能",
+					"placeholder": "例如：角色集结地 / 交易转运站 / 决战入口"
+				},
+				"bestTime": {
+					"label": "推荐时间与光线",
+					"placeholder": "例如：黎明薄雾、黄昏逆光、深夜冷光"
+				},
+				"mood": {
+					"label": "情绪氛围",
+					"placeholder": "例如：神秘、压迫、潮湿、繁忙、腐朽"
+				},
+				"musicCue": {
+					"label": "音乐提示",
+					"placeholder": "例如：低频鼓点与金属摩擦声，节奏缓慢但持续逼近"
+				}
+			},
+			"faction": {
+				"name": {
+					"label": "势力名称",
+					"placeholder": "例如：雾港商会 / 深海教团 / 北境守备军"
+				},
+				"powerBase": {
+					"label": "势力根据地",
+					"placeholder": "例如：旧港核心区与黑潮转运港"
+				},
+				"summary": {
+					"label": "势力定位",
+					"placeholder": "一句话说明它是谁、控制什么、为什么重要。"
+				},
+				"goals": {
+					"label": "核心目标",
+					"placeholder": "例如：垄断能源航线 / 唤醒海底遗迹"
+				},
+				"ideology": {
+					"label": "价值观/意识形态",
+					"placeholder": "例如：秩序优先 / 贸易至上 / 神秘崇拜"
+				},
+				"relationships": {
+					"label": "对外关系",
+					"placeholder": "例如：与守备军互相制衡，与教团长期敌对"
+				},
+				"visualStyle": {
+					"label": "视觉识别",
+					"placeholder": "例如：旧铜徽章、深蓝制服、盐蚀皮革"
+				},
+				"musicStyle": {
+					"label": "音乐动机",
+					"placeholder": "例如：低频铜管与沉重鼓点"
+				}
+			},
+			"rule": {
+				"name": {
+					"label": "规则名称",
+					"placeholder": "例如：深海回声不可直视"
+				},
+				"scope": {
+					"label": "作用范围",
+					"placeholder": "例如：全世界 / 深海遗迹 / 祭祀仪式"
+				},
+				"summary": {
+					"label": "规则描述",
+					"placeholder": "说明这条规则是什么、为什么存在。"
+				},
+				"impact": {
+					"label": "剧情影响",
+					"placeholder": "违反后会发生什么，会如何限制人物行动。"
+				},
+				"exceptions": {
+					"label": "例外条件",
+					"placeholder": "例如：只有携带盐铜护符者可短暂豁免"
+				}
+			},
+			"event": {
+				"name": {
+					"label": "事件名称",
+					"placeholder": "例如：第一次雾海断航"
+				},
+				"era": {
+					"label": "发生时期",
+					"placeholder": "例如：三年前 / 帝历 214 年"
+				},
+				"summary": {
+					"label": "事件概述",
+					"placeholder": "说明发生了什么。"
+				},
+				"consequences": {
+					"label": "后果",
+					"placeholder": "说明它对势力格局、区域秩序、人物命运的影响。"
+				}
+			},
+			"characterAnchor": {
+				"characterName": {
+					"label": "角色名",
+					"placeholder": "例如：沈砚"
+				},
+				"worldviewRole": {
+					"label": "世界角色",
+					"placeholder": "例如：走私航线上的中介者"
+				},
+				"worldviewNeed": {
+					"label": "世界动机",
+					"placeholder": "例如：寻找失踪的潮汐工程师"
+				},
+				"taboo": {
+					"label": "禁忌/底线",
+					"placeholder": "例如：绝不进入无灯海域"
+				},
+				"signatureMotif": {
+					"label": "标志性母题",
+					"placeholder": "例如：旧铜罗盘、潮盐气味、黑色雨披"
+				}
+			}
+		},
+		"actions": {
+			"cancel": "取消",
+			"delete": "删除",
+			"continueGeneration": "继续生成",
+			"deleteRegion": "删除区域",
+			"deleteLocation": "删除地点",
+			"deleteFaction": "删除势力",
+			"deleteRule": "删除规则",
+			"deleteHistoricalEvent": "删除历史事件",
+			"deleteEvent": "删除事件",
+			"deleteCharacterAnchor": "删除角色锚点",
+			"deleteAnchor": "删除锚点",
+			"generateWorldview": "生成世界观",
+			"prepareMapPrompt": "整理地图提示词",
+			"generateRegion": "生成区域",
+			"generateLocation": "生成地点"
+		},
+		"alerts": {
+			"noStorySource": "还没有可用于{{action}}的剧情或项目简介。请先补充项目简介，或至少完成一集剧情内容。",
+			"mapUploadSuccess": "地图已上传，你可以继续补充地图提示词或图例说明。",
+			"mapUploadFailed": "地图上传失败",
+			"mapPromptSuggested": "已根据当前世界观整理出一版地图提示词草稿。",
+			"refreshWorldviewWarning": "当前已经有世界观内容。继续后，AI 会在保留兼容设定的前提下，根据剧情重新整理一版草稿，你仍然可以手动微调。",
+			"worldviewGenerated": "AI 已根据剧情生成一版世界观草稿。你可以继续手动调整地图、区域、地点和音乐描述。",
+			"worldviewGenerateFailed": "世界观生成失败，请稍后重试。",
+			"worldviewPipelinePartial": "AI 已按阶段完成世界观生成，当前保留了已成功返回的结果；其中有 {{count}} 个分支未完成，你可以稍后单独补齐。",
+			"worldviewPipelineComplete": "AI 已按阶段完成世界观生成，骨架、结构、地点、历史与角色锚点都已写回当前项目。",
+			"mapDraftGenerated": "AI 已根据剧情整理地图提示词和图例说明，你可以继续手动微调。",
+			"mapDraftFailed": "地图提示词生成失败，请稍后重试。",
+			"mapImageMissingPrompt": "请先补充世界观设定，或先整理地图提示词，再生成地图图像。",
+			"mapImageGenerated": "AI 地图图像已生成，你可以继续替换图片或修改提示词后再次生成。",
+			"mapImageFailed": "地图图像生成失败，请稍后重试。",
+			"regionGeneratedCreate": "AI 已新增一个区域草稿。",
+			"regionGeneratedRefined": "AI 已补全该区域，你可以继续手动微调。",
+			"regionGenerateFailed": "区域生成失败，请稍后重试。",
+			"locationGeneratedCreate": "AI 已新增一个地点草稿。",
+			"locationGeneratedRefined": "AI 已补全该地点，你可以继续手动微调。",
+			"locationGenerateFailed": "地点生成失败，请稍后重试。",
+			"promptPreviewEmpty": "当前还没有可复制的世界观提示词预览。",
+			"promptPreviewCopied": "世界观提示词预览已复制。",
+			"copyFailed": "复制失败，请手动重试。"
+		},
+		"confirmations": {
+			"deleteRegion": {
+				"inlineMessage": "确定删除区域“{{name}}”吗？已绑定到该区域的地点会保留，但会取消区域归属。",
+				"title": "确定删除区域“{{name}}”吗？",
+				"impact": "这会让 {{count}} 个地点失去区域归属，但地点本身仍会保留。",
+				"safe": "删除后不会影响其他地点内容。"
+			},
+			"deleteLocation": {
+				"inlineMessage": "确定删除地点“{{name}}”吗？",
+				"title": "确定删除地点“{{name}}”吗？删除后需要手动在后续剧情或设定中替换它的命名锚点。"
+			},
+			"deleteFaction": {
+				"title": "确定删除势力“{{name}}”吗？",
+				"eventImpact": "- {{count}} 个历史事件会移除该势力关联",
+				"anchorImpact": "- {{count}} 个角色锚点会取消势力归属"
+			},
+			"deleteRule": {
+				"title": "确定删除规则“{{name}}”吗？删除后，后续 AI 生成将不再参考这条世界规则。"
+			},
+			"deleteHistoricalEvent": {
+				"title": "确定删除历史事件“{{name}}”吗？删除后，世界背景和势力关系中将不再保留这条历史锚点。"
+			},
+			"deleteCharacterAnchor": {
+				"title": "确定删除角色锚点“{{name}}”吗？删除后，这个世界角色与势力、区域、地点的关联都会丢失。"
+			}
+		},
+		"fallbacks": {
+			"untitledRegion": "未命名区域",
+			"untitledLocation": "未命名地点",
+			"untitledFaction": "未命名势力",
+			"untitledRule": "未命名规则",
+			"untitledEvent": "未命名事件",
+			"untitledCharacter": "未命名角色",
+			"factionBasePending": "根据地待补充",
+			"ruleScopePending": "作用范围待补充",
+			"eventEraPending": "时期待补充",
+			"anchorRolePending": "世界角色待补充"
+		},
+		"generation": {
+			"loadingStage": "AI 生成中 · {{stage}}",
+			"processing": "处理中",
+			"fromStory": "根据剧情生成世界观",
+			"bootstrap": "先用 AI 起草世界观",
+			"stages": {
+				"framework": "骨架",
+				"structureParallel": "结构并行",
+				"locationCompletion": "地点补全",
+				"historyAndCharacters": "历史与角色"
+			}
+		},
+		"health": {
+			"draftPending": "待起草",
+			"structurePending": "结构待补齐",
+			"refinementReady": "可继续细化",
+			"established": "已成型",
+			"hintDraftPending": "先生成一版母设定，再逐步补区域与地点。",
+			"hintAddRegions": "建议先补几个区域，给地点、场景和地图一个稳定的上层结构。",
+			"hintAddLocations": "建议补几个可复用地点，让后续剧情、场景和镜头调用更稳定。",
+			"hintAddMap": "可以继续补地图提示词或地图图像，让项目概览更完整。",
+			"hintReady": "当前世界观已经具备继续扩写剧情、场景与镜头的基础。"
+		},
+		"locationSection": {
+			"title": "地点库",
+			"description": "地点是可复用的场景锚点，后续剧情、场景和镜头生成会尽量复用这些名称、气质和音乐线索。",
+			"aiBusyAction": "AI 处理中",
+			"aiAddAction": "AI 新增地点",
+			"blankAddAction": "新增空白地点",
+			"emptyTitle": "还没有世界地点",
+			"emptyDescription": "关键港口、遗迹、黑市、主城、战区或秘密基地都适合先沉淀为地点库，后续剧情命名和镜头复用会更稳定。",
+			"assignedRegion": "所属区域：{{name}}",
+			"musicReady": "已有音乐提示",
+			"musicPending": "音乐提示待补齐",
+			"generatingAction": "AI 生成中",
+			"generateAction": "AI 补全/重写",
+			"regionLabel": "所属区域"
+		},
+		"mapSection": {
+			"title": "世界地图",
+			"description": "地图既可以手动上传，也可以先让 AI 根据剧情整理提示词与图例，再生成概念地图图像。",
+			"organizeLoadingAction": "AI 整理中",
+			"organizeAction": "AI 整理地图提示词",
+			"generateImageLoadingAction": "AI 出图中",
+			"generateImageAction": "AI 生成地图",
+			"uploadAction": "上传地图",
+			"imageAlt": "世界地图",
+			"emptyTitle": "还没有地图图像",
+			"emptyDescription": "你可以先上传参考地图，也可以让 AI 先整理地图提示词，再直接生成一张世界地图概念图。",
+			"promptField": {
+				"label": "地图提示词",
+				"placeholder": "描述地图视角、制图风格、标注方式、关键地形、航线、图例和区域区分方式。"
+			},
+			"notesField": {
+				"label": "图例与说明",
+				"placeholder": "记录比例尺、危险区域、特殊符号、航线说明或地图使用规则。"
+			},
+			"suggestPromptAction": "按当前设定整理提示词",
+			"clearAction": "清除地图"
+		},
+		"page": {
+			"backToProject": "返回项目概览",
+			"title": "世界观构建",
+			"subtitle": "为项目建立一套结构化世界观，把地图、区域、地点和风格音乐沉淀成可复用锚点。AI 可以先根据剧情起草，你再逐层微调，这些设定会继续反哺后续剧情、角色、场景与镜头生成。",
+			"sourceEpisodes": "剧情来源 {{count}} 集",
+			"defaultPath": "默认路径 先母设定后区域地点",
+			"currentStatus": "当前状态 {{value}}",
+			"healthOverview": "健康概览",
+			"overview": {
+				"structure": {
+					"label": "结构层",
+					"hint": "区域与地点总量"
+				},
+				"sceneAnchors": {
+					"label": "场景锚点",
+					"hint": "已挂接到区域的地点"
+				},
+				"factionLayer": {
+					"label": "势力层",
+					"hint": "世界中的组织与阵营数量"
+				}
+			},
+			"tags": {
+				"mapReady": "地图已就绪",
+				"mapPending": "地图待补齐",
+				"linkedLocationsSummary": "地点挂接 {{linked}}/{{total}}",
+				"partialAiCompletion": "支持整套生成与局部 AI 补全"
+			},
+			"hiddenSummary": "AI 会结合项目简介与当前项目中 {{count}} 集剧情内容，先起草一版可持续编辑的世界观、地图、区域、地点与音乐描述。本页支持整套生成，也支持按地图、单个区域、单个地点进行局部 AI 补全。",
+			"hiddenStats": {
+				"region": {
+					"label": "区域",
+					"hint": "世界结构的母层"
+				},
+				"location": {
+					"label": "地点",
+					"hint": "可复用场景锚点"
+				},
+				"linked": {
+					"label": "已绑定",
+					"hint": "已挂到区域下的地点"
+				},
+				"map": {
+					"label": "地图",
+					"hint": "项目概览会直接展示"
+				},
+				"ready": "已就绪",
+				"pending": "待补齐"
+			},
+			"recommended": {
+				"title": "推荐起手顺序",
+				"lead": "先让 AI 起草世界观，再补地图、区域和地点细节",
+				"description": "这样角色服装、场景气质、地点命名、区域配色和音乐风格会更容易对齐，后续剧情续写与分镜生成也更容易保持一致。",
+				"step1": {
+					"title": "先起草母设定",
+					"description": "先明确时代、核心冲突和整体风格，后面的区域与地点会更容易对齐。"
+				},
+				"step2": {
+					"title": "再补区域与地图",
+					"description": "先稳定地理层与视觉母体，地点命名、配色和音乐方向会更统一。"
+				},
+				"step3": {
+					"title": "最后补地点细节",
+					"description": "让角色活动场景、镜头锚点和后续剧情延展都更稳，不容易跑偏。"
+				}
+			}
+		},
+		"preview": {
+			"injectionTitle": "提示词注入预览",
+			"injectionDescription": "这段结构化世界观约束会注入后续剧情续写、整稿改写、选段改写，以及角色、场景、镜头相关的 AI 生成流程。",
+			"copyAction": "复制预览",
+			"continuityTitle": "世界观连续性预览",
+			"continuityEmpty": "当前世界观信息还不足以形成额外的提示词约束。"
+		},
+		"regionSection": {
+			"title": "区域库",
+			"description": "区域定义的是更大尺度的气候、地貌、文化、建筑和音乐风格，是多个地点共享的母层锚点。",
+			"aiBusyAction": "AI 处理中",
+			"aiAddAction": "AI 新增区域",
+			"blankAddAction": "新增空白区域",
+			"emptyTitle": "还没有世界区域",
+			"emptyDescription": "建议先让 AI 生成几块气质明显不同的区域，再把地点、地图和音乐线索逐层挂进去，这会让后续剧情和分镜更稳。",
+			"linkedLocations": "已关联 {{count}} 个地点",
+			"musicReady": "已有区域音乐线索",
+			"musicPending": "音乐风格待补齐",
+			"generatingAction": "AI 生成中",
+			"generateAction": "AI 补全/重写"
+		},
+		"selects": {
+			"unassignedRegion": "未绑定区域"
+		},
+		"settings": {
+			"factionSection": {
+				"title": "势力层",
+				"addAction": "新增势力",
+				"emptyTitle": "还没有势力锚点",
+				"emptyDescription": "势力能显著增强剧情推进、站队选择和角色冲突的稳定性。"
+			},
+			"ruleSection": {
+				"title": "规则层",
+				"description": "规则和禁忌决定世界边界，是后续续写、改写和分镜稳定性的核心保险。",
+				"addAction": "新增规则",
+				"emptyTitle": "还没有世界规则",
+				"emptyDescription": "至少补几条世界规则、禁忌或代价逻辑，AI 后续就更不容易乱改设定。"
+			},
+			"coreWorldview": {
+				"title": "世界观母设定",
+				"retainedCoreHint": "默认只保留漫剧最常用的核心字段。更偏长线小说式世界观的补充内容，已经收进下方“长线补充（可选）”。"
+			},
+			"longForm": {
+				"title": "长线补充（可选）",
+				"debugDisclosureDescription": "只有在你要检查来源上下文、注入提示词或排查生成效果时再展开。",
+				"effectSection": {
+					"title": "这套设定如何生效",
+					"description": "当前版本已经把世界观打进多个关键链路，不再只是一个展示页。"
+				},
+				"sourceSummary": {
+					"title": "AI 来源摘要",
+					"description": "点击“根据剧情生成世界观”或局部 AI 补全时，系统会优先读取这些剧情与项目上下文。"
+				}
+			},
+			"historySection": {
+				"title": "历史事件",
+				"description": "历史事件负责给地区格局、势力关系和角色动机提供前史。",
+				"addAction": "新增事件",
+				"emptyTitle": "还没有历史事件",
+				"relatedFactionsLabel": "关联势力",
+				"relatedRegionsLabel": "关联区域"
+			},
+			"characterAnchorSection": {
+				"title": "角色-世界锚点",
+				"description": "这里记录角色与世界的绑定关系，后续续写和分镜会更容易保持人物动机与地域关系一致。",
+				"addAction": "新增角色锚点",
+				"emptyTitle": "还没有角色世界锚点",
+				"emptyDescription": "给关键角色补一个“属于这个世界”的位置，会让后续剧情选择更稳。",
+				"factionLabel": "所属势力"
+			}
+		},
+		"storySource": {
+			"projectInfo": "项目信息",
+			"projectTitle": "项目标题：{{value}}",
+			"projectDescription": "项目简介：{{value}}",
+			"episode": "第 {{number}} 集",
+			"block": {
+				"title": "标题：{{value}}",
+				"logline": "一句话梗概：{{value}}",
+				"paragraphs": "故事分段：\n{{value}}"
+			},
+			"emptyEpisodes": "还没有可用于生成世界观的剧情内容。",
+			"samplePreviewTitle": "剧情采样预览",
+			"samplePreviewEmpty": "先补充项目简介或至少一集剧情，AI 才能更稳定地提炼世界结构。",
+			"stats": {
+				"episodeCount": {
+					"label": "剧情来源",
+					"hint": "已采样的剧集数量"
+				},
+				"characterCount": {
+					"label": "字符量",
+					"hint": "本轮生成用到的上下文总量"
+				},
+				"mapPrompt": {
+					"label": "地图提示词",
+					"hint": "地图图像生成会直接复用"
+				}
+			}
+		},
+		"workflow": {
+			"parser": {
+				"title": "剧情解析",
+				"description": "识别场景时优先复用已有区域和地点命名，减少同一地点在不同集数被反复改名。"
+			},
+			"rewriting": {
+				"title": "剧情续写与改写",
+				"description": "世界观约束会注入脚本续写、整稿改写和选段改写，保证故事继续沿着同一规则展开。"
+			},
+			"characterScene": {
+				"title": "角色与场景生成",
+				"description": "时代、技术、文化、视觉识别和区域音乐都会进入角色与场景提示词，减少材质和气质漂移。"
+			},
+			"shotContinuity": {
+				"title": "镜头连续性",
+				"description": "镜头和关键帧生成时会带上地区锚点、氛围与声音线索，降低建筑、色调和道具风格跳变。"
+			}
+		}
+	},
+	"serviceErrors": {
+		"worldviewDraft": {
+			"invalidJson": "世界观生成失败：当前模型返回的不是合法 JSON。请优先切换到更稳定的聊天模型后重试。",
+			"unusable": "世界观生成失败：模型没有返回可用的世界观结构。请重试，或切换到更稳定的聊天模型。"
+		},
+		"worldviewSeed": {
+			"invalidJson": "世界观种子生成失败：当前模型返回的不是合法 JSON。请切换到更稳定的聊天模型后重试。",
+			"unusable": "世界观种子生成失败：模型没有返回可用的骨架设定、区域、势力或规则。"
+		},
+		"factionBatch": {
+			"invalidJson": "势力补全失败：当前模型返回的不是合法 JSON。请稍后重试。",
+			"unusable": "势力补全失败：模型没有返回可用的势力结构。"
+		},
+		"ruleBatch": {
+			"invalidJson": "规则补全失败：当前模型返回的不是合法 JSON。请稍后重试。",
+			"unusable": "规则补全失败：模型没有返回可用的规则结构。"
+		},
+		"locationSeed": {
+			"invalidJson": "地点种子生成失败：当前模型返回的不是合法 JSON。请稍后重试。",
+			"unusable": "地点种子生成失败：模型没有返回可用的地点结构。"
+		},
+		"historicalEventBatch": {
+			"invalidJson": "历史事件生成失败：当前模型返回的不是合法 JSON。请稍后重试。",
+			"unusable": "历史事件生成失败：模型没有返回可用的历史事件结构。"
+		},
+		"characterAnchorBatch": {
+			"invalidJson": "角色锚点生成失败：当前模型返回的不是合法 JSON。请稍后重试。",
+			"unusable": "角色锚点生成失败：模型没有返回可用的角色锚点结构。"
+		},
+		"worldMapDraft": {
+			"invalidJson": "地图提示词生成失败：当前模型返回的不是合法 JSON。请切换到更稳定的聊天模型后重试。",
+			"unusable": "地图提示词生成失败：模型没有返回可用的地图提示词结构。请重试。"
+		},
+		"regionDraft": {
+			"invalidJson": "区域生成失败：当前模型返回的不是合法 JSON。请切换到更稳定的聊天模型后重试。",
+			"unusable": "区域生成失败：模型没有返回可用的区域结构。请重试。"
+		},
+		"locationDraft": {
+			"invalidJson": "地点生成失败：当前模型返回的不是合法 JSON。请切换到更稳定的聊天模型后重试。",
+			"unusable": "地点生成失败：模型没有返回可用的地点结构。请重试。"
+		}
+	}
+}

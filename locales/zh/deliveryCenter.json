@@ -1,0 +1,744 @@
+{
+  "page": {
+    "title": "剪辑交付",
+    "subtitle": "剪辑与输出",
+    "statusLabel": "整集母版：{{status}}",
+    "ready": "可导出",
+    "available": "素材齐备，待预检",
+    "generated": "文件已生成",
+    "confirmed": "已确认交付",
+    "stale": "内容已变更，上次母版已过期",
+    "inProgress": "素材未齐"
+  },
+  "alerts": {
+    "unknownError": "未知错误",
+    "exportFailed": "导出失败: {{message}}",
+    "noAssets": "当前集还没有可下载的图片、视频或配音。",
+    "downloadAssetsFailed": "下载源资源失败: {{message}}",
+    "jianyingSuccessTitle": "剪映草稿已创建",
+    "jianyingDirectSuccess": "草稿「{{name}}」已直接写入剪映草稿目录。\n位置：{{path}}\n素材：{{media}} 个，片段：{{clips}} 个。",
+    "jianyingPathUnknown": "本机剪映草稿目录",
+    "jianyingZipTitle": "剪映草稿 ZIP 已生成",
+    "jianyingZipSuccess": "草稿「{{name}}」已打包，请检查浏览器下载。\n素材：{{media}} 个，片段：{{clips}} 个。请解压后放入剪映草稿目录。",
+    "jianyingWarnings": "注意：\n{{warnings}}",
+    "jianyingExportFailed": "剪映草稿导出失败: {{message}}"
+  },
+  "backup": {
+    "invalidFileType": "请选择 .json 或 .zip 备份文件。",
+    "exportSuccess": "当前剧集已导出，备份文件已下载。",
+    "exportError": "导出失败: {{message}}",
+    "importConfirm": "这是一次高风险数据导入，将向 IndexedDB 写入 {{projectCount}} 个项目和 {{assetCount}} 个资产。\n\n导入模式为 merge：\n- 未冲突的数据会保留并导入。\n- 如果 ID 冲突，现有同 ID 数据会被覆盖。\n\n只有你主动确认后才会继续导入。",
+    "importConfirmTitle": "高风险导入确认",
+    "importConfirmConfirmText": "继续导入",
+    "importConfirmCancelText": "取消",
+    "importSuccess": "导入完成：项目 {{projects}} 个，资产 {{assets}} 个。",
+    "importError": "导入失败: {{message}}"
+  },
+  "statusPanel": {
+    "untitledProject": "未命名项目",
+    "mainSequence": "主序列",
+    "timelineEditedVersion": "时间线编辑版",
+    "aiEditedVersion": "AI 剪辑版",
+    "exportClips": "导出片段",
+    "estimatedDuration": "预估时长",
+    "targetDuration": "剧本目标",
+    "scriptDuration": "分镜计划",
+    "roughDuration": "已出片段（估算）",
+    "cutDuration": "已保存剪辑",
+    "availability": "已有视频 {{completed}} / {{total}} 镜 · 素材进度 {{progress}}%",
+    "verify": "请核对浏览器下载和文件内容后再确认",
+    "confirm": "已核对，确认交付",
+    "confirmedAt": "确认于 {{time}}",
+    "renderStatus": "渲染状态",
+    "exactSeconds": "{{value}} 秒",
+    "approxSeconds": "约 {{value}} 秒"
+  },
+  "actions": {
+    "preview": {
+      "title": "预览校验",
+      "description": "快速检查镜头顺序与生成完整度，避免导出后再返工。",
+      "button": "预览原片 ({{completed}}/{{total}})"
+    },
+    "export": {
+      "title": "选择输出目标",
+      "mode": {
+        "masterVideo": "母版拼接",
+        "segmentsZip": "分镜 ZIP"
+      },
+      "quality": {
+        "economy": "省流",
+        "balanced": "均衡",
+        "pro": "高画质"
+      },
+      "descriptionSegments": "分镜 ZIP 适合自己在剪辑软件二次创作。",
+      "descriptionMaster": "母版拼接适合快速交付，质量档位会影响文件体积。",
+      "downloadSegmentsZip": "下载分镜片段 ZIP",
+      "downloadMasterWebm": "下载母版视频（WEBM）",
+      "modeLabel": "导出方式",
+      "qualityLabel": "画质档位"
+    },
+    "aiEdit": {
+      "title": "AI 剪辑",
+      "descriptionSaved": "选择「当前剪辑」可导出已保存的时间线。",
+      "descriptionDefault": "在内置时间线里做粗剪、调序和镜头裁剪。",
+      "buttonSaved": "继续剪辑（CutOS）",
+      "buttonOpen": "打开剪辑器（CutOS）"
+    },
+    "nle": {
+      "title": "剪辑工程",
+      "description": "生成可直接在剪映专业版中打开的草稿；本机服务不可用时自动下载 ZIP。",
+      "button": "导出剪映草稿",
+      "preparing": "准备中",
+      "phases": {
+        "collecting": "整理时间线",
+        "resolving-media": "读取素材",
+        "transcoding-media": "转为 MP4",
+        "encoding-media": "准备上传",
+        "checking-environment": "检查剪映目录",
+        "creating-draft": "创建草稿",
+        "generating-zip": "生成 ZIP",
+        "downloading": "开始下载",
+        "completed": "已完成"
+      }
+    }
+  },
+  "output": {
+    "target": {
+      "master-video": "整集母版",
+      "current-cut": "当前剪辑",
+      "segments-zip": "分镜包",
+      "jianying": "剪映草稿",
+      "source-assets": "源素材"
+    },
+    "check": "预检{{target}} · WebM",
+    "download": {
+      "master-video": "生成整集母版 · WebM",
+      "current-cut": "生成当前剪辑 · WebM",
+      "segments-zip": "下载 {{count}} 个分镜 · ZIP",
+      "jianying": "导出剪映草稿",
+      "source-assets": "下载 {{count}} 项素材 · ZIP"
+    },
+    "scope": "全片 {{total}} 镜 · 本次 {{count}} 个视频片段 · 未生成 {{missing}} 镜 · 预计 {{seconds}} 秒",
+    "assets": "共 {{count}} 项 · 图片 {{images}} · 视频 {{video}} · 配音 {{audio}}",
+    "description": {
+      "master-video": "WebM · 按剧本镜序和计划时长拼接全部镜头，不应用剪辑。先逐镜检查文件可读性，确认后再生成。",
+      "current-cut": "WebM · 按已保存剪辑的顺序、裁剪、变速和基础滤镜输出；未保存时只拼接已生成的镜头。不计作整集母版。",
+      "segments-zip": "ZIP · 仅打包上述原始视频和内含原声，不应用剪辑、不另附配音或字幕。清单保留原镜号和 ID。",
+      "jianying": "剪映工程 · 使用已保存的 CutOS 时间线或已出片段，保留剪辑和 {{audio}} 个独立音频片段，不创建字幕轨。无法写入本机目录时将下载草稿 ZIP。"
+    },
+    "sound": "仅保留视频内原声（如有）；不混入 {{count}} 个独立音频片段。需要配音或多轨请用 CutOS",
+    "subtitles": "字幕 {{count}} 条 · {{mode}}",
+    "noSubtitles": "本次不含字幕",
+    "burnIn": "画面烧录",
+    "chooseSegments": "改选分镜包",
+    "ready": "{{count}} 个片段预检通过，可生成文件。",
+    "phases": {
+      "reading": "读取素材",
+      "checking": "检查视频",
+      "encoding": "合成视频",
+      "packaging": "打包清单和文件",
+      "saving": "验证成片",
+      "done": "文件已生成",
+      "review": "请检查失败项",
+      "partial": "仅生成部分包"
+    },
+    "errors": {
+      "incomplete": "整集要求至少一镜，且每一镜都要有视频。",
+      "noClips": "当前范围内没有视频片段，请先生成或添加片段。",
+      "unreadable": "{{clip}} 无法读取或解码，请检查原文件后重试。",
+      "tooShort": "{{clip}} 比计划或裁剪范围短，请核对素材和时长。",
+      "encoder": "浏览器不支持 WebM 录制。请更换浏览器或自行选择其他输出。",
+      "audio": "无法建立音频轨道，已停止导出，以免生成无声文件。",
+      "complex": "当前剪辑包含空隙、叠层、画面变换或音频尾段，请在 CutOS 中按时间线导出。",
+      "encoding": "WebM 合成失败，未切换格式。请检查视频和浏览器录制能力后重试。",
+      "format": "文件头与所选格式不符，已停止下载。",
+      "noAssets": "当前集还没有可下载的图片、视频或配音。",
+      "noFiles": "没有成功读取的文件，未生成空包。",
+      "consent": "有文件读取失败，请重试或明确选择仅下载成功项。",
+      "stale": "预检后内容已变更，请重新预检。",
+      "save": "未能发起下载，请检查浏览器下载权限后重试。",
+      "archive": "未能生成压缩包，请检查浏览器可用空间后重试。"
+    },
+    "review": "读取成功 {{succeeded}} 项，失败 {{failed}} 项。尚未下载；部分包将附逐项清单。",
+    "failure": {
+      "missing": "缺少文件地址",
+      "read": "读取失败或文件已丢失",
+      "format": "内容为空或文件格式不符"
+    },
+    "retry": "重试 {{files}}",
+    "failedOnly": "失败项",
+    "acceptPartial": "仍下载 {{count}} 项（部分包）",
+    "cancel": "取消打包",
+    "archive": "{{name}} 已生成，含 {{count}} 个文件和清单，请检查下载。",
+    "partial": "仅生成部分包 {{name}}：含 {{count}} 项，缺 {{failed}} 项。详见 manifest.json。",
+    "renamed": "重名已另存：{{names}}",
+    "cutCreated": "剪辑文件 {{name}} 已生成，请检查浏览器下载。未更新整集交付记录。",
+    "draftMismatch": "草稿片段数与本次时间线不一致，请检查缺失素材。",
+    "draftWarnings": "有 {{count}} 项提示，请在剪映中核对素材、轨道、字幕和时长。",
+    "draftError": "剪映草稿导出失败，请检查本机服务和时间线素材后重试。"
+  },
+  "secondary": {
+    "sourceAssets": {
+      "title": "源素材",
+      "description": "原始格式 ZIP · 包含参考图、历史版本、宫格、镜头视频和配音，不合成时间线或字幕。仅含媒体文件与清单，不能用作项目备份。"
+    },
+    "backup": {
+      "title": "数据备份",
+      "description": "导出当前剧集数据，或导入其他设备备份。",
+      "export": "导出当前集",
+      "exporting": "导出中...",
+      "import": "导入",
+      "importing": "导入中..."
+    },
+    "logs": {
+      "title": "渲染日志",
+      "description": "查看生成历史与状态。"
+    }
+  },
+  "timeline": {
+    "sources": {
+      "script": "剧本镜序 · 计划时长",
+      "rendered": "已出片段 · 初始粗剪",
+      "cutos": "已保存的 CutOS 时间线",
+      "ai": "已保存的 AI 剪辑"
+    },
+    "mapping": "查看原镜号、稳定 ID 与时间映射（源片段 → 输出）",
+    "missing": "未生成",
+    "cutosTitle": "时间线编辑版",
+    "aiTitle": "AI 粗剪时间线",
+    "shotOrder": "镜头顺序",
+    "emptyTimeline": "时间线为空",
+    "noShots": "暂无镜头",
+    "shot": "镜头 {{index}}",
+    "shotWithSummary": "镜头 {{index}}：{{summary}}"
+  },
+  "videoPreview": {
+    "title": "视频预览",
+    "shotCounter": "镜头 {{current}} / {{total}}",
+    "close": "关闭"
+  },
+  "logs": {
+    "title": "渲染日志",
+    "recordCount": "{{count}} 条记录",
+    "totalRecords": "总记录",
+    "success": "成功",
+    "failed": "失败",
+    "emptyHistory": "暂无生成历史",
+    "close": "关闭",
+    "resourceId": "资源编号",
+    "prompt": "提示词",
+    "tokenUsage": "令牌用量",
+    "input": "输入",
+    "output": "输出",
+    "total": "总计",
+    "duration": "{{value}}秒",
+    "status": {
+      "success": "成功",
+      "failed": "失败",
+      "pending": "等待中"
+    },
+    "types": {
+      "character": "角色",
+      "characterVariation": "角色变体",
+      "scene": "场景",
+      "prop": "道具",
+      "keyframe": "关键帧",
+      "video": "视频",
+      "scriptParsing": "剧本解析"
+    },
+    "exportVoiceEvents": "导出声音层日志",
+    "exportVoiceEventsHint": "导出本地记录的声音层诊断事件（JSON）"
+  },
+  "aiEditor": {
+    "hero": {
+      "title": "AI 剪辑工作台",
+      "savedBadge": "已保存 AI 剪辑版",
+      "description": "这里会把已生成的视频镜头转成可编辑时间轴。你可以手动调序、裁剪、拆分，也可以直接用自然语言让 AI 帮你完成粗剪。",
+      "clipCount": "片段数",
+      "totalDuration": "总时长"
+    },
+    "header": {
+      "back": "返回导出页",
+      "exportPriorityHint": "保存后可选择「当前剪辑」导出 AI 剪辑时间轴。",
+      "clearSaved": "清除已保存版本",
+      "reset": "恢复原始顺序",
+      "save": "保存 AI 剪辑",
+      "saved": "已保存"
+    },
+    "alerts": {
+      "savedMessage": "AI 剪辑时间轴已保存，选择「当前剪辑」可导出。",
+      "savedTitle": "已保存 AI 剪辑",
+      "clearedMessage": "已清除保存的 AI 剪辑版本，导出将回退为原始镜头顺序。",
+      "clearedTitle": "已清除 AI 剪辑"
+    },
+    "dialogs": {
+      "unsavedConfirm": "当前 AI 剪辑尚未保存，确定直接关闭吗？"
+    },
+    "preview": {
+      "title": "预览播放器",
+      "description": "当前支持按保存的 AI 时间轴顺序进行预览。",
+      "playbackPosition": "播放位置",
+      "empty": "暂无可预览片段",
+      "playCurrent": "播放当前片段",
+      "playTimeline": "播放整条时间轴"
+    },
+    "details": {
+      "title": "片段信息",
+      "selected": "当前选中",
+      "dialogue": "台词：{{value}}",
+      "visibleDuration": "可见时长",
+      "filter": "滤镜",
+      "exportHint": "导出「当前剪辑」时会保留片段顺序、裁剪范围和滤镜效果。",
+      "empty": "请选择一个片段开始编辑。"
+    },
+    "timelineEditor": {
+      "title": "时间轴",
+      "description": "点击片段可选中；保存后主导出会使用这里的顺序和裁剪结果。",
+      "empty": "当前没有可剪辑片段",
+      "trimStart": "起始裁剪（秒）",
+      "trimEnd": "结束裁剪（秒）",
+      "filter": "滤镜"
+    },
+    "assistant": {
+      "title": "AI 剪辑助手",
+      "description": "基于当前镜头摘要和时间轴元数据给出可执行的粗剪操作。",
+      "badge": "自然语言",
+      "userRole": "你的指令",
+      "assistantRole": "AI 结果",
+      "emptyTitle": "直接说你想怎么剪",
+      "emptyDescription": "例如：删除重复镜头、加快开头节奏、把高潮镜头前移、把第 2 个镜头裁掉前 1 秒并加电影感。",
+      "placeholder": "输入自然语言剪辑指令，例如：删除第 2 个镜头，并把第 4 个镜头移动到开头，给新的结尾加电影感。",
+      "footnote": "AI 会基于当前时间轴生成具体操作，不会直接修改原始镜头文件。",
+      "running": "AI 正在剪辑...",
+      "run": "执行 AI 剪辑",
+      "capabilityTitle": "当前已支持的 AI 操作",
+      "capabilityDescription": "调序、删除、复制、拆分、裁剪、片段选择和滤镜设置。保存后可导出「当前剪辑」。",
+      "noClipsMessage": "当前没有可编辑的视频片段。",
+      "noClipsTitle": "无法执行 AI 剪辑",
+      "executionFailed": "AI 剪辑失败",
+      "failedMessage": "AI 未能完成这次剪辑：{{message}}",
+      "failureHint": "你可以换一种更明确的说法，例如“删除第 2 个镜头，并把第 4 个镜头移动到开头”。",
+      "quickPrompts": {
+        "slowestClip": "把节奏最慢的一个镜头往后放，并压缩它前 1 秒。",
+        "openingPace": "把前 3 个镜头剪成更适合短视频开场的节奏。",
+        "removeRedundant": "删除重复感最强的镜头，并给情绪最重的镜头加电影感。"
+      }
+    }
+  },
+  "cutosEditor": {
+    "shell": {
+      "back": "返回",
+      "defaultTitle": "AI 剪辑",
+      "saving": "保存中...",
+      "save": "保存",
+      "saved": "已保存",
+      "export": "导出"
+    },
+    "mediaPanel": {
+      "tabs": {
+        "media": "媒体",
+        "effects": "效果"
+      },
+      "search": {
+        "indexedPlaceholder": "按名称搜索，或直接描述你想找的内容...",
+        "placeholder": "搜索媒体...",
+        "nlpHint": "试试自然语言，例如：“人物走路”、“日落场景”等。",
+        "indexingHint": "正在为 AI 搜索建立 {{count}} 个视频索引...",
+        "noMatch": "没有找到与“{{query}}”匹配的媒体",
+        "tryNaturalLanguage": "可以试试用自然语言搜索视频内容",
+        "resultCount": "AI 找到 {{count}} 个匹配片段"
+      },
+      "actions": {
+        "addLocal": "添加本地媒体",
+        "hideProjectAssets": "收起项目资产",
+        "showProjectAssets": "从当前项目资产添加",
+        "addAll": "全部添加",
+        "add": "添加",
+        "reindex": "重新索引",
+        "createIndex": "建立搜索索引",
+        "delete": "删除"
+      },
+      "projectAssets": {
+        "title": "当前项目资产",
+        "allAddedHint": "当前项目里的视频和配音都已加入媒体库",
+        "remainingHint": "还有 {{count}} 个资产可添加",
+        "empty": "当前项目里的视频和配音都已经在媒体库中。"
+      },
+      "assetTypes": {
+        "audio": "音频",
+        "video": "视频"
+      },
+      "empty": {
+        "dropTitle": "将视频或音频拖到这里",
+        "dropSubtitle": "或点击选择文件",
+        "formats": "MP4, MOV, WebM, AVI, MP3, WAV, M4A"
+      },
+      "status": {
+        "uploading": "上传中...",
+        "savedToCloud": "已保存到云端",
+        "unsaved": "未保存",
+        "indexing": "索引中...",
+        "searchable": "可搜索",
+        "indexFailed": "索引失败",
+        "indexFailedWithReason": "索引失败：{{message}}"
+      },
+      "preview": {
+        "closeHint": "按 Esc 或点击空白处关闭",
+        "dragToTimeline": "拖到时间线"
+      }
+    },
+    "videoPreview": {
+      "movePlayhead": "请将播放头移动到某个片段上",
+      "dragMedia": "将媒体拖到时间线后即可预览",
+      "exitFullscreen": "退出全屏（ESC）",
+      "enterFullscreen": "进入全屏（F）",
+      "clickToPickColor": "点击视频取样颜色"
+    },
+    "timeline": {
+      "title": "时间线",
+      "emptyHint": "将媒体拖到这里开始剪辑",
+      "cutAtPlayhead": "在播放头处分割片段（S）",
+      "deleteClip": "删除片段（Delete）",
+      "undo": "撤销（Ctrl+Z / Cmd+Z）",
+      "redo": "重做（Ctrl+Shift+Z / Cmd+Shift+Z）",
+      "copyClip": "复制片段（Ctrl+C / Cmd+C）",
+      "pasteClip": "粘贴片段（Ctrl+V / Cmd+V）",
+      "duplicateClip": "复制一份片段（Ctrl+D / Cmd+D）",
+      "zoomToFit": "适配",
+      "zoomToFitTitle": "缩放以适配全部片段",
+      "zoomOutTitle": "缩小（最长查看 10 分钟）",
+      "zoomInTitle": "放大（查看更多细节）",
+      "unmuteTrack": "取消静音",
+      "muteTrack": "静音轨道",
+      "unlockTrack": "解锁轨道",
+      "lockTrack": "锁定轨道",
+      "hideTrack": "隐藏轨道",
+      "showTrack": "显示轨道",
+      "splitAtPlayhead": "在播放头处分割",
+      "copy": "复制",
+      "duplicate": "复制一份",
+      "paste": "粘贴",
+      "delete": "删除"
+    },
+    "effects": {
+      "empty": "请选择一个片段进行编辑",
+      "resetAll": "全部重置",
+      "sections": {
+        "transform": "变换",
+        "speed": "速度",
+        "presets": "预设",
+        "adjustments": "调整",
+        "chromakey": "绿幕抠像",
+        "captions": "字幕"
+      },
+      "transform": {
+        "positionX": "位置 X",
+        "positionY": "位置 Y",
+        "scale": "缩放",
+        "opacity": "不透明度"
+      },
+      "speed": {
+        "playbackRate": "播放速度",
+        "sourceDuration": "素材取用时长",
+        "timelineDuration": "时间线片段时长",
+        "hint": "视频和音频都会按这个速度预览与导出，改速后片段长度会自动同步。"
+      },
+      "presets": {
+        "none": "无",
+        "grayscale": "黑白",
+        "sepia": "棕褐复古",
+        "invert": "反色",
+        "cyberpunk": "赛博朋克",
+        "noir": "黑色电影",
+        "vhs": "VHS 复古",
+        "glitch": "故障",
+        "ascii": "梦幻"
+      },
+      "adjustments": {
+        "blur": "模糊",
+        "brightness": "亮度",
+        "contrast": "对比度",
+        "saturation": "饱和度",
+        "hueRotate": "色相旋转"
+      },
+      "chromakey": {
+        "enabled": "开启",
+        "disabled": "关闭",
+        "keyColor": "取样颜色",
+        "similarity": "相似度",
+        "similarityHint": "颜色接近到什么程度会被移除",
+        "smoothness": "边缘柔和",
+        "smoothnessHint": "边缘过渡柔和度",
+        "spill": "溢色抑制",
+        "spillHint": "抑制边缘残留的绿色溢色"
+      },
+      "mediaNotFound": "未找到媒体",
+      "languages": {
+        "auto": "自动检测",
+        "en": "英语",
+        "es": "西班牙语",
+        "fr": "法语",
+        "de": "德语",
+        "it": "意大利语",
+        "pt": "葡萄牙语",
+        "nl": "荷兰语",
+        "ja": "日语",
+        "ko": "韩语",
+        "zh": "中文",
+        "ar": "阿拉伯语",
+        "hi": "印地语",
+        "ru": "俄语"
+      },
+      "captions": {
+        "show": "显示",
+        "hide": "隐藏",
+        "videoOnly": "只有包含音频的视频片段才支持生成字幕",
+        "uploadFirst": "请先将媒体上传到云端，再生成字幕",
+        "language": "语言",
+        "languageHint": "指定语言可提升识别准确率",
+        "generating": "生成中...",
+        "regenerate": "重新生成字幕",
+        "generate": "生成字幕",
+        "style": "样式",
+        "classic": "经典",
+        "tiktok": "抖音风",
+        "wordCount": "识别到的词数"
+      }
+    },
+    "inspector": {
+      "title": "AI 剪辑助手",
+      "buttons": {
+        "sessionManagement": "会话管理",
+        "session": "会话",
+        "autoEnhance": "智能增强",
+        "newChat": "开始新对话",
+        "newChatShort": "新对话"
+      },
+      "dialogs": {
+        "sessionManagement": {
+          "title": "会话管理",
+          "description": "你可以重置当前时间线编辑会话，或者清空当前浏览器里的本地 BigBanana 会话缓存。",
+          "cancel": "取消",
+          "resetCurrent": "重置当前会话",
+          "clearLocal": "清空本地会话"
+        },
+        "newChat": {
+          "title": "开始新对话？",
+          "description": "这会清空当前对话记录，且无法撤销。",
+          "cancel": "取消",
+          "confirm": "开始新对话"
+        }
+      },
+      "loadingHistory": "正在加载聊天记录...",
+      "emptyGreeting": "你好！我是你的 AI 剪辑助手。我可以帮你分割、裁剪、删除、移动片段，也可以应用效果。直接告诉我你想怎么剪就行。",
+      "loopStatus": {
+        "planning": "BigBanana 正在规划下一步...",
+        "toolExecution": "BigBanana 正在执行 {{count}} 个工具...",
+        "streaming": "正在生成回复..."
+      },
+      "planSteps": "计划 {{count}} 步",
+      "inputPlaceholder": "告诉 AI 你想怎么剪...",
+      "voice": {
+        "start": "开始语音录入",
+        "stop": "停止录音",
+        "transcribing": "正在转写语音..."
+      },
+      "errors": {
+        "dashScopeKeyMissing": "请先在模型设置中配置 DashScope API Key",
+        "transcriptionFailed": "语音转写失败",
+        "microphoneDenied": "无法访问麦克风，请检查浏览器权限。"
+      }
+    },
+    "autoEnhance": {
+      "defaultPrompt": "分析我的视频时间线并自动应用智能优化。请检查所有片段，自动完成开头与结尾空白裁剪、应用更合适的电影感效果、在需要时移除绿幕、通过合理切分优化节奏，并执行其他有帮助的优化。请直接自动应用建议的修改。",
+      "promptSuffix": "请根据我的需求，自动对时间线应用合适的剪辑和增强。",
+      "title": "智能增强视频",
+      "description": "描述你的目标，或留空让系统自动做通用优化（裁剪空白、应用效果、优化节奏等）",
+      "label": "想重点增强什么？（可选）",
+      "placeholder": "例如：更电影感、突出动作场面、去除绿幕...",
+      "cancel": "取消",
+      "confirm": "立即增强"
+    },
+    "emptyState": {
+      "title": "AI 剪辑器",
+      "description": "还没有可编辑的视频或音频资产，请先在镜头制作中生成视频片段或配音。",
+      "close": "关闭"
+    },
+    "colorPicker": {
+      "title": "颜色",
+      "selectLabel": "选择颜色:"
+    },
+    "projectAdapter": {
+      "shotLabel": "镜头 {{index}}",
+      "dubbingLabel": "配音 {{index}}"
+    },
+    "exportModal": {
+      "title": "导出视频",
+      "description": "将当前项目渲染为视频文件",
+      "emptyMessage": "请先将片段添加到时间线后再导出",
+      "formatLabel": "格式",
+      "qualityLabel": "画质",
+      "mp4Hint": "无原生支持时需本机服务转码",
+      "scope": "{{format}} · 可见视频 {{video}} 段，音频 {{audio}} 段 · {{seconds}} 秒。按当前裁剪、变速和图层导出，不含字幕。",
+      "sound": "同一时刻优先最高未静音音轨，覆盖视频原声；隐藏轨道不导出。静音轨道：{{tracks}}。",
+      "none": "无",
+      "transcode": "本次需要本机服务将 WebM 转为 MP4；失败不会改为下载 WebM。",
+      "exporting": "导出中...",
+      "preciseRender": "使用逐帧精确渲染",
+      "realtimeRender": "导出将按 1x 实时速度运行",
+      "success": "剪辑文件已生成，请检查下载。未更新整集交付记录。",
+      "cancel": "取消",
+      "close": "关闭",
+      "export": "导出",
+      "quality": {
+        "low": "低 (2.5 Mbps)",
+        "medium": "中 (5 Mbps)",
+        "high": "高 (10 Mbps)"
+      },
+      "status": {
+        "loadingMedia": "正在加载素材...",
+        "renderingTimeline": "正在渲染时间线...",
+        "transcodingMp4": "正在转码为 MP4...",
+        "preparingDownload": "正在准备下载..."
+      },
+      "errors": {
+        "browserCannotExportMp4": "当前浏览器无法生成 MP4 导出，请检查录制能力。",
+        "browserCannotRecord": "当前浏览器不支持视频导出录制。",
+        "noCanvasContext": "无法获取画布上下文",
+        "noAudio": "无法建立音轨，已停止导出，未生成无声替代文件。",
+        "missingClip": "片段「{{name}}」缺失或无法读取，请检查源文件。",
+        "invalidFormat": "输出为空或文件头与所选格式不符，已停止下载。",
+        "transcode": "MP4 转码失败，请检查本机服务后重试。",
+        "emptyMediaSource": "媒体地址为空",
+        "remoteMediaFetchFailed": "获取远程媒体失败：HTTP {{status}}",
+        "noVideoLoaded": "导出时未能加载任何视频",
+        "loadMediaFailed": "加载导出媒体失败",
+        "initEncoderFailed": "无法初始化导出编码器",
+        "recordFailed": "录制导出失败",
+        "exportCanceled": "已取消导出",
+        "exportFailed": "导出失败"
+      }
+    },
+    "media": {
+      "searchRank": "排名 #{{rank}}",
+      "clickToPreview": "点击预览"
+    }
+  },
+  "aiEdit": {
+    "filters": {
+      "none": "原始",
+      "cinematic": "电影感",
+      "blackwhite": "黑白",
+      "warm": "暖色",
+      "cool": "冷色",
+      "dramatic": "戏剧化"
+    },
+    "defaultShotLabel": "镜头 {{index}}",
+    "continuedSuffix": "（续）",
+    "duplicateSuffix": "（副本）",
+    "warnings": {
+      "invalidOperation": "收到无法识别的剪辑操作，已跳过。",
+      "deleteNoMatch": "有一个删除操作没有匹配到片段。",
+      "moveNoMatch": "有一个移动操作没有匹配到片段。",
+      "trimNoMatch": "有一个裁剪操作没有匹配到片段。",
+      "splitNoMatch": "有一个分割操作没有匹配到片段。",
+      "invalidSplitPosition": "片段 {{label}} 的分割位置无效，已跳过。",
+      "duplicateNoMatch": "有一个复制操作没有匹配到片段。",
+      "filterNoMatch": "有一个滤镜操作没有匹配到片段。",
+      "selectNoMatch": "有一个选中操作没有匹配到片段。",
+      "unsupportedOperation": "暂不支持的操作：{{type}}"
+    },
+    "fallbackSummary": "AI 已分析时间轴，但没有返回摘要。",
+    "prompt": {
+      "systemRole": "你是一个专业的中文 AI 视频剪辑助手。",
+      "onlyMetadata": "你只根据给定的时间轴元数据做编辑决策，不能虚构不存在的片段。",
+      "conservative": "如果用户要求不明确，请尽量做最保守、最可执行的修改。",
+      "outputFormat": "请输出 JSON 对象，字段必须是 summary、operations、warnings。",
+      "operationTypes": "operations 数组里的操作只能使用以下 type：delete_clip、move_clip、trim_clip、split_clip、duplicate_clip、set_filter、select_clip。",
+      "clipIndexBase": "clipIndex 使用 1-based（第 1 个片段就是 1）。",
+      "moveIndexBase": "move_clip 的 toIndex 也是 1-based。",
+      "trimAbsolute": "trim_clip 的 trimStart / trimEnd 必须是源视频绝对秒数。",
+      "splitVisible": "split_clip 的 at 表示当前可见片段内部的秒数，而不是源视频绝对秒数。",
+      "filterOptions": "set_filter 的 filter 只能是 none、cinematic、blackwhite、warm、cool、dramatic。",
+      "selectClip": "如果只需要高亮某个片段，可以使用 select_clip。",
+      "noOperations": "如果没有需要执行的操作，operations 返回空数组，并把原因写到 warnings。",
+      "currentTimeline": "当前时间轴：",
+      "emptyTimeline": "- 当前没有可编辑片段",
+      "userPrompt": "用户指令：{{prompt}}",
+      "exampleTitle": "返回格式示例：",
+      "exampleSummary": "已将第 3 个片段前移，并压缩第 2 个片段前 1.5 秒。"
+    }
+  },
+  "subtitle": {
+    "title": "字幕轨",
+    "subtitle": "本地生成 · 可编辑 · 支持 SRT",
+    "enableToggle": "启用字幕",
+    "generate": "生成字幕",
+    "importSrt": "导入 SRT",
+    "exportSrt": "导出 SRT",
+    "styleTitle": "字幕样式",
+    "fontSize": "字号",
+    "position": "位置",
+    "outline": "描边",
+    "scope": "SRT 输出范围",
+    "scriptScope": "按剧本 · 整集 {{count}} 条",
+    "cutScope": "按当前剪辑 · {{count}} 条",
+    "scriptHint": "保留整集字幕原时间码，末条结束于 {{time}}。",
+    "cutHint": "只导出与当前剪辑重叠的字幕，末条结束于 {{time}}。下方编辑的是原始时间码。",
+    "cutTiming": "剪辑时间：{{times}}",
+    "excluded": "不在本次剪辑范围内",
+    "realign": "时长或裁剪变化，请核对对齐",
+    "exportWithMaster": "生成 WebM 时另存对应范围 SRT",
+    "previewEmpty": "字幕预览",
+    "cueCount": "共 {{count}} 条字幕",
+    "addCue": "添加字幕",
+    "deleteCue": "删除字幕",
+    "startTime": "开始时间（秒）",
+    "endTime": "结束时间（秒）",
+    "cueText": "字幕文本",
+    "newCueText": "新字幕",
+    "empty": "还没有字幕",
+    "emptyHint": "点击「生成字幕」按台词与配音自动生成，或导入 SRT 文件",
+    "sources": {
+      "dubbing": "台词生成",
+      "manual": "手动编辑",
+      "srt-import": "SRT 导入",
+      "asr": "ASR 识别"
+    },
+    "timingSources": {
+      "dubbing": "配音对齐",
+      "estimated": "估算",
+      "manual": "手动",
+      "srt": "SRT"
+    },
+    "fontSizes": {
+      "sm": "小",
+      "md": "中",
+      "lg": "大"
+    },
+    "positions": {
+      "bottom": "底部",
+      "top": "顶部"
+    },
+    "regenerateConfirm": "重新生成将覆盖现有 {{count}} 条字幕（其中 {{edited}} 条为手动/SRT 编辑），确定继续？",
+    "regenerateAction": "重新生成",
+    "noTextToGenerate": "当前剧集没有可用于生成字幕的台词或旁白文本",
+    "generateFailed": "字幕生成失败：{{message}}",
+    "exportEmpty": "没有可导出的字幕",
+    "importFailed": "导入失败：未解析到有效字幕（跳过 {{skipped}} 条）",
+    "importSkipped": "已跳过 {{count}} 条非法字幕",
+    "importSuccess": "已导入 {{count}} 条字幕",
+    "importStrategy": "已解析 {{count}} 条字幕，选择覆盖现有或追加合并",
+    "importReplace": "覆盖现有",
+    "importAppend": "追加合并",
+    "invalidTime": "时间格式非法",
+    "invalidRange": "结束时间必须晚于开始时间",
+    "outdatedHint": "有 {{count}} 个镜头的字幕与当前台词/配音不一致，可重新生成字幕",
+    "undo": "撤销",
+    "burnIn": "将字幕烧录到 WebM",
+    "burnInHint": "交付页的母版与当前剪辑均按输出范围烧录。CutOS 编辑器内单独导出不烧录字幕。",
+    "autoSync": "自动同步字幕",
+    "autoSyncHint": "配音更新后，对应镜头字幕会标记为「待更新」",
+    "staleBadge": "待更新"
+  }
+}

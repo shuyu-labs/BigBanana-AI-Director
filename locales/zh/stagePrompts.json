@@ -1,0 +1,235 @@
+{
+  "categories": {
+    "all": "全部",
+    "templates": "模板",
+    "characters": "角色",
+    "scenes": "场景",
+    "props": "道具",
+    "keyframes": "关键帧"
+  },
+  "review": {
+    "before": "修改前",
+    "after": "修改后",
+    "preview": "预览变量替换 · 未解析的变量保留原样",
+    "use": "将预览填入草稿",
+    "scope": "画面与视频提示词 · 仅镜头 {{number}}",
+    "return": "回到镜头 {{number}}",
+    "all": "查看全部镜头",
+    "templateScope": "模板影响本集后续生成（当前 {{count}} 镜），不重写已有素材，不影响其他集。",
+    "confirm": "确认修改本集模板",
+    "restore": "确认回滚此版本"
+  },
+  "page": {
+    "title": "提示词库",
+    "description": "集中查看、检索并编辑角色/场景/道具/关键帧的提示词与模板",
+    "totalItems": "总条目 {{count}}",
+    "currentResults": "当前结果 {{count}}",
+    "editing": "正在编辑：{{label}}",
+    "searchPlaceholder": "搜索提示词、角色、场景、动作...",
+    "clearSearch": "清空搜索",
+    "expandAll": "全部展开",
+    "collapseAll": "全部收起",
+    "noFilteredTitle": "当前筛选条件下没有可显示的提示词",
+    "noFilteredHint": "你可以调整分类或清空搜索关键字后重试",
+    "viewAllCategories": "查看全部分类",
+    "noDataTitle": "暂无提示词数据",
+    "noDataHint": "请先在剧本策划中生成角色和场景，或在镜头设计中生成分镜",
+    "filterLabel": "筛选",
+    "viewLabel": "视图"
+  },
+  "sections": {
+    "characters": "角色",
+    "scenes": "场景",
+    "props": "道具",
+    "keyframes": "分镜关键帧",
+    "templates": "模板变量"
+  },
+  "collapsible": {
+    "count": "当前显示 {{count}} 条"
+  },
+  "common": {
+    "edit": "编辑",
+    "save": "保存",
+    "cancel": "取消",
+    "restoreDefault": "恢复默认",
+    "notSetPrompt": "未设置提示词"
+  },
+  "characterSection": {
+    "variations": "角色变体"
+  },
+  "keyframeSection": {
+    "shot": "镜头 {{index}}",
+    "defaultShotSize": "标准镜头",
+    "startFrame": "起始帧",
+    "endFrame": "结束帧",
+    "keyframeAlt": "关键帧 {{type}}",
+    "videoPrompt": "视频生成提示词",
+    "unsavedVideoPromptWarning": "⚠ 此视频生成时未保存提示词，以上为推测内容"
+  },
+  "promptEditor": {
+    "placeholder": "输入提示词...",
+    "historyTitle": "提示词历史",
+    "rollback": "回滚",
+    "sourceLabels": {
+      "ai-generated": "AI",
+      "manual-edit": "手动编辑",
+      "rollback": "回滚",
+      "imported": "导入",
+      "system": "系统"
+    },
+    "lintSeverity": {
+      "error": "错误",
+      "warning": "警告",
+      "info": "提示"
+    }
+  },
+  "status": {
+    "pending": "待排队",
+    "completed": "✓ 已生成",
+    "generating": "生成中",
+    "failed": "失败",
+    "idle": "待生成"
+  },
+  "templateSection": {
+    "customTemplateHint": "当前运行会优先使用这里的自定义模板；恢复默认后自动回退到内置模板。",
+    "restoreAllDefaults": "全部恢复默认",
+    "noMatches": "当前筛选下没有匹配的模板",
+    "custom": "自定义",
+    "default": "默认",
+    "restoreOne": "恢复本条",
+    "restoreOneHint": "仅恢复本条为内置默认值",
+    "restoreAllHint": "把本区全部自定义项还原为内置默认值"
+  },
+  "templateCategories": {
+    "storyboard": "分镜",
+    "keyframe": "首尾帧",
+    "nineGrid": "九宫格",
+    "video": "视频"
+  },
+  "templateFields": {
+    "storyboard_shotGeneration": {
+      "title": "分镜生成主提示词",
+      "description": "用于生成场景分镜列表的主模板。"
+    },
+    "storyboard_shotRepair": {
+      "title": "分镜纠偏提示词",
+      "description": "当分镜数量不符时触发的自动纠偏模板。"
+    },
+    "storyboard_actionSuggestion": {
+      "title": "动作建议模板",
+      "description": "AI 生成动作建议的模板。"
+    },
+    "storyboard_shotSplit": {
+      "title": "镜头拆分模板",
+      "description": "AI 拆分镜头为子镜头的模板。"
+    },
+    "keyframe_startFrameGuide": {
+      "title": "首帧约束",
+      "description": "生成首帧提示词时附加的要求。"
+    },
+    "keyframe_endFrameGuide": {
+      "title": "尾帧约束",
+      "description": "生成尾帧提示词时附加的要求。"
+    },
+    "keyframe_characterConsistencyGuide": {
+      "title": "角色一致性约束",
+      "description": "首尾帧都使用的角色一致性规则块。"
+    },
+    "keyframe_propWithImageGuide": {
+      "title": "有图道具一致性约束",
+      "description": "道具带参考图时的约束模板。"
+    },
+    "keyframe_propWithoutImageGuide": {
+      "title": "无图道具描述约束",
+      "description": "道具无参考图时的文字约束模板。"
+    },
+    "keyframe_nineGridSourceMeta": {
+      "title": "九宫格首帧来源描述",
+      "description": "从网格面板生成首帧时写入的来源元信息。"
+    },
+    "keyframe_optimizeBoth": {
+      "title": "关键帧同时优化",
+      "description": "AI 同时优化起始帧和结束帧的模板。"
+    },
+    "keyframe_optimizeSingle": {
+      "title": "关键帧单帧优化",
+      "description": "AI 优化单个关键帧提示词的模板。"
+    },
+    "keyframe_enhance": {
+      "title": "关键帧提示词增强",
+      "description": "AI 增强基础提示词用于图像生成的模板。"
+    },
+    "nineGrid_splitSystem": {
+      "title": "九宫格拆分 System 模板",
+      "description": "网格拆分第一步使用的系统提示词。"
+    },
+    "nineGrid_splitUser": {
+      "title": "九宫格拆分 User 模板",
+      "description": "网格拆分第一步使用的用户提示词。"
+    },
+    "nineGrid_imagePrefix": {
+      "title": "九宫格图片前缀模板",
+      "description": "网格图片生成提示词前缀。"
+    },
+    "nineGrid_imagePanelTemplate": {
+      "title": "九宫格单格模板",
+      "description": "每个面板拼接时的模板。"
+    },
+    "nineGrid_imageSuffix": {
+      "title": "九宫格图片后缀模板",
+      "description": "网格图片生成提示词后缀。"
+    },
+    "nineGrid_imageNoTextConstraint": {
+      "title": "九宫格无文字硬约束",
+      "description": "九宫格图像禁止文字的硬约束。"
+    },
+    "nineGrid_translatePrompt": {
+      "title": "九宫格翻译模板",
+      "description": "AI 将九宫格英文描述翻译为中文的模板。"
+    },
+    "nineGrid_rewritePrompt": {
+      "title": "九宫格改写模板",
+      "description": "AI 按指令批量改写九宫格面板的模板。"
+    },
+    "video_sora2Chinese": {
+      "title": "视频模板-Sora 中文",
+      "description": "普通模式下中文视频提示词模板。"
+    },
+    "video_sora2English": {
+      "title": "视频模板-Sora 英文",
+      "description": "普通模式下英文视频提示词模板。"
+    },
+    "video_sora2NineGridChinese": {
+      "title": "视频模板-九宫格中文",
+      "description": "网格分镜模式下中文视频提示词模板。"
+    },
+    "video_sora2NineGridEnglish": {
+      "title": "视频模板-九宫格英文",
+      "description": "网格分镜模式下英文视频提示词模板。"
+    },
+    "video_veoStartOnly": {
+      "title": "视频模板-Veo 首帧模式",
+      "description": "仅首帧驱动时使用的模板。"
+    },
+    "video_veoStartEnd": {
+      "title": "视频模板-Veo 首尾帧模式",
+      "description": "首尾帧双约束模式使用的模板。"
+    },
+    "video_nineGridGuardrailsChinese": {
+      "title": "九宫格视频硬约束-中文",
+      "description": "九宫格视频的中文硬约束模板。"
+    },
+    "video_nineGridGuardrailsEnglish": {
+      "title": "九宫格视频硬约束-英文",
+      "description": "九宫格视频的英文硬约束模板。"
+    },
+    "video_endFrameConstraintNote": {
+      "title": "尾帧约束备注",
+      "description": "模型支持尾帧时追加的备注。"
+    },
+    "video_ignoredEndFrameNote": {
+      "title": "忽略尾帧备注",
+      "description": "模型忽略尾帧时追加的备注。"
+    }
+  }
+}

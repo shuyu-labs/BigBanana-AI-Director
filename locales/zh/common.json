@@ -1,0 +1,217 @@
+{
+  "language": {
+    "label": "语言",
+    "zh": "中文",
+    "en": "English",
+    "switchToZh": "切换为中文",
+    "switchToEn": "切换为英文"
+  },
+  "actions": {
+    "close": "关闭",
+    "cancel": "取消",
+    "confirm": "确认",
+    "gotIt": "知道了",
+    "backHome": "返回首页",
+    "viewAll": "查看全部",
+    "open": "打开",
+    "continue": "继续",
+    "save": "保存",
+    "edit": "编辑",
+    "delete": "删除",
+    "upload": "上传",
+    "generate": "生成",
+    "retry": "重试",
+    "regenerate": "重新生成",
+    "use": "使用",
+    "add": "添加",
+    "remove": "移除",
+    "done": "完成",
+    "search": "搜索",
+    "start": "开始",
+    "create": "创建",
+    "import": "导入",
+    "replace": "替换",
+    "clear": "清除"
+  },
+  "theme": {
+    "light": "亮色主题",
+    "dark": "暗色主题",
+    "switchToLight": "切换亮色主题",
+    "switchToDark": "切换暗色主题"
+  },
+  "alerts": {
+    "info": "提示",
+    "success": "成功",
+    "error": "错误",
+    "warning": "警告"
+  },
+  "itemTypes": {
+    "all": "全部",
+    "character": "角色",
+    "scene": "场景",
+    "prop": "道具"
+  },
+  "status": {
+    "loading": "加载中...",
+    "generating": "生成中...",
+    "failed": "失败",
+    "completed": "已完成",
+    "pendingReview": "待确认",
+    "ready": "准备就绪",
+    "autoSaved": "已自动保存",
+    "noContent": "暂无内容"
+  },
+  "aspectRatio": {
+    "title": "比例",
+    "horizontal": "横屏",
+    "vertical": "竖屏",
+    "square": "方形"
+  },
+  "duration": {
+    "title": "时长",
+    "secondsSuffix": "秒"
+  },
+  "preview": {
+    "previewAlt": "预览图",
+    "clickToZoom": "点击放大",
+    "clickAnywhereToClose": "点击任意处关闭",
+    "closePreview": "关闭预览"
+  },
+  "notifications": {
+    "label": "系统通知",
+    "status": {
+      "unavailable": "不可用",
+      "on": "开启",
+      "blocked": "拦截",
+      "off": "关闭"
+    },
+    "tooltips": {
+      "unsupported": "当前环境不支持系统通知，需要 HTTPS 或 localhost。",
+      "enabled": "系统通知已开启，切到其他标签页时会在关键节点提醒。",
+      "blocked": "浏览器已阻止通知，请在地址栏或浏览器设置里允许通知。",
+      "disabled": "开启系统通知，在分镜和图片生成完成后接收提醒。"
+    },
+    "alerts": {
+      "unsupported": "当前环境不支持系统通知，需要使用 HTTPS 或 localhost。",
+      "disabled": "系统通知已关闭。",
+      "enabled": "系统通知已开启。切到其他标签页后，关键节点完成会提醒你。",
+      "denied": "浏览器已拒绝通知权限，请在地址栏或浏览器设置中允许通知后再开启。",
+      "pending": "通知权限尚未授予，系统通知未开启。"
+    },
+    "testNotificationTitle": "BigBanana AI Director",
+    "testNotificationBody": "系统通知已开启，后续关键节点完成时会提醒你。"
+  },
+  "modelSelector": {
+    "priceLabel": "价格",
+    "priceHint": "价格提示",
+    "videoModel": "视频模型",
+    "audioModel": "配音模型",
+    "mode": "模式",
+    "async": "异步",
+    "sync": "同步",
+    "asyncDescription": "异步（需要轮询）",
+    "syncDescription": "同步（直接返回）",
+    "supportedDurations": "支持时长",
+    "defaultVoice": "默认音色",
+    "outputFormat": "输出格式"
+  },
+  "kodeDebug": {
+    "eventHistoryTitle": "BigBanana 事件历史",
+    "eventCount": "{{count}} 条事件",
+    "inputLabel": "输入",
+    "resultLabel": "结果",
+    "errorLabel": "错误",
+    "step": "步骤 {{count}}",
+    "totalSessions": "共 {{count}} 条",
+    "currentSessionStats": "{{messageCount}} 条消息，{{toolCallCount}} 次工具调用",
+    "localStoreTitle": "BigBanana 本地存储",
+    "localPath": "本地路径",
+    "unknownTemplate": "未知模板",
+    "recentSessionMeta": "{{templateId}} · {{messageCount}} 条消息 · {{toolCallCount}} 个工具",
+    "resetCurrent": "重置当前会话",
+    "clearAllLocal": "清空本地会话",
+    "badges": {
+      "response": "回复",
+      "toolStart": "工具开始",
+      "toolDone": "工具完成",
+      "toolError": "工具错误",
+      "done": "完成"
+    },
+    "summaries": {
+      "hasError": "点击展开查看本轮规划中的异常和细节。",
+      "withTools": "点击展开查看本轮规划过程与 {{count}} 个工具事件。",
+      "thoughtOnly": "点击展开查看本轮思考过程。"
+    }
+  },
+  "imageCandidatePicker": {
+    "title": "选择生成结果",
+    "description": "当前模型返回了 {{count}} 张候选图，请选择一张继续保存。",
+    "aspectRatio": "比例 {{value}}",
+    "queued": "队列中还有 {{count}} 个待选择任务",
+    "useFirst": "默认使用第一张",
+    "promptPreview": "提示词预览",
+    "candidateAlt": "候选图 {{index}}",
+    "candidateLabel": "候选 {{index}}",
+    "useImageTitle": "使用这张图片",
+    "continueHint": "选中后会继续当前生成流程",
+    "choose": "选这张",
+    "footerText": "点击任意候选图即可采用该结果。若不想手动挑选，也可以直接使用第一张。",
+    "scopeNote": "仅对返回多张候选图的模型弹出此窗口"
+  },
+  "progressiveGrid": {
+    "loadedStatus": "已加载 {{visible}} / {{total}}"
+  },
+  "videoGateway": {
+    "unsupportedModel": "不支持的视频模型：{{model}}。",
+    "invalidDuration": "{{model}} 时长必须为 {{min}}-{{max}} 秒的整数。",
+    "invalidAspectRatio": "{{model}} 不支持 {{ratio}} 画幅。",
+    "emptyPrompt": "视频提示词不能为空。",
+    "museSingleFrame": "Muse 仅支持文生视频或单首帧，不支持尾帧或多参考图。",
+    "omniReferenceOnly": "Omni 固定使用多参考图模式，不接收尾帧；请使用首帧与场景/角色/道具参考图。",
+    "tooManyReferences": "Omni 最多支持 {{count}} 张参考图，含起始构图。",
+    "tooManyReferenceImages": "{{model}} 最多支持 {{max}} 张输入图片。",
+    "happywanReferencesRequired": "HappyWan 多参考图模式需要至少一张图片。",
+    "klingReferencesRequired": "Kling-V3 多参考图模式需要首帧和至少一张不同的参考图，请补充场景、角色或道具参考图。",
+    "referenceImage": "参考图。",
+    "createTimeout": "创建 {{model}} 视频任务超时。",
+    "createFailed": "创建视频任务失败：HTTP {{status}}。",
+    "invalidResponse": "创建视频任务未返回有效的 JSON 对象。",
+    "generationFailed": "视频生成失败。",
+    "missingTaskId": "创建视频任务未返回有效的任务 ID。",
+    "invalidStatus": "视频接口返回了缺失或不支持的任务状态。",
+    "invalidStatusResponse": "视频状态查询未返回有效的 JSON 对象。",
+    "invalidContent": "视频下载接口未返回视频文件，不能把 JSON 地址或错误页当作视频。"
+  },
+  "moderation": {
+    "reasons": {
+      "violence": {
+        "label": "涉及暴力或伤害内容",
+        "suggestion": "请弱化打斗、攻击、受伤、血腥、武器等描述。"
+      },
+      "graphicViolence": {
+        "label": "涉及明显血腥或重度暴力内容",
+        "suggestion": "请删除血浆、伤口特写、残肢等过于刺激的描述。"
+      },
+      "sexual": {
+        "label": "涉及成人、裸露或性暗示内容",
+        "suggestion": "请改成非裸露、非挑逗、非性暗示的中性表达。"
+      },
+      "peopleInUserUploads": {
+        "label": "Sora-2 不支持上传真人参考图制作",
+        "suggestion": "请修改为动漫人物，或切换其他模型后重试。"
+      }
+    },
+    "soraRealPersonReferenceMessage": "Sora-2 不支持上传真人参考图制作。请修改为动漫人物，或切换其他模型后重试。",
+    "unknownReason": "触发了内容安全策略，请删减相关敏感描述或参考图后重试。",
+    "unknownReasonWithCode": "触发了内容安全策略（{{reason}}），请删减相关敏感描述或参考图后重试。",
+    "reviewFailed": "内容审核未通过，请调整提示词或参考图后重试。",
+    "generalSuggestion": "建议避免血腥暴力、成人性暗示内容；如上传了参考图，尽量不要包含人物或清晰人脸。",
+    "alsoHandleIssues": "同时请处理以下审核问题：",
+    "suggestHowToModify": "你可以这样修改："
+  },
+  "contentBrief": {
+    "title": "内容 Brief（可选）",
+    "hint": "所有字段均为选填，可随时留空。已填写的信息会作为生成提示词的补充；保存后不影响已有素材，也不要求重新生成。",
+    "save": "保存 Brief"
+  }
+}

@@ -1,0 +1,45 @@
+.drama-agent-launcher {
+  --size: clamp(68px, min(7.5vw, 11.5dvh), 112px);
+  --gap: max(12px, 1.6dvh, env(safe-area-inset-bottom));
+  height: var(--size);
+  aspect-ratio: 240 / 248;
+  /* Leave the shot inspector's disclosure arrows and scrollbar clickable. */
+  right: max(clamp(1rem, 4vw, 2.25rem), env(safe-area-inset-right));
+  bottom: clamp(var(--gap), var(--agent-bottom, 0px), 100dvh - var(--size) - var(--gap));
+}
+
+.drama-agent-launcher picture {
+  filter: drop-shadow(0 0 1px #fff6db) drop-shadow(0 4px 5px #48263330);
+}
+
+.drama-agent-launcher > span {
+  opacity: 0;
+}
+
+.drama-agent-launcher:is(:hover, :focus-visible):not(:active) > span {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drama-agent-launcher > span {
+    transition: opacity 150ms ease-out;
+  }
+
+  .drama-agent-launcher picture {
+    transition: transform 180ms ease-out;
+  }
+
+  .drama-agent-launcher:is(:hover, :focus-visible):not(:active) picture {
+    transform: translateY(-4px) rotate(-4deg) scale(1.06);
+  }
+
+  .drama-agent-dialog[data-state="open"] {
+    transform-origin: bottom right;
+    animation: drama-agent-open 200ms ease-out;
+  }
+}
+
+@keyframes drama-agent-open {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: none; }
+}

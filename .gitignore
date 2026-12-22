@@ -1,5 +1,48 @@
-﻿################################################################################
-# 此 .gitignore 文件已由 Microsoft(R) Visual Studio 自动创建。
-################################################################################
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
+node_modules
+dist
+dist-ssr
+*.local
+.protected-server
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 /.vs
+/docs
+.kode-bigbanana
+一个人一条产线
+.workbuddy/*
+.workbuddy-ai/*
+.playwright-cli
+test-output
+output
+系统掌握AI影视内容制作与商业接单能力
+distribution/
+test-results/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling / generated artifacts
+.qoder/
+.claude/
+ui-review/
+*.bak

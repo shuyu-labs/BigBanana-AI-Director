@@ -1,0 +1,37 @@
+{
+  "navItems": {
+    "script": "剧本策划",
+    "assets": "视觉设定",
+    "director": "镜头设计",
+    "export": "剪辑交付",
+    "prompts": "提示词库"
+  },
+  "backToOverview": "返回项目概览",
+  "backToList": "返回项目列表",
+  "leaveTitle": "当前存在进行中的生成任务，离开可能导致中间结果丢失",
+  "currentProject": "当前项目",
+  "currentEpisode": "当前集数",
+  "episodeLabel": "第{{count}}集",
+  "episodeTotal": "共 {{count}} 集",
+  "loadingEpisodes": "正在加载...",
+  "unnamedProject": "未命名项目",
+  "taskRunning": "任务进行中",
+  "taskRunningDescription": "切换页面可能导致当前生成进度丢失",
+  "lockLeaveTitle": "当前存在进行中的生成任务，离开可能导致中间结果丢失",
+  "lockSwitchEpisodeTitle": "当前存在进行中的生成任务，切换集数时会先提示确认",
+  "lockSwitchPageTitle": "当前存在进行中的生成任务，切换页面可能导致中间结果丢失",
+  "manual": "使用手册",
+  "agent": "漫剧助手",
+  "agentHint": "点击展开 · 可上下拖动",
+  "tasks": "生成任务",
+  "modelConfig": "模型配置",
+  "accountCenter": "账户中心",
+  "officialWebsite": "官网",
+  "creativeHome": "创作主页",
+  "stageStatus": {
+    "done": "已完成",
+    "progress": "{{done}}/{{total}}",
+    "ariaDone": "{{stage}}：已完成",
+    "ariaProgress": "{{stage}}：已完成 {{done}}/{{total}}"
+  }
+}

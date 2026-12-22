@@ -1,0 +1,23 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY scripts/build-obfuscated-server.mjs ./scripts/build-obfuscated-server.mjs
+COPY server/mediaProxyServer.mjs ./server/mediaProxyServer.mjs
+RUN npm run build:server:protected -- media-proxy
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY --from=builder /app/.protected-server/media-proxy.cjs ./protected/media-proxy.cjs
+
+ENV MEDIA_PROXY_PORT=8787
+
+EXPOSE 8787
+
+CMD ["node", "protected/media-proxy.cjs"]
+

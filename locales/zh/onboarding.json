@@ -1,0 +1,44 @@
+{
+  "closeGuide": "关闭引导",
+  "skip": "跳过引导",
+  "action": {
+    "title": "从哪里开始？",
+    "description": "写剧本和体验示例都不需要登录。项目会保存在当前浏览器里。",
+    "script": {
+      "title": "从剧本开始",
+      "description": "打开第一集草稿，直接写或粘贴故事。"
+    },
+    "example": {
+      "title": "看看示例项目",
+      "description": "播放《龙女》，把原句、分镜和成片复制到项目库。"
+    },
+    "primary": "创建我的第一部短剧",
+    "guide": "查看制作流程",
+    "setup": "配置生成服务（可选）"
+  },
+  "workflow": {
+    "title": "从剧本到成片",
+    "back": "选择开始方式",
+    "steps": [
+      { "title": "写剧本", "description": "输入故事或分镜稿，按场次整理角色和场景。" },
+      { "title": "定形象", "description": "给角色和场景添加参考图。一个角色可以有多套造型。" },
+      { "title": "排分镜", "description": "用九宫格预览构图，选一格作为首帧，也可以沿用上一镜的尾帧。" },
+      { "title": "剪辑交付", "description": "安排镜头顺序，检查对白、配音和字幕，预览后再导出。" }
+    ]
+  },
+  "apiKey": {
+    "title": "生成设置（可选）",
+    "description": "只在调用模型时需要 API Key，生成可能产生费用。可以先体验示例，准备好后再到账号中心配置。",
+    "openAccount": "前往账号中心",
+    "existingKey": "已有 API Key？",
+    "inputPlaceholder": "粘贴 BigBanana API Key",
+    "site": "账号网站",
+    "tutorial": "使用手册",
+    "verifying": "验证中…",
+    "verifyAndContinue": "验证并继续",
+    "skip": "稍后配置",
+    "example": "体验示例",
+    "emptyError": "请输入 API Key，或选择稍后配置。",
+    "verifyFailed": "验证失败，请稍后再试。"
+  }
+}

@@ -1,0 +1,199 @@
+.shot-screen {
+  container: shot-host / inline-size;
+  --text-muted: var(--text-secondary);
+  --text-tertiary: var(--text-secondary);
+}
+
+[data-theme="light"] .shot-screen {
+  --border-control: #877f75;
+  --warning-text: #874305;
+  --error-text: #a01e1e;
+  --accent-text: #6b4b2b;
+}
+
+.shot-screen :is(button, summary, [tabindex], input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--bg-surface);
+}
+
+.shot-screen :is(select, textarea, input[type="text"], input[type="number"]) {
+  border-color: var(--border-control);
+  min-width: 0;
+}
+
+.shot-screen input[type="range"] {
+  accent-color: var(--accent-text);
+  border: 1px solid var(--border-control);
+  border-radius: 1rem;
+}
+
+.shot-screen [aria-pressed="true"] {
+  border-color: var(--accent-text);
+}
+
+.shot-screen [data-shot-open]:focus-visible {
+  outline-width: 3px;
+  outline-offset: 2px;
+}
+
+.shot-screen [hidden] {
+  display: none !important;
+}
+
+.shot-screen .shot-tools-menu {
+  width: min(19rem, 90cqi);
+  max-height: min(28rem, 58vh);
+}
+
+.shot-header .shot-totals,
+.shot-header .shot-filter-buttons,
+.shot-expand {
+  display: none;
+}
+
+.shot-layout {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.shot-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+}
+
+.shot-list {
+  grid-area: 1 / 1;
+  padding: 1.25rem;
+  scroll-padding: 1rem;
+}
+
+.shot-layout[data-inspecting="true"] .shot-list {
+  display: none;
+  border-right: 1px solid var(--border-primary);
+  padding: 0.875rem;
+}
+
+.shot-workbench {
+  grid-area: 1 / -2;
+  container: shot-editor / inline-size;
+}
+
+.shot-studio {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) clamp(19rem, 44%, 27rem);
+}
+
+.shot-stage {
+  overflow-y: auto;
+}
+
+.shot-stage .shot-preview {
+  min-height: 9rem;
+}
+
+.shot-screen .shot-preview button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 7px #181715;
+}
+
+.shot-inspector [role="tabpanel"] {
+  scroll-padding: 0.75rem;
+}
+
+.shot-inspector .shot-video-settings > div > div,
+.shot-inspector .shot-video-settings > div > div > div {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.shot-inspector .shot-video-settings > div > div > div:has(input[type="range"]) {
+  min-width: min(12rem, 100%);
+  flex-wrap: nowrap;
+}
+
+@container shot-host (min-width: 63rem) {
+  .shot-header .shot-filter-buttons {
+    display: flex;
+  }
+
+  .shot-header .shot-filter-select {
+    display: none;
+  }
+
+  .shot-layout[data-inspecting="true"][data-expanded="false"] {
+    grid-template-columns: clamp(13rem, 20%, 17rem) minmax(0, 1fr);
+  }
+
+  .shot-layout[data-inspecting="true"][data-expanded="false"] .shot-list,
+  .shot-expand {
+    display: block;
+  }
+}
+
+@container shot-host (min-width: 79rem) {
+  .shot-header .shot-totals {
+    display: flex;
+  }
+}
+
+@container shot-host (max-width: 42rem) {
+  .shot-more-label,
+  .shot-prompts-label {
+    display: none;
+  }
+
+  .shot-header {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .shot-header .shot-filter-select {
+    max-width: min(9.5rem, 100%);
+  }
+
+  .shot-header .shot-menu-host {
+    position: static;
+  }
+
+  .shot-header .shot-tools-menu {
+    right: 0.75rem;
+    margin-top: 0;
+  }
+}
+
+@container shot-editor (max-width: 41rem) {
+  .shot-studio {
+    grid-template: auto 1fr / minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .shot-stage {
+    gap: 0.5rem;
+    padding: 0.75rem;
+    overflow: visible;
+  }
+
+  .shot-stage .shot-preview {
+    min-height: clamp(10rem, 28vh, 18rem);
+  }
+
+  .shot-studio .shot-inspector {
+    min-height: 18rem;
+    border-top: 1px solid var(--border-primary);
+    border-left: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .shot-screen :is([aria-current="true"], [aria-selected="true"], [aria-pressed="true"], :focus-visible) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-screen * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

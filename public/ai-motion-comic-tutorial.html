@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI漫剧制作教程：从剧本到成片的全流程拆解 - BigBanana AI Director</title>
+    <meta
+      name="description"
+      content="AI漫剧怎么做？这篇教程按叙事规划、一致性资产、镜头制作、成片交付四个阶段拆解完整流程，说明每阶段做什么、产出什么、验收什么，基于 BigBanana AI Director 实际工作流整理。"
+    />
+    <meta
+      name="keywords"
+      content="AI漫剧制作教程,AI漫剧怎么做,AI漫剧制作流程,AI漫剧从剧本到成片,漫剧工作流,AI短剧制作,AI漫剧入门"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://director.tree456.com/ai-motion-comic-tutorial.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://director.tree456.com/ai-motion-comic-tutorial.html" />
+    <meta property="og:title" content="AI漫剧制作教程：从剧本到成片的全流程拆解" />
+    <meta
+      property="og:description"
+      content="按叙事规划、一致性资产、镜头制作、成片交付四个阶段拆解 AI漫剧完整制作流程，附每阶段验收标准。"
+    />
+    <meta property="og:image" content="https://director.tree456.com/og-studio-overview.png" />
+    <meta property="og:site_name" content="BigBanana AI Director" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI漫剧制作教程：从剧本到成片的全流程拆解" />
+    <meta name="twitter:description" content="叙事规划、一致性资产、镜头制作、成片交付——AI漫剧四个阶段逐段讲清楚。" />
+    <meta name="twitter:image" content="https://director.tree456.com/og-studio-overview.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/styles/seo-landing.css" />
+    <link rel="stylesheet" href="/styles/seo-article.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "AI漫剧制作教程：从剧本到成片的全流程拆解",
+        "description": "按叙事规划、一致性资产、镜头制作、成片交付四个阶段拆解 AI漫剧完整制作流程，附每阶段验收标准。",
+        "image": "https://director.tree456.com/og-studio-overview.png",
+        "author": { "@type": "Organization", "name": "BigBanana Team", "url": "https://director.tree456.com/" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BigBanana",
+          "logo": { "@type": "ImageObject", "url": "https://director.tree456.com/logo.png" }
+        },
+        "mainEntityOfPage": "https://director.tree456.com/ai-motion-comic-tutorial.html",
+        "inLanguage": "zh-CN",
+        "about": ["AI漫剧制作", "AI漫剧工作流", "关键帧", "角色一致性"],
+        "proficiencyLevel": "入门"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "AI漫剧制作全流程",
+        "description": "从剧本到成片的 AI漫剧制作流程，共四个阶段。",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "叙事规划", "text": "把故事拆成集与场，确定每集节奏、镜头密度和段落结构。" },
+          { "@type": "HowToStep", "position": 2, "name": "一致性资产", "text": "为角色制作定妆照与衣橱、为场景与道具建立概念图，锁定全片视觉基准。" },
+          { "@type": "HowToStep", "position": 3, "name": "镜头制作", "text": "用九宫格预演构图，选格生成关键帧，再由首尾帧插值生成视频。" },
+          { "@type": "HowToStep", "position": 4, "name": "成片交付", "text": "在时间轴上复查镜头状态，统一配音、字幕与转场，导出成片。" }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "零基础能做 AI漫剧吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以。AI漫剧不要求绘画和剪辑基础，工作台把流程拆成剧本、资产、镜头、交付四个阶段，每个阶段都有对应界面。真正需要补的是把故事讲清楚的能力和对镜头语言的基本感觉，这两点在第一集的制作过程中就能练出来。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "做 AI漫剧需要准备什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "三样东西：一个想做的故事（原创或改编文本）、可用的 AI 模型接口（图像与视频模型，按调用量付费）、以及一个能把流程串起来的工作台。BigBanana AI Director 在线版浏览器打开即用，项目数据保存在本地浏览器中。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "做一集 AI漫剧大概要多久？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "取决于集数长度、镜头数量和返工次数。首次制作因为要同时沉淀角色、场景等可复用资产，耗时最长；从第二集开始，资产复用会明显缩短制作时间。把时间花在定妆照和分镜预演上，反而比直接生成视频再返工更快。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "AI漫剧和 AI短剧的制作流程一样吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "底层流程一致，都是剧本、资产、镜头、交付四个阶段。区别在侧重点：AI漫剧更在意画风统一和角色稳定性，AI短剧更强调节奏和戏剧推进。同一套工作台可以同时支撑两类项目。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://director.tree456.com/" },
+          { "@type": "ListItem", "position": 2, "name": "教程与指南", "item": "https://director.tree456.com/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "AI漫剧制作全流程教程", "item": "https://director.tree456.com/ai-motion-comic-tutorial.html" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="landing-shell">
+      <header class="topbar">
+        <a class="topbar-brand" href="/">
+          <img src="/logo.png" alt="BigBanana AI Director logo" />
+          <span>BigBanana AI Director</span>
+        </a>
+        <nav class="topbar-links" aria-label="站内导航">
+          <a class="nav-link" href="/ai-short-drama-generator.html">AI短剧</a>
+          <a class="nav-link" href="/ai-motion-comic-generator.html">AI漫剧</a>
+          <a class="nav-link" href="/ai-motion-comic-source-code.html">商业版源码</a>
+          <a class="nav-link" href="/ai-storyboard-generator.html">AI分镜</a>
+          <a class="nav-link active" href="/guides.html">教程与指南</a>
+          <a class="nav-link" href="/workspace">返回工作台</a>
+        </nav>
+      </header>
+
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/guides.html">教程与指南</a><span>/</span><span class="crumb-current">AI漫剧制作全流程教程</span>
+      </nav>
+
+      <main>
+        <section class="hero">
+          <span class="eyebrow">Tutorial / Full Workflow</span>
+          <div class="hero-grid">
+            <div>
+              <h1>AI漫剧制作教程：从剧本到成片的全流程拆解</h1>
+              <p class="article-lead">
+                「AI漫剧怎么做」这个问题的答案，不在于挑哪个模型，而在于把制作过程拆成可控的阶段。这篇教程按叙事规划、一致性资产、镜头制作、成片交付四个阶段走一遍完整流程，每段说清楚三件事：做什么、产出什么、怎么验收。
+              </p>
+              <div class="chips" aria-label="关键词">
+                <span class="chip">AI漫剧制作教程</span>
+                <span class="chip">制作流程</span>
+                <span class="chip">叙事规划</span>
+                <span class="chip">一致性资产</span>
+                <span class="chip">关键帧</span>
+                <span class="chip">成片交付</span>
+              </div>
+            </div>
+            <aside class="hero-side">
+              <div class="metric-card">
+                <strong>适合谁读</strong>
+                <span>第一次做 AI漫剧的人</span>
+                <p>包括从图文创作、短视频或动画团队转过来的创作者，以及评估自建漫剧产能的工作室。</p>
+              </div>
+              <div class="metric-card">
+                <strong>阅读时间</strong>
+                <span>约 12 分钟</span>
+                <p>读完可以对照工作台把第一集的骨架搭出来；每个阶段的专题细节有单独文章展开。</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="article-body">
+            <h2>先想清楚：AI漫剧难在哪</h2>
+            <p>
+              用 AI 生成一段视频不难，难的是让 30 个镜头看起来像同一部片子。角色换脸、场景光影跳变、镜头之间情绪断裂——这些问题的根源都是同一个：生成模型每次都在"从零创作"，它不知道上一个镜头里主角穿什么、屋顶是什么颜色。
+            </p>
+            <p>
+              所以 AI漫剧的制作流程，核心不是"怎么生成"，而是<strong>先建立可复用的视觉基准，再在基准之上做镜头</strong>。这也是下面四个阶段的存在理由：前两个阶段都在为"确定性"做准备，后两个阶段才进入生成与交付。
+            </p>
+
+            <h2>阶段一：叙事规划——把故事拆成镜头语言</h2>
+            <p>
+              从一个故事文本开始。原创故事直接写；小说改编可以整本导入，由系统自动拆分多集。这个阶段要产出三样东西：
+            </p>
+            <ul>
+              <li><strong>分集结构</strong>：每集讲什么，钩子放在哪里，哪里留给下一集。</li>
+              <li><strong>场景清单</strong>：故事发生在哪些地点，每个地点大概出场几次——出场多的场景值得优先做概念图。</li>
+              <li><strong>角色清单</strong>：谁常驻、谁路过。常驻角色必须做定妆照，路过角色可以后补。</li>
+            </ul>
+            <p>
+              在工作台的叙事规划阶段，AI 会辅助把章节拆成场与镜头草案，但<strong>节奏判断要人来定</strong>：哪里该慢下来给情绪，哪里该快切。这一步的验收标准很简单——不看画面，只读镜头草案，就能知道这集讲什么、哪里是高潮。
+            </p>
+            <figure>
+              <img src="/images/tutorial-script.png" alt="BigBanana AI Director 叙事规划阶段：剧本创作界面" loading="lazy" width="1200" height="631" />
+              <figcaption>叙事规划阶段：把章节拆成场与镜头，确定每集节奏与镜头密度。</figcaption>
+            </figure>
+
+            <h2>阶段二：一致性资产——先有演员和片场，再开机</h2>
+            <p>
+              这是 AI漫剧区别于"抽卡视频"的关键阶段。要沉淀三类资产：
+            </p>
+            <h3>角色定妆照</h3>
+            <p>
+              为每个常驻角色生成标准参考图，作为全片视觉锚点。之后所有镜头生成都参考这张"脸"。定妆照不追求单张惊艳，追求的是<strong>稳定可复用</strong>：正面、侧面、表情范围都覆盖到，后续镜头才有依据。
+            </p>
+            <h3>衣橱系统</h3>
+            <p>
+              同一角色往往需要多套造型：日常装、战斗装、受伤状态。衣橱系统的处理方式是所有变体都基于定妆照的 Base Look 生成——<strong>换衣服不换脸</strong>。这是解决"换个造型就换个人"的关键。
+            </p>
+            <h3>场景与道具概念图</h3>
+            <p>
+              出场两次以上的场景都值得做概念图，统一光影与空间关系；关键道具（信物、武器、门）同样入库。镜头生成时会自动读取当前场景与道具参考。
+            </p>
+            <figure>
+              <img src="/images/character-assets.png" alt="一致性资产阶段：角色定妆照与场景概念图管理界面" loading="lazy" width="1200" height="631" />
+              <figcaption>一致性资产阶段：角色、场景、道具分库沉淀，跨镜头跨集复用。</figcaption>
+            </figure>
+            <p>
+              验收标准：随机抽两个镜头的设定，角色五官、发型、服装细节应当对得上；同一场景的两个镜头，光线方向应当一致。达不到就回炉，<strong>这一阶段的问题带到镜头阶段会放大十倍</strong>。
+            </p>
+
+            <h2>阶段三：镜头制作——九宫格预演，关键帧定稿</h2>
+            <p>
+              进入镜头阶段后，每个镜头走两步：
+            </p>
+            <ol>
+              <li><strong>九宫格预演</strong>：让同一镜头出九个机位/动作方案，先比较再选。选中的格子确定了构图与动作方向，这一步把"生成后返工"变成"生成前选择"。</li>
+              <li><strong>关键帧定稿</strong>：为镜头生成起始帧与结束帧。两帧都受角色定妆照和场景概念图的强约束，确认无误后再由模型在两帧之间插值生成视频过渡。</li>
+            </ol>
+            <figure>
+              <img src="/images/grid-storyboard.png" alt="九宫格分镜预演界面：同一镜头的多个机位方案" loading="lazy" width="1200" height="631" />
+              <figcaption>九宫格预演：同一镜头九个方案，先比较机位再定构图。</figcaption>
+            </figure>
+            <p>
+              生成视频前先确认两帧，是整个流程里性价比最高的习惯——视频生成是最贵的环节，把错误挡在它前面。这一阶段的验收标准：镜头首尾符合分镜意图、角色没有漂移、动作起止明确。
+            </p>
+
+            <h2>阶段四：成片交付——时间轴上做最后质检</h2>
+            <p>
+              镜头生成完毕后进入交付阶段：把镜头排上时间轴，配配音、字幕、转场与音效，实时预览整体节奏。导出前统一复查三件事：镜头状态是否全部就绪、时间线素材是否齐整、成片节奏是否与剧本钩子对位。确认后导出成片，也可以衔接 Premiere、Resolve 等专业后期流程做精修。
+            </p>
+            <figure>
+              <img src="/images/export-final.png" alt="成片交付阶段：时间轴复查与导出界面" loading="lazy" width="1200" height="631" />
+              <figcaption>成片交付阶段：导出前在时间轴上统一复查镜头、素材与节奏。</figcaption>
+            </figure>
+
+            <h2>四个阶段的关系：资产越厚，镜头越快</h2>
+            <p>
+              这套流程里有一个反直觉的规律：<strong>前期资产做得越厚，镜头阶段越快</strong>。第一集要建定妆照、衣橱、场景库，是最慢的；从第二集开始，角色和场景直接复用，速度明显上来。连载项目尤其如此——资产是跨集复利的。
+            </p>
+            <p>
+              如果只记住一句话：<strong>先有演员和片场，再开机。</strong>
+            </p>
+            <p class="article-meta">
+              更新时间：2026-10-04 ｜ 相关专题：<a href="/ai-character-consistency.html">角色一致性</a>、<a href="/ai-storyboard-grid.html">九宫格分镜</a>、<a href="/novel-to-motion-comic.html">小说改编</a>
+            </p>
+          </div>
+        </section>
+
+        <section class="faq">
+          <h2>常见问题</h2>
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3>零基础能做 AI漫剧吗？</h3>
+              <p>可以。不要求绘画和剪辑基础，工作台把流程拆成四个阶段，每个阶段有对应界面。需要补的是讲故事的能力和对镜头语言的基本感觉，第一集的制作过程就能练出来。</p>
+            </article>
+            <article class="faq-item">
+              <h3>做 AI漫剧需要准备什么？</h3>
+              <p>一个故事、可用的 AI 模型接口（按调用量付费）、一个串起流程的工作台。BigBanana AI Director 在线版浏览器打开即用，项目数据保存在本地浏览器中，也支持 Docker 自托管与桌面客户端。</p>
+            </article>
+            <article class="faq-item">
+              <h3>做一集大概要多久？</h3>
+              <p>取决于集数长度、镜头数量和返工次数。第一集因为要同时沉淀角色、场景等可复用资产，耗时最长；从第二集起资产复用会明显提速。把时间花在定妆照和分镜预演上，比直接生成再返工更快。</p>
+            </article>
+            <article class="faq-item">
+              <h3>AI漫剧和 AI短剧流程一样吗？</h3>
+              <p>底层一致，四个阶段通用。区别在侧重：漫剧更在意画风统一与角色稳定，短剧更强调节奏与戏剧推进。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="cta">
+          <div>
+            <h2>对照教程跑第一集</h2>
+            <p>在工作台里新建项目，按四个阶段把第一集的骨架搭出来。做连载项目或需要源码交付与私有化部署的团队，走商业版咨询。</p>
+          </div>
+          <div class="cta-actions">
+            <a class="pill-link primary" href="/workspace">进入工作台</a>
+            <a class="pill-link" href="/guides.html">更多教程</a>
+            <a class="pill-link" href="/ai-motion-comic-generator.html">AI漫剧平台</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>BigBanana AI Director：AI漫剧制作工作台，覆盖叙事规划、一致性资产、镜头制作与成片交付。</div>
+        <div class="footer-note">如需商业版或商业授权，欢迎联系客服（antskpro@qq.com）。商业版提供完整源码交付，支持二次开发与商用落地。</div>
+        <div class="footer-links">
+          <a class="nav-link" href="/">首页</a>
+          <a class="nav-link" href="/ai-short-drama-generator.html">AI短剧生成平台</a>
+          <a class="nav-link" href="/ai-motion-comic-generator.html">AI漫剧制作平台</a>
+          <a class="nav-link" href="/ai-motion-comic-source-code.html">AI漫剧商业版源码</a>
+          <a class="nav-link" href="/ai-storyboard-generator.html">AI分镜生成器</a>
+          <a class="nav-link" href="/guides.html">教程与指南</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

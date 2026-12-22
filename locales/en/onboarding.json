@@ -1,0 +1,44 @@
+{
+  "closeGuide": "Close guide",
+  "skip": "Skip guide",
+  "action": {
+    "title": "Where would you like to start?",
+    "description": "Write or try the example without signing in. Projects are saved in this browser.",
+    "script": {
+      "title": "Start from a script",
+      "description": "Write or paste your story in a new episode draft."
+    },
+    "example": {
+      "title": "Browse an example project",
+      "description": "Watch Dragon Girl and copy the script, storyboard and clip."
+    },
+    "primary": "Create my first short drama",
+    "guide": "How it works",
+    "setup": "Set up generation (optional)"
+  },
+  "workflow": {
+    "title": "From script to screen",
+    "back": "Choose how to start",
+    "steps": [
+      { "title": "Write the script", "description": "Start with a story or shot list, then organize characters and locations by scene." },
+      { "title": "Define the look", "description": "Add references for characters and locations. Each character can have several looks." },
+      { "title": "Plan shots", "description": "Preview a grid of compositions and choose a first frame, or reuse the last frame from the previous shot." },
+      { "title": "Edit and deliver", "description": "Arrange shots, check dialogue, voice and subtitles, then preview before exporting." }
+    ]
+  },
+  "apiKey": {
+    "title": "Generation setup (optional)",
+    "description": "Only model requests need an API key and may incur charges. Try the example now and set up your account later.",
+    "openAccount": "Open account center",
+    "existingKey": "Already have an API key?",
+    "inputPlaceholder": "Paste a BigBanana API key",
+    "site": "Account website",
+    "tutorial": "User manual",
+    "verifying": "Checking…",
+    "verifyAndContinue": "Verify and continue",
+    "skip": "Set up later",
+    "example": "Try example",
+    "emptyError": "Enter an API key or choose Set up later.",
+    "verifyFailed": "Verification failed. Please try again."
+  }
+}

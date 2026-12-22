@@ -1,0 +1,414 @@
+:root {
+  --bg-base: #050505;
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #121212;
+  --bg-surface: #141414;
+  --bg-elevated: #1a1a1a;
+  --bg-deep: #0f0f0f;
+  --bg-sunken: #080808;
+  --bg-hover: #27272a;
+  --border-primary: #27272a;
+  --border-secondary: #3f3f46;
+  --border-subtle: #18181b;
+  --border-control: #73737D;
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-tertiary: #a1a1aa;
+  --text-muted: #8E8E97;
+  --scrollbar-track: #0a0a0a;
+  --scrollbar-thumb: #333;
+  --scrollbar-thumb-hover: #555;
+  --glass-bg: rgba(20, 20, 20, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --nav-active-bg: rgba(39, 39, 42, 0.5);
+  --nav-hover-bg: rgba(39, 39, 42, 0.3);
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #000000;
+  --btn-primary-hover: #e4e4e7;
+  --btn-primary-shadow: rgba(255, 255, 255, 0.05);
+  --btn-selected-bg: #f4f4f5;
+  --btn-selected-border: #f4f4f5;
+  --overlay-heavy: rgba(0, 0, 0, 0.8);
+  --overlay-medium: rgba(0, 0, 0, 0.6);
+  --overlay-light: rgba(0, 0, 0, 0.3);
+  --overlay-full: rgba(0, 0, 0, 0.95);
+  --overlay-border: rgba(255, 255, 255, 0.1);
+  /* 固定深色遮罩/视频控件上的前景色（两种主题下都应为浅色，不随主题翻转） */
+  --overlay-foreground: #F5F5F4;
+  --selection-bg: rgba(255, 255, 255, 0.2);
+  --accent: #c9a87c;
+  --accent-hover: #d8ba92;
+  --accent-muted: #b89468;
+  --accent-bg: rgba(201, 168, 124, 0.15);
+  --accent-bg-hover: rgba(201, 168, 124, 0.25);
+  --accent-border: rgba(201, 168, 124, 0.3);
+  --accent-text: #d4b98c;
+  --accent-text-hover: #e6d3ae;
+  --accent-on: #201a12;
+  --accent-shadow: rgba(201, 168, 124, 0.2);
+  --toggle-active: #c9a87c;
+  --toggle-inactive: var(--border-secondary);
+  --toggle-knob: #ffffff;
+  --success: #34d399;
+  --success-text: #6ee7b7;
+  --success-bg: rgba(52, 211, 153, 0.1);
+  --success-border: rgba(52, 211, 153, 0.3);
+  --error: #f87171;
+  --error-text: #fca5a5;
+  --error-bg: rgba(248, 113, 113, 0.1);
+  --error-border: rgba(248, 113, 113, 0.3);
+  --error-hover-bg: rgba(127, 29, 29, 0.2);
+  --error-hover-bg-strong: rgba(127, 29, 29, 0.4);
+  --warning: #fbbf24;
+  --warning-text: #fcd34d;
+  --warning-bg: rgba(251, 191, 36, 0.1);
+  --warning-border: rgba(251, 191, 36, 0.3);
+  --info: #60a5fa;
+  --info-text: #93c5fd;
+  --info-bg: rgba(96, 165, 250, 0.1);
+  --info-border: rgba(96, 165, 250, 0.3);
+  --tag-purple: #c084fc;
+  --tag-purple-bg: rgba(192, 132, 252, 0.1);
+  --tag-purple-border: rgba(192, 132, 252, 0.3);
+  --tag-purple-hover: rgba(192, 132, 252, 0.1);
+  --course-border: rgba(224, 184, 120, 0.35);
+  --course-bg: rgba(224, 184, 120, 0.09);
+  --course-accent: #e0b878;
+  --course-accent-hover: #d0a560;
+  --course-accent-bg: rgba(224, 184, 120, 0.18);
+  --course-accent-text: #e0b878;
+  --course-shadow: rgba(224, 184, 120, 0.35);
+  --ambient-glow-top: rgba(201, 168, 124, 0.14);
+  --ambient-glow-side: rgba(184, 148, 104, 0.06);
+  --ambient-glow-corner: rgba(201, 168, 124, 0.05);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+select option {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* 品牌动效徽标 (hero BrandEmblem) - 仅 motion-safe 生效 */
+@media (prefers-reduced-motion: no-preference) {
+  .brand-emblem__halo {
+    animation: brand-halo 4.5s ease-in-out infinite;
+  }
+
+  .brand-emblem__orbit {
+    animation: brand-orbit 14s linear infinite;
+  }
+
+  .brand-emblem__orbit-inner {
+    animation: brand-orbit-reverse 22s linear infinite;
+  }
+}
+
+@keyframes brand-halo {
+  0%, 100% { opacity: 0.12; transform: scale(0.92); }
+  50% { opacity: 0.3; transform: scale(1.05); }
+}
+
+@keyframes brand-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes brand-orbit-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.agent-markdown {
+  color: inherit;
+  word-break: break-word;
+}
+
+.agent-markdown > * + * {
+  margin-top: 0.75rem;
+}
+
+.agent-markdown p,
+.agent-markdown ul,
+.agent-markdown ol,
+.agent-markdown blockquote,
+.agent-markdown pre,
+.agent-markdown table,
+.agent-markdown hr,
+.agent-markdown h1,
+.agent-markdown h2,
+.agent-markdown h3,
+.agent-markdown h4 {
+  margin: 0;
+}
+
+.agent-markdown ul,
+.agent-markdown ol {
+  padding-left: 1.25rem;
+}
+
+.agent-markdown ul {
+  list-style: disc;
+}
+
+.agent-markdown ol {
+  list-style: decimal;
+}
+
+.agent-markdown li + li {
+  margin-top: 0.25rem;
+}
+
+.agent-markdown blockquote {
+  border-left: 3px solid var(--accent-border);
+  padding-left: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+.agent-markdown hr {
+  border: 0;
+  border-top: 1px solid var(--border-primary);
+}
+
+.agent-markdown h1,
+.agent-markdown h2,
+.agent-markdown h3,
+.agent-markdown h4 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.agent-markdown h1 {
+  font-size: 1.125rem;
+}
+
+.agent-markdown h2 {
+  font-size: 1rem;
+}
+
+.agent-markdown h3,
+.agent-markdown h4 {
+  font-size: 0.9375rem;
+}
+
+.agent-markdown img {
+  display: block;
+  max-width: 100%;
+  border-radius: 0.75rem;
+}
+
+.agent-markdown strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.agent-markdown em {
+  color: var(--text-primary);
+}
+
+.workflow-nav {
+  height: 100dvh;
+  scrollbar-width: thin;
+}
+
+.workflow-nav > * {
+  flex-shrink: 0;
+}
+
+.workflow-nav__footer > :is(button, a) {
+  min-height: 36px;
+}
+
+@media (max-height: 900px) {
+  .workflow-nav .workflow-nav__header {
+    padding: 0.875rem 1rem 0.75rem;
+  }
+
+  .workflow-nav .workflow-nav__brand {
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .workflow-nav .workflow-nav__project {
+    padding: 0.625rem 1rem;
+  }
+
+  .workflow-nav .workflow-nav__project .mb-3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .workflow-nav .workflow-nav__project .mb-2 {
+    margin-bottom: 0.375rem;
+  }
+
+  .workflow-nav .workflow-nav__menu {
+    padding: 0.5rem 0.625rem;
+  }
+
+  .workflow-nav .workflow-nav__item {
+    padding: 0.375rem 0.625rem;
+  }
+
+  .workflow-nav .workflow-nav__item-icon {
+    padding: 0.25rem;
+  }
+
+  .workflow-nav .workflow-nav__item-label {
+    font-size: 0.75rem;
+  }
+
+  .workflow-nav .workflow-nav__footer {
+    margin: 0 0.75rem 0.75rem;
+    padding: 0.5rem;
+    border-radius: 0.875rem;
+  }
+
+  .workflow-nav .workflow-nav__footer > :not(:last-child) {
+    margin-block: 0 0.25rem;
+  }
+
+  .workflow-nav .workflow-nav__language {
+    gap: 0.125rem !important;
+    padding: 0.125rem !important;
+  }
+
+  .workflow-nav .workflow-nav__language button {
+    padding: 0.25rem 0.625rem !important;
+    font-size: 0.6875rem !important;
+    line-height: 1rem !important;
+  }
+
+  .workflow-nav .workflow-nav__footer > :is(button, a) {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .workflow-nav .workflow-nav__footer-links {
+    margin-top: 0.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0;
+  }
+
+  .workflow-nav .workflow-nav__footer-links > div:first-child {
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-height: 720px) {
+  .workflow-nav .workflow-nav__header {
+    padding-top: 0.625rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .workflow-nav .workflow-nav__brand {
+    margin-bottom: 0.5rem;
+  }
+
+  .workflow-nav .workflow-nav__brand p {
+    display: none;
+  }
+
+  .workflow-nav .workflow-nav__project {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .workflow-nav .workflow-nav__menu {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .workflow-nav .workflow-nav__footer {
+    margin-bottom: 0.5rem;
+  }
+
+  .workflow-nav .workflow-nav__footer-links {
+    display: none;
+  }
+}
+
+@media (max-width: 1399px) {
+  .workflow-nav .workflow-nav__header,
+  .workflow-nav .workflow-nav__footer {
+    margin-inline: 0;
+    padding: 0.375rem;
+    border-inline: 0;
+  }
+  .workflow-nav .workflow-nav__footer > :is(button, a) {
+    justify-content: center;
+    min-height: 40px;
+  }
+  .workflow-nav .workflow-nav__language {
+    display: flex;
+    width: 100%;
+    border-radius: 0.625rem;
+  }
+  .workflow-nav .workflow-nav__language button {
+    padding-inline: 0 !important;
+    width: 100%;
+    white-space: nowrap;
+  }
+  .workflow-nav .workflow-nav__brand {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(button, a, input, select, textarea, summary):focus-visible { outline: 3px solid Highlight; }
+  :is([aria-pressed="true"], [aria-selected="true"], [aria-current]) { border: 2px solid Highlight; }
+}
+
+/* ============================================================
+ * 无障碍：统一键盘焦点环
+ * 使用 :where() 保持零权重，组件可用 outline-none 等工具类覆盖；
+ * 颜色取 accent-text，在明暗两套主题下对背景均满足 3:1 非文本对比度。
+ * ============================================================ */
+:where(a, button, [role="button"], summary, [tabindex], input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+ * 表单控件边框：非聚焦态统一使用 --border-control（明暗均 ≥ 3:1，满足 WCAG 1.4.11）
+ * 聚焦态由组件自身的 focus:border-* / focus-visible 焦点环接管，不在此规则内。
+ * ============================================================ */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not(:focus):not(:focus-visible),
+select:not(:focus):not(:focus-visible),
+textarea:not(:focus):not(:focus-visible) {
+  border-color: var(--border-control) !important;
+}

@@ -1,0 +1,744 @@
+{
+  "page": {
+    "title": "Delivery",
+    "subtitle": "Editorial Delivery",
+    "statusLabel": "Full master: {{status}}",
+    "ready": "Ready to export",
+    "available": "Media present, preflight needed",
+    "generated": "File generated",
+    "confirmed": "Delivery confirmed",
+    "stale": "Content changed. The previous master is out of date",
+    "inProgress": "Missing media"
+  },
+  "alerts": {
+    "unknownError": "Unknown error",
+    "exportFailed": "Export failed: {{message}}",
+    "noAssets": "This episode has no images, videos or dubbing to download.",
+    "downloadAssetsFailed": "Source asset download failed: {{message}}",
+    "jianyingSuccessTitle": "Jianying draft created",
+    "jianyingDirectSuccess": "Draft \"{{name}}\" was written to the Jianying drafts folder.\nPath: {{path}}\nMedia: {{media}} · Clips: {{clips}}.",
+    "jianyingPathUnknown": "the local Jianying drafts folder",
+    "jianyingZipTitle": "Jianying draft ZIP generated",
+    "jianyingZipSuccess": "Draft \"{{name}}\" was packaged. Check your browser downloads.\nMedia: {{media}} · Clips: {{clips}}. Extract it into the Jianying drafts folder.",
+    "jianyingWarnings": "Warnings:\n{{warnings}}",
+    "jianyingExportFailed": "Jianying draft export failed: {{message}}"
+  },
+  "backup": {
+    "invalidFileType": "Please choose a .json or .zip backup file.",
+    "exportSuccess": "The current episode has been exported and the backup file was downloaded.",
+    "exportError": "Export failed: {{message}}",
+    "importConfirm": "This is a high-risk import that will write {{projectCount}} projects and {{assetCount}} assets into IndexedDB.\n\nImport mode is merge:\n- Non-conflicting data will be preserved and imported.\n- Existing data with the same ID will be overwritten.\n\nThe import continues only after you explicitly confirm.",
+    "importConfirmTitle": "High-risk import confirmation",
+    "importConfirmConfirmText": "Continue import",
+    "importConfirmCancelText": "Cancel",
+    "importSuccess": "Import completed: {{projects}} projects and {{assets}} assets.",
+    "importError": "Import failed: {{message}}"
+  },
+  "statusPanel": {
+    "untitledProject": "Untitled project",
+    "mainSequence": "Main sequence",
+    "timelineEditedVersion": "Timeline edit version",
+    "aiEditedVersion": "AI edit version",
+    "exportClips": "Export clips",
+    "estimatedDuration": "Estimated duration",
+    "targetDuration": "Script target",
+    "scriptDuration": "Planned shots",
+    "roughDuration": "Available clips (est.)",
+    "cutDuration": "Saved cut",
+    "availability": "Video present for {{completed}} / {{total}} shots · {{progress}}% of media ready",
+    "verify": "Check your downloads and verify the file before confirming",
+    "confirm": "Verified · Confirm delivery",
+    "confirmedAt": "Confirmed {{time}}",
+    "renderStatus": "Render status",
+    "exactSeconds": "{{value}} sec",
+    "approxSeconds": "~ {{value}} sec"
+  },
+  "actions": {
+    "preview": {
+      "title": "Preview check",
+      "description": "Quickly verify shot order and completion before exporting.",
+      "button": "Preview originals ({{completed}}/{{total}})"
+    },
+    "export": {
+      "title": "Choose an output",
+      "mode": {
+        "masterVideo": "Master stitch",
+        "segmentsZip": "Shot ZIP"
+      },
+      "quality": {
+        "economy": "Economy",
+        "balanced": "Balanced",
+        "pro": "High quality"
+      },
+      "descriptionSegments": "Shot ZIP works well if you want to continue editing in another NLE.",
+      "descriptionMaster": "Master stitch is better for quick delivery. Quality presets affect file size.",
+      "downloadSegmentsZip": "Download shot ZIP",
+      "downloadMasterWebm": "Download master video (WEBM)",
+      "modeLabel": "Export mode",
+      "qualityLabel": "Quality"
+    },
+    "aiEdit": {
+      "title": "AI editing",
+      "descriptionSaved": "Choose Current cut to export the saved timeline.",
+      "descriptionDefault": "Use the built-in timeline for rough cuts, reordering, and trimming.",
+      "buttonSaved": "Continue in CutOS",
+      "buttonOpen": "Open CutOS editor"
+    },
+    "nle": {
+      "title": "Editing project",
+      "description": "Create a draft that opens in Jianying Pro. If the local service is unavailable, a ZIP is downloaded automatically.",
+      "button": "Export Jianying draft",
+      "preparing": "Preparing",
+      "phases": {
+        "collecting": "Collecting timeline",
+        "resolving-media": "Reading media",
+        "transcoding-media": "Converting to MP4",
+        "encoding-media": "Preparing upload",
+        "checking-environment": "Checking Jianying folder",
+        "creating-draft": "Creating draft",
+        "generating-zip": "Generating ZIP",
+        "downloading": "Downloading",
+        "completed": "Completed"
+      }
+    }
+  },
+  "output": {
+    "target": {
+      "master-video": "Full master",
+      "current-cut": "Current cut",
+      "segments-zip": "Shot ZIP",
+      "jianying": "Jianying draft",
+      "source-assets": "Source assets"
+    },
+    "check": "Preflight {{target}} · WebM",
+    "download": {
+      "master-video": "Generate full master · WebM",
+      "current-cut": "Generate current cut · WebM",
+      "segments-zip": "Download {{count}} clips · ZIP",
+      "jianying": "Export Jianying draft",
+      "source-assets": "Download {{count}} assets · ZIP"
+    },
+    "scope": "{{total}} episode shots · {{count}} video clips selected · {{missing}} shots not rendered · Est. {{seconds}} sec",
+    "assets": "{{count}} files · {{images}} images · {{video}} videos · {{audio}} dubbing tracks",
+    "description": {
+      "master-video": "WebM · All shots in script order at their planned lengths, without edits. Check readability before generating the file.",
+      "current-cut": "WebM · Saved order, trims, speed and basic filters. Without a saved cut, only rendered shots are joined. This does not count as the full master.",
+      "segments-zip": "ZIP · Original video files with any embedded audio. No timeline edits, dubbing or subtitles. The manifest keeps original shot numbers and IDs.",
+      "jianying": "Jianying project · Saved CutOS timeline or available clips, including edits and {{audio}} separate audio clips. No subtitle track. A draft ZIP downloads if the local folder is unavailable."
+    },
+    "sound": "Embedded audio only, if present. Excludes separate audio clips ({{count}}). Use CutOS for dubbing or additional tracks",
+    "subtitles": "{{count}} cues · {{mode}}",
+    "noSubtitles": "No subtitles included",
+    "burnIn": "Burn-in",
+    "chooseSegments": "Choose shot ZIP",
+    "ready": "{{count}} clips passed preflight. Ready to generate the file.",
+    "phases": {
+      "reading": "Reading media",
+      "checking": "Checking video",
+      "encoding": "Encoding video",
+      "packaging": "Packing files and manifest",
+      "saving": "Verifying output",
+      "done": "File generated",
+      "review": "Review failed files",
+      "partial": "Partial ZIP only"
+    },
+    "errors": {
+      "incomplete": "The full master needs at least one shot and a video for every shot.",
+      "noClips": "No video clips in this selection. Generate or add clips first.",
+      "unreadable": "Could not read or decode {{clip}}. Check the source file and try again.",
+      "tooShort": "{{clip}} is shorter than its planned length or trim. Check the file and duration.",
+      "encoder": "This browser cannot record WebM. Switch browsers or select another output.",
+      "audio": "The audio track could not be set up. Export stopped rather than creating a silent file.",
+      "complex": "This cut has gaps, layers, transforms or trailing audio. Export the timeline in CutOS.",
+      "encoding": "WebM encoding failed. No other format was downloaded. Check the media and browser recording support.",
+      "format": "The output header does not match the selected format. Download stopped.",
+      "noAssets": "This episode has no images, videos or dubbing to download.",
+      "noFiles": "No files could be read. An empty archive was not created.",
+      "consent": "Some files could not be read. Retry or explicitly choose to download only the successful files.",
+      "stale": "Content changed after preflight. Check the media again.",
+      "save": "Could not start the download. Check browser download permissions.",
+      "archive": "Could not create the archive. Check available browser storage and retry."
+    },
+    "review": "Read {{succeeded}} files, failed to read {{failed}}. Nothing downloaded. Partial ZIPs include a file-by-file manifest.",
+    "failure": {
+      "missing": "Missing file reference",
+      "read": "Unreadable or missing file",
+      "format": "Empty file or invalid format"
+    },
+    "retry": "Retry {{files}}",
+    "failedOnly": "failed files",
+    "acceptPartial": "Download {{count}} anyway (partial ZIP)",
+    "cancel": "Cancel ZIP",
+    "archive": "Generated {{name}} with {{count}} files and a manifest. Check your downloads.",
+    "partial": "Partial ZIP only: {{name}} contains {{count}} files, with {{failed}} missing. See manifest.json.",
+    "renamed": "Names changed to avoid collisions: {{names}}",
+    "cutCreated": "Generated {{name}}. Check your downloads. The full master receipt was not updated.",
+    "draftMismatch": "The exported clip count differs from the timeline. Check for missing media.",
+    "draftWarnings": "There are {{count}} warnings. Verify the media, tracks, subtitles and timing in Jianying.",
+    "draftError": "Could not export the Jianying draft. Check the local service and timeline media, then retry."
+  },
+  "secondary": {
+    "sourceAssets": {
+      "title": "Source assets",
+      "description": "Original-format ZIP · Reference images, history, grids, shot videos and dubbing. No timeline render or subtitles. Media and manifest only, not a project backup."
+    },
+    "backup": {
+      "title": "Data backup",
+      "description": "Export this episode's data or import a backup from another device.",
+      "export": "Export episode",
+      "exporting": "Exporting...",
+      "import": "Import",
+      "importing": "Importing..."
+    },
+    "logs": {
+      "title": "Render logs",
+      "description": "Review generation history and status."
+    }
+  },
+  "timeline": {
+    "sources": {
+      "script": "Script order · Planned duration",
+      "rendered": "Available shots · Initial rough cut",
+      "cutos": "Saved CutOS timeline",
+      "ai": "Saved AI edit"
+    },
+    "mapping": "View original shot numbers, stable IDs and time mapping (source → output)",
+    "missing": "Not rendered",
+    "cutosTitle": "Timeline edit version",
+    "aiTitle": "AI rough-cut timeline",
+    "shotOrder": "Shot order",
+    "emptyTimeline": "Timeline is empty",
+    "noShots": "No shots yet",
+    "shot": "Shot {{index}}",
+    "shotWithSummary": "Shot {{index}}: {{summary}}"
+  },
+  "videoPreview": {
+    "title": "Video preview",
+    "shotCounter": "Shot {{current}} / {{total}}",
+    "close": "Close"
+  },
+  "logs": {
+    "title": "Render logs",
+    "recordCount": "{{count}} records",
+    "totalRecords": "Total",
+    "success": "Success",
+    "failed": "Failed",
+    "emptyHistory": "No render history yet",
+    "close": "Close",
+    "resourceId": "Resource ID",
+    "prompt": "Prompt",
+    "tokenUsage": "Token usage",
+    "input": "Input",
+    "output": "Output",
+    "total": "Total",
+    "duration": "{{value}} sec",
+    "status": {
+      "success": "Success",
+      "failed": "Failed",
+      "pending": "Pending"
+    },
+    "types": {
+      "character": "Character",
+      "characterVariation": "Character variation",
+      "scene": "Scene",
+      "prop": "Prop",
+      "keyframe": "Keyframe",
+      "video": "Video",
+      "scriptParsing": "Script parsing"
+    },
+    "exportVoiceEvents": "Export voice events",
+    "exportVoiceEventsHint": "Export locally recorded voice-layer events (JSON)"
+  },
+  "aiEditor": {
+    "hero": {
+      "title": "AI Editing Studio",
+      "savedBadge": "Saved AI edit",
+      "description": "Generated video shots are turned into an editable timeline here. You can reorder, trim, and split clips manually, or ask AI to handle the rough cut in natural language.",
+      "clipCount": "Clips",
+      "totalDuration": "Total duration"
+    },
+    "header": {
+      "back": "Back to delivery",
+      "exportPriorityHint": "After saving, choose Current cut to export the AI edit timeline.",
+      "clearSaved": "Clear saved version",
+      "reset": "Restore original order",
+      "save": "Save AI edit",
+      "saved": "Saved"
+    },
+    "alerts": {
+      "savedMessage": "The AI edit timeline was saved. Choose Current cut to export it.",
+      "savedTitle": "AI edit saved",
+      "clearedMessage": "The saved AI edit was cleared. Export will fall back to the original shot order.",
+      "clearedTitle": "AI edit cleared"
+    },
+    "dialogs": {
+      "unsavedConfirm": "The current AI edit has not been saved. Close it anyway?"
+    },
+    "preview": {
+      "title": "Preview player",
+      "description": "Preview currently follows the saved AI timeline order.",
+      "playbackPosition": "Playback position",
+      "empty": "No preview clip available",
+      "playCurrent": "Play current clip",
+      "playTimeline": "Play full timeline"
+    },
+    "details": {
+      "title": "Clip details",
+      "selected": "Selected",
+      "dialogue": "Dialogue: {{value}}",
+      "visibleDuration": "Visible duration",
+      "filter": "Filter",
+      "exportHint": "Current cut keeps the clip order, trim range and filters set here.",
+      "empty": "Select a clip to start editing."
+    },
+    "timelineEditor": {
+      "title": "Timeline",
+      "description": "Select a clip to edit it. After saving, master export uses this order and trim result.",
+      "empty": "There are no editable clips right now",
+      "trimStart": "Trim start (sec)",
+      "trimEnd": "Trim end (sec)",
+      "filter": "Filter"
+    },
+    "assistant": {
+      "title": "AI editing assistant",
+      "description": "Creates executable rough-cut operations from the current shot summary and timeline metadata.",
+      "badge": "Natural language",
+      "userRole": "Your request",
+      "assistantRole": "AI result",
+      "emptyTitle": "Describe the cut you want",
+      "emptyDescription": "For example: remove redundant shots, speed up the opening, move the emotional climax earlier, or trim the first second from shot 2 and add a cinematic filter.",
+      "placeholder": "Enter a natural-language editing request, for example: delete shot 2, move shot 4 to the beginning, and add a cinematic filter to the new ending.",
+      "footnote": "AI proposes concrete timeline actions from the current timeline and never edits the original source files directly.",
+      "running": "AI is editing...",
+      "run": "Run AI edit",
+      "capabilityTitle": "Supported AI actions",
+      "capabilityDescription": "Reordering, deleting, duplicating, splitting, trimming, selecting clips, and setting filters are supported. Save, then choose Current cut to export.",
+      "noClipsMessage": "There are no editable video clips right now.",
+      "noClipsTitle": "AI edit unavailable",
+      "executionFailed": "AI edit failed",
+      "failedMessage": "AI could not complete this edit: {{message}}",
+      "failureHint": "Try a more specific instruction, for example: delete shot 2 and move shot 4 to the beginning.",
+      "quickPrompts": {
+        "slowestClip": "Move the slowest-paced shot later and trim its first second.",
+        "openingPace": "Recut the first three shots for a stronger short-form opening.",
+        "removeRedundant": "Remove the most repetitive shot and add a cinematic filter to the most emotional shot."
+      }
+    }
+  },
+  "cutosEditor": {
+    "shell": {
+      "back": "Back",
+      "defaultTitle": "AI Edit",
+      "saving": "Saving...",
+      "save": "Save",
+      "saved": "Saved",
+      "export": "Export"
+    },
+    "mediaPanel": {
+      "tabs": {
+        "media": "Media",
+        "effects": "Effects"
+      },
+      "search": {
+        "indexedPlaceholder": "Search by name, or describe what you want to find...",
+        "placeholder": "Search media...",
+        "nlpHint": "Try natural language, for example: \"walking character\" or \"sunset scene\".",
+        "indexingHint": "Building {{count}} video indexes for AI search...",
+        "noMatch": "No media matched \"{{query}}\"",
+        "tryNaturalLanguage": "Try a natural-language search for video content",
+        "resultCount": "AI found {{count}} matching segments"
+      },
+      "actions": {
+        "addLocal": "Add local media",
+        "hideProjectAssets": "Hide project assets",
+        "showProjectAssets": "Add from current project assets",
+        "addAll": "Add all",
+        "add": "Add",
+        "reindex": "Re-index",
+        "createIndex": "Create search index",
+        "delete": "Delete"
+      },
+      "projectAssets": {
+        "title": "Current project assets",
+        "allAddedHint": "All project videos and voice tracks are already in the media library",
+        "remainingHint": "{{count}} assets are still available to add",
+        "empty": "All project videos and voice tracks are already in the media library."
+      },
+      "assetTypes": {
+        "audio": "Audio",
+        "video": "Video"
+      },
+      "empty": {
+        "dropTitle": "Drag video or audio here",
+        "dropSubtitle": "Or click to choose files",
+        "formats": "MP4, MOV, WebM, AVI, MP3, WAV, M4A"
+      },
+      "status": {
+        "uploading": "Uploading...",
+        "savedToCloud": "Saved to cloud",
+        "unsaved": "Not saved",
+        "indexing": "Indexing...",
+        "searchable": "Searchable",
+        "indexFailed": "Indexing failed",
+        "indexFailedWithReason": "Indexing failed: {{message}}"
+      },
+      "preview": {
+        "closeHint": "Press Esc or click outside to close",
+        "dragToTimeline": "Drag to timeline"
+      }
+    },
+    "videoPreview": {
+      "movePlayhead": "Move the playhead onto a clip",
+      "dragMedia": "Drag media to the timeline to start previewing",
+      "exitFullscreen": "Exit fullscreen (ESC)",
+      "enterFullscreen": "Enter fullscreen (F)",
+      "clickToPickColor": "Click the video to pick a color"
+    },
+    "timeline": {
+      "title": "Timeline",
+      "emptyHint": "Drag media here to start editing",
+      "cutAtPlayhead": "Split clip at playhead (S)",
+      "deleteClip": "Delete clip (Delete)",
+      "undo": "Undo (Ctrl+Z / Cmd+Z)",
+      "redo": "Redo (Ctrl+Shift+Z / Cmd+Shift+Z)",
+      "copyClip": "Copy clip (Ctrl+C / Cmd+C)",
+      "pasteClip": "Paste clip (Ctrl+V / Cmd+V)",
+      "duplicateClip": "Duplicate clip (Ctrl+D / Cmd+D)",
+      "zoomToFit": "Fit",
+      "zoomToFitTitle": "Zoom to fit all clips",
+      "zoomOutTitle": "Zoom out (up to 10 minutes visible)",
+      "zoomInTitle": "Zoom in (show more detail)",
+      "unmuteTrack": "Unmute",
+      "muteTrack": "Mute track",
+      "unlockTrack": "Unlock track",
+      "lockTrack": "Lock track",
+      "hideTrack": "Hide track",
+      "showTrack": "Show track",
+      "splitAtPlayhead": "Split at playhead",
+      "copy": "Copy",
+      "duplicate": "Duplicate",
+      "paste": "Paste",
+      "delete": "Delete"
+    },
+    "effects": {
+      "empty": "Select a clip to edit",
+      "resetAll": "Reset all",
+      "sections": {
+        "transform": "Transform",
+        "speed": "Speed",
+        "presets": "Presets",
+        "adjustments": "Adjustments",
+        "chromakey": "Green screen keying",
+        "captions": "Captions"
+      },
+      "transform": {
+        "positionX": "Position X",
+        "positionY": "Position Y",
+        "scale": "Scale",
+        "opacity": "Opacity"
+      },
+      "speed": {
+        "playbackRate": "Playback speed",
+        "sourceDuration": "Source duration used",
+        "timelineDuration": "Timeline clip duration",
+        "hint": "Video and audio preview and export at this speed. Changing speed automatically updates the clip duration."
+      },
+      "presets": {
+        "none": "None",
+        "grayscale": "Black & white",
+        "sepia": "Vintage sepia",
+        "invert": "Invert",
+        "cyberpunk": "Cyberpunk",
+        "noir": "Film noir",
+        "vhs": "VHS retro",
+        "glitch": "Glitch",
+        "ascii": "Dreamy"
+      },
+      "adjustments": {
+        "blur": "Blur",
+        "brightness": "Brightness",
+        "contrast": "Contrast",
+        "saturation": "Saturation",
+        "hueRotate": "Hue rotation"
+      },
+      "chromakey": {
+        "enabled": "On",
+        "disabled": "Off",
+        "keyColor": "Key color",
+        "similarity": "Similarity",
+        "similarityHint": "How close a color must be before it is removed",
+        "smoothness": "Edge softness",
+        "smoothnessHint": "Controls the softness of edge transitions",
+        "spill": "Spill suppression",
+        "spillHint": "Reduces leftover green spill on edges"
+      },
+      "mediaNotFound": "Media not found",
+      "languages": {
+        "auto": "Auto detect",
+        "en": "English",
+        "es": "Spanish",
+        "fr": "French",
+        "de": "German",
+        "it": "Italian",
+        "pt": "Portuguese",
+        "nl": "Dutch",
+        "ja": "Japanese",
+        "ko": "Korean",
+        "zh": "Chinese",
+        "ar": "Arabic",
+        "hi": "Hindi",
+        "ru": "Russian"
+      },
+      "captions": {
+        "show": "Show",
+        "hide": "Hide",
+        "videoOnly": "Only video clips with audio support caption generation",
+        "uploadFirst": "Upload the media to cloud storage before generating captions",
+        "language": "Language",
+        "languageHint": "Specifying a language can improve recognition accuracy",
+        "generating": "Generating...",
+        "regenerate": "Regenerate captions",
+        "generate": "Generate captions",
+        "style": "Style",
+        "classic": "Classic",
+        "tiktok": "TikTok",
+        "wordCount": "Recognized words"
+      }
+    },
+    "inspector": {
+      "title": "AI Editing Assistant",
+      "buttons": {
+        "sessionManagement": "Session management",
+        "session": "Sessions",
+        "autoEnhance": "Auto enhance",
+        "newChat": "Start new chat",
+        "newChatShort": "New chat"
+      },
+      "dialogs": {
+        "sessionManagement": {
+          "title": "Session management",
+          "description": "You can reset the current timeline editing session or clear the local BigBanana session cache in this browser.",
+          "cancel": "Cancel",
+          "resetCurrent": "Reset current session",
+          "clearLocal": "Clear local sessions"
+        },
+        "newChat": {
+          "title": "Start a new chat?",
+          "description": "This clears the current conversation history and cannot be undone.",
+          "cancel": "Cancel",
+          "confirm": "Start new chat"
+        }
+      },
+      "loadingHistory": "Loading chat history...",
+      "emptyGreeting": "Hi! I'm your AI editing assistant. I can help split, trim, delete, and move clips, and I can also apply effects. Just tell me how you want the cut to change.",
+      "loopStatus": {
+        "planning": "BigBanana is planning the next step...",
+        "toolExecution": "BigBanana is running {{count}} tools...",
+        "streaming": "Generating response..."
+      },
+      "planSteps": "Plan: {{count}} steps",
+      "inputPlaceholder": "Tell AI how you want to edit...",
+      "voice": {
+        "start": "Start voice input",
+        "stop": "Stop recording",
+        "transcribing": "Transcribing voice..."
+      },
+      "errors": {
+        "dashScopeKeyMissing": "Configure a DashScope API key in model settings first",
+        "transcriptionFailed": "Voice transcription failed",
+        "microphoneDenied": "Microphone access is unavailable. Check browser permissions."
+      }
+    },
+    "autoEnhance": {
+      "defaultPrompt": "Analyze my video timeline and automatically apply smart enhancements. Review every clip, trim blank sections from the beginning and end, apply more suitable cinematic effects, remove green screen when needed, improve pacing with sensible splits, and make any other helpful optimizations. Apply the recommended changes directly.",
+      "promptSuffix": "Please apply suitable edits and enhancements to the timeline based on my request.",
+      "title": "Auto enhance video",
+      "description": "Describe your goal, or leave it empty to let the system apply general optimizations such as trimming blank space, adding effects, and improving pacing.",
+      "label": "What should be enhanced most? (Optional)",
+      "placeholder": "For example: more cinematic, emphasize action scenes, remove green screen...",
+      "cancel": "Cancel",
+      "confirm": "Enhance now"
+    },
+    "emptyState": {
+      "title": "AI Edit",
+      "description": "There are no editable video or audio assets yet. Generate video clips or dubbing in shot production first.",
+      "close": "Close"
+    },
+    "colorPicker": {
+      "title": "Color",
+      "selectLabel": "Choose color:"
+    },
+    "projectAdapter": {
+      "shotLabel": "Shot {{index}}",
+      "dubbingLabel": "Dubbing {{index}}"
+    },
+    "exportModal": {
+      "title": "Export Video",
+      "description": "Render the current project as a video file",
+      "emptyMessage": "Add clips to the timeline before exporting",
+      "formatLabel": "Format",
+      "qualityLabel": "Quality",
+      "mp4Hint": "Requires local transcoding if native support is unavailable",
+      "scope": "{{format}} · {{video}} visible video clips, {{audio}} audio clips · {{seconds}} sec. Includes trims, speed and layers. No subtitles.",
+      "sound": "The highest unmuted audio track replaces video audio. Hidden tracks are excluded. Muted tracks: {{tracks}}.",
+      "none": "None",
+      "transcode": "The local service will convert WebM to MP4. Failure will not trigger a WebM download.",
+      "exporting": "Exporting...",
+      "preciseRender": "Using frame-accurate rendering",
+      "realtimeRender": "Export runs at 1x real-time speed",
+      "success": "Cut generated. Check your downloads. The full master receipt was not updated.",
+      "cancel": "Cancel",
+      "close": "Close",
+      "export": "Export",
+      "quality": {
+        "low": "Low (2.5 Mbps)",
+        "medium": "Medium (5 Mbps)",
+        "high": "High (10 Mbps)"
+      },
+      "status": {
+        "loadingMedia": "Loading media...",
+        "renderingTimeline": "Rendering timeline...",
+        "transcodingMp4": "Transcoding to MP4...",
+        "preparingDownload": "Preparing download..."
+      },
+      "errors": {
+        "browserCannotExportMp4": "This browser cannot create MP4 exports. Check recording support.",
+        "browserCannotRecord": "This browser does not support video export recording.",
+        "noCanvasContext": "Canvas context unavailable",
+        "noAudio": "Could not set up audio. Export stopped rather than creating a silent file.",
+        "missingClip": "Clip “{{name}}” is missing or unreadable. Check its source file.",
+        "invalidFormat": "The output is empty or its header does not match the selected format. Download stopped.",
+        "transcode": "MP4 conversion failed. Check the local service and try again.",
+        "emptyMediaSource": "Media source is empty",
+        "remoteMediaFetchFailed": "Failed to fetch remote media: HTTP {{status}}",
+        "noVideoLoaded": "No videos could be loaded for export",
+        "loadMediaFailed": "Failed to load export media",
+        "initEncoderFailed": "Could not initialize the export encoder",
+        "recordFailed": "Failed to record export",
+        "exportCanceled": "Export canceled",
+        "exportFailed": "Export failed"
+      }
+    },
+    "media": {
+      "searchRank": "Rank #{{rank}}",
+      "clickToPreview": "Click to preview"
+    }
+  },
+  "aiEdit": {
+    "filters": {
+      "none": "Original",
+      "cinematic": "Cinematic",
+      "blackwhite": "Black & white",
+      "warm": "Warm",
+      "cool": "Cool",
+      "dramatic": "Dramatic"
+    },
+    "defaultShotLabel": "Shot {{index}}",
+    "continuedSuffix": " (cont.)",
+    "duplicateSuffix": " (copy)",
+    "warnings": {
+      "invalidOperation": "An unrecognized edit operation was received and skipped.",
+      "deleteNoMatch": "A delete operation did not match any clip.",
+      "moveNoMatch": "A move operation did not match any clip.",
+      "trimNoMatch": "A trim operation did not match any clip.",
+      "splitNoMatch": "A split operation did not match any clip.",
+      "invalidSplitPosition": "The split position for {{label}} is invalid and was skipped.",
+      "duplicateNoMatch": "A duplicate operation did not match any clip.",
+      "filterNoMatch": "A filter operation did not match any clip.",
+      "selectNoMatch": "A select operation did not match any clip.",
+      "unsupportedOperation": "Unsupported operation: {{type}}"
+    },
+    "fallbackSummary": "AI analyzed the timeline but did not return a summary.",
+    "prompt": {
+      "systemRole": "You are a professional AI video editing assistant.",
+      "onlyMetadata": "Make editing decisions only from the provided timeline metadata and never invent clips that do not exist.",
+      "conservative": "If the user request is ambiguous, make the safest executable change possible.",
+      "outputFormat": "Return a JSON object with the fields summary, operations, and warnings.",
+      "operationTypes": "Operations may only use these types: delete_clip, move_clip, trim_clip, split_clip, duplicate_clip, set_filter, select_clip.",
+      "clipIndexBase": "clipIndex is 1-based, so the first clip is 1.",
+      "moveIndexBase": "move_clip.toIndex is also 1-based.",
+      "trimAbsolute": "trim_clip.trimStart and trim_clip.trimEnd must be absolute seconds in the source video.",
+      "splitVisible": "split_clip.at is measured within the currently visible clip duration, not absolute source time.",
+      "filterOptions": "set_filter.filter may only be none, cinematic, blackwhite, warm, cool, or dramatic.",
+      "selectClip": "Use select_clip when you only need to highlight a clip.",
+      "noOperations": "If no action is needed, return an empty operations array and explain why in warnings.",
+      "currentTimeline": "Current timeline:",
+      "emptyTimeline": "- There are no editable clips right now",
+      "userPrompt": "User request: {{prompt}}",
+      "exampleTitle": "Example response format:",
+      "exampleSummary": "Moved clip 3 earlier and trimmed the first 1.5 seconds from clip 2."
+    }
+  },
+  "subtitle": {
+    "title": "Subtitle track",
+    "subtitle": "Local generation · editable · SRT",
+    "enableToggle": "Enable subtitles",
+    "generate": "Generate subtitles",
+    "importSrt": "Import SRT",
+    "exportSrt": "Export SRT",
+    "styleTitle": "Subtitle style",
+    "fontSize": "Font size",
+    "position": "Position",
+    "outline": "Outline",
+    "scope": "SRT scope",
+    "scriptScope": "By script · {{count}} episode cues",
+    "cutScope": "By current cut · {{count}} cues",
+    "scriptHint": "Original episode timestamps. Last cue ends at {{time}}.",
+    "cutHint": "Only cues within the current edit are exported. Last cue ends at {{time}}. Editing below changes the original timestamps.",
+    "cutTiming": "Cut: {{times}}",
+    "excluded": "Outside this cut",
+    "realign": "Length or trim changed · Check timing",
+    "exportWithMaster": "Save matching SRT with WebM",
+    "previewEmpty": "Subtitle preview",
+    "cueCount": "{{count}} cues",
+    "addCue": "Add cue",
+    "deleteCue": "Delete cue",
+    "startTime": "Start time (s)",
+    "endTime": "End time (s)",
+    "cueText": "Cue text",
+    "newCueText": "New subtitle",
+    "empty": "No subtitles yet",
+    "emptyHint": "Click Generate to build from dialogue and dubbing, or import an SRT file",
+    "sources": {
+      "dubbing": "Generated",
+      "manual": "Manual",
+      "srt-import": "SRT import",
+      "asr": "ASR"
+    },
+    "timingSources": {
+      "dubbing": "Dubbing aligned",
+      "estimated": "Estimated",
+      "manual": "Manual",
+      "srt": "SRT"
+    },
+    "fontSizes": {
+      "sm": "Small",
+      "md": "Medium",
+      "lg": "Large"
+    },
+    "positions": {
+      "bottom": "Bottom",
+      "top": "Top"
+    },
+    "regenerateConfirm": "Regenerating will overwrite {{count}} existing cues ({{edited}} manually edited / imported). Continue?",
+    "regenerateAction": "Regenerate",
+    "noTextToGenerate": "No dialogue or narration text available to generate subtitles",
+    "generateFailed": "Failed to generate subtitles: {{message}}",
+    "exportEmpty": "No subtitles to export",
+    "importFailed": "Import failed: no valid cues parsed ({{skipped}} skipped)",
+    "importSkipped": "Skipped {{count}} invalid cues",
+    "importSuccess": "Imported {{count}} cues",
+    "importStrategy": "Parsed {{count}} cues. Choose replace or append.",
+    "importReplace": "Replace existing",
+    "importAppend": "Append & merge",
+    "invalidTime": "Invalid time value",
+    "invalidRange": "End time must be later than start time",
+    "outdatedHint": "Subtitles for {{count}} shots differ from current dialogue/dubbing; regenerate subtitles",
+    "undo": "Undo",
+    "burnIn": "Burn subtitles into WebM",
+    "burnInHint": "Master and current cut in Delivery use the matching output range. Exports inside CutOS do not burn in subtitles.",
+    "autoSync": "Auto-sync subtitles",
+    "autoSyncHint": "Mark cues as outdated when dubbing changes",
+    "staleBadge": "Outdated"
+  }
+}

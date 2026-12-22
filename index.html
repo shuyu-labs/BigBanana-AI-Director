@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <script>
+      (function(){
+        var t = localStorage.getItem('bigbanana_theme');
+        document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    
+    <!-- Primary Meta Tags -->
+    <title>AI漫剧制作工作台 | 可落地漫剧项目 - BigBanana AI Director</title>
+    <meta name="title" content="AI漫剧制作工作台 | 可落地漫剧项目 - BigBanana AI Director" />
+    <meta name="description" content="BigBanana AI Director 面向可落地 AI漫剧、动态漫画和 AI短剧项目，提供剧本策划、角色资产、九宫格分镜、关键帧、视频合成与交付；源码开放，个人与非商业用途免费，商业使用需获取商业授权。" />
+    <meta name="keywords" content="AI漫剧,AI漫剧制作平台,AI漫剧工具,源码开放,商业授权,动态漫画制作,AI短剧漫剧生成平台,九宫格分镜,角色一致性,小说改编" />
+    <meta name="author" content="BigBanana Team" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="language" content="zh-CN" />
+    <meta name="revisit-after" content="3 days" />
+    <meta name="rating" content="general" />
+    <meta name="distribution" content="global" />
+    <meta name="generator" content="BigBanana AI Director" />
+    
+    <!-- Alternate Languages -->
+    <link rel="alternate" hreflang="zh-CN" href="https://director.tree456.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://director.tree456.com/" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://director.tree456.com/" />
+    <meta property="og:title" content="AI漫剧制作工作台 | 可落地漫剧项目" />
+    <meta property="og:description" content="面向可落地 AI漫剧和动态漫画项目的制作工作台；源码开放，个人与非商业用途免费，商业使用需获取商业授权。" />
+    <meta property="og:image" content="https://director.tree456.com/og-studio-overview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1440" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content="BigBanana AI Director 项目工作区界面截图" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="BigBanana AI Director" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://director.tree456.com/" />
+    <meta name="twitter:title" content="AI漫剧制作工作台 | 可落地漫剧项目" />
+    <meta name="twitter:description" content="支持 AI漫剧从剧本策划、角色资产、九宫格分镜到视频交付；源码开放，商业使用需获取商业授权。" />
+    <meta name="twitter:image" content="https://director.tree456.com/og-studio-overview.png" />
+    <meta name="twitter:image:alt" content="BigBanana AI Director 项目工作区界面截图" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://director.tree456.com/" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="msapplication-TileColor" content="#050505" />
+    <meta name="msapplication-TileImage" content="/logo.png" />
+    <meta name="apple-mobile-web-app-title" content="影像制作台" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="BigBanana AI Director" />
+    <style>
+      .no-js-guide {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 56px 24px 72px;
+        font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        line-height: 1.7;
+        color: #0f172a;
+      }
+
+      .no-js-shell {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 36%),
+          radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 32%),
+          linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      }
+
+      .no-js-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0f766e;
+      }
+
+      .no-js-guide h1 {
+        margin: 18px 0 14px;
+        font-size: clamp(32px, 5vw, 54px);
+        line-height: 1.1;
+        color: #020617;
+      }
+
+      .no-js-guide p {
+        margin: 0;
+        max-width: 820px;
+        font-size: 17px;
+        color: #334155;
+      }
+
+      .no-js-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .no-js-card {
+        padding: 22px;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      }
+
+      .no-js-card h2 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        color: #0f172a;
+      }
+
+      .no-js-card p {
+        font-size: 15px;
+        color: #475569;
+      }
+
+      .no-js-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .no-js-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: #0f172a;
+        color: #f8fafc;
+        text-decoration: none;
+        font-weight: 700;
+      }
+    </style>
+    
+    <!-- Structured Data: SoftwareApplication (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "@id": "https://director.tree456.com/#software",
+      "name": "BigBanana AI Director",
+      "alternateName": [
+        "BigBanana",
+        "BigBanana Story Studio",
+        "BigBanana 项目工作区",
+        "大香蕉",
+        "大香蕉 AI Director",
+        "大香蕉漫剧平台",
+        "AI 漫剧工场",
+        "AI漫剧源码商业版",
+        "Banana Manga Studio"
+      ],
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Video Production",
+      "operatingSystem": "Web Browser",
+      "description": "BigBanana AI Director（中文别名：大香蕉 AI 漫剧工场）是面向可落地 AI漫剧、动态漫画、AI短剧和视觉预演项目的制作系统，采用 Script-to-Asset-to-Keyframe 工业化工作流，通过角色定妆照、衣橱系统与关键帧驱动解决 AI 漫剧的角色一致性与镜头可控性问题，支持剧本策划、角色资产、九宫格分镜、关键帧、视频合成和项目交付，商业版提供源码交付、私有化部署和二次开发支持。",
+      "url": "https://director.tree456.com/",
+      "downloadUrl": "https://github.com/shuyu-labs/BigBanana-AI-Director",
+      "installUrl": "https://director.tree456.com/",
+      "image": "https://director.tree456.com/og-studio-overview.png",
+      "screenshot": "https://director.tree456.com/og-studio-overview.png",
+      "keywords": "AI漫剧, AI漫剧制作平台, AI漫剧源码, 大香蕉, BigBanana, AI漫剧工具, 商业版源码, 源码交付, 私有化部署, 二次开发, 可贴牌, 可商用, 动态漫画制作, 九宫格分镜, 角色一致性, 关键帧, 剪辑交付",
+      "sameAs": [
+        "https://github.com/shuyu-labs/BigBanana-AI-Director",
+        "https://gitee.com/mdsxbm_admin/BigBanana-AI-Director",
+        "https://bigbanana.tree456.com/"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "在线体验版",
+          "price": "0",
+          "priceCurrency": "CNY",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "商业版源码交付",
+          "availability": "https://schema.org/InStock",
+          "description": "提供完整源码交付、私有化部署、二次开发、品牌定制与商用落地咨询。"
+        }
+      ],
+      "creator": {
+        "@id": "https://director.tree456.com/#organization"
+      },
+      "publisher": {
+        "@id": "https://director.tree456.com/#organization"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "AI漫剧与AI短剧连载创作者, 网文小说 IP 改编团队, 动态漫画制作团队, MCN 与内容工作室, 短视频创作者"
+      },
+      "featureList": [
+        "可落地 AI漫剧项目工作流",
+        "Script-to-Asset-to-Keyframe 工业化工作流",
+        "结构化剧本策划与镜头设计",
+        "角色定妆照系统（锁定全片视觉基准）",
+        "衣橱系统（多造型保持面部一致，解决角色变脸）",
+        "上下文感知生成（自动读取场景与服装参考）",
+        "角色、场景、道具的视觉设定",
+        "九宫格预演与关键帧制作",
+        "首尾帧插值驱动的视频生成",
+        "整本小说导入并自动拆分多集",
+        "项目资产沉淀与跨镜头复用",
+        "本地 IndexedDB 数据存储",
+        "时间轴实时预览",
+        "时间线交付与项目导出管理",
+        "适合连续内容的制作协同工作流",
+        "商业版完整源码交付",
+        "私有化部署、二次开发与商用落地"
+      ],
+      "softwareVersion": "1.0.0",
+      "inLanguage": ["zh-CN", "en", "ja"],
+      "isAccessibleForFree": true
+    }
+    </script>
+    
+    <!-- Structured Data: WebSite (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "BigBanana AI Director",
+      "url": "https://director.tree456.com/",
+      "description": "项目制 AI漫剧与剧情影像工作区，聚焦剧本策划、角色资产、九宫格分镜、关键帧、视频交付和商业版源码落地。",
+      "inLanguage": "zh-CN",
+      "keywords": "AI漫剧, AI漫剧源码, 商业版源码, 私有化部署, 源码交付, 九宫格分镜, 关键帧"
+    }
+    </script>
+    
+    <!-- Structured Data: Organization (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://director.tree456.com/#organization",
+      "name": "BigBanana",
+      "alternateName": ["BigBanana Team", "大香蕉", "BigBanana AI Director", "AI 漫剧工场", "shuyu-labs"],
+      "url": "https://tree456.com",
+      "logo": "https://director.tree456.com/logo.png",
+      "description": "BigBanana（大香蕉）致力于为创作者提供 AI 漫剧与 AI 短剧的工业化生产工具与工作流，主产品为 BigBanana AI Director。",
+      "sameAs": [
+        "https://github.com/shuyu-labs/BigBanana-AI-Director",
+        "https://gitee.com/mdsxbm_admin/BigBanana-AI-Director",
+        "https://bigbanana.tree456.com/",
+        "https://api.antsk.cn/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "antskpro@qq.com",
+        "contactType": "customer support"
+      }
+    }
+    </script>
+    
+    <!-- Structured Data: FAQPage (JSON-LD) - 提升搜索结果丰富度 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://director.tree456.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "BigBanana AI Director 是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BigBanana AI Director（中文别名：大香蕉）是一款 AI 一站式短剧／漫剧制作平台，采用 Script-to-Asset-to-Keyframe 工业化工作流，覆盖剧本策划、角色资产、九宫格分镜、关键帧、视频合成到成片交付的完整链路。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BigBanana 和传统 AI 视频生成工具有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "传统 AI 视频生成采用抽卡式方式，依赖文字描述碰运气，角色容易变脸、镜头难以控制。BigBanana 采用关键帧驱动：先生成精准的起始帧和结束帧，再由模型在两帧之间插值生成过渡；所有画面同时受角色定妆照和场景概念图的强约束。它还提供从剧本到成片的完整闭环，无需在多工具之间搬运素材。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BigBanana 如何解决 AI 漫剧角色变脸问题？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "通过三重机制：第一重是角色定妆照系统，为每个角色生成标准参考图作为全片视觉锚点；第二重是衣橱系统，同一角色可配置多套造型，所有变体基于 Base Look 生成以保持面部特征不变；第三重是上下文感知生成，镜头生成时自动读取当前场景图、角色服装参考和道具参考，显著降低不连戏问题。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BigBanana 更适合什么类型的项目？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "它更适合需要长期维护角色、场景和镜头上下文的项目，包括需要角色长期一致的 AI漫剧连载、动态漫画、小说改编、剧情型短视频、预演样片和连续内容制作。不适合只想一键全自动出片、完全不愿做分镜或台词微调的用户。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么要先做镜头规划和关键帧？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先做镜头规划和关键帧，可以在生成视频前确认构图、动作与起止画面，减少镜头失控、角色漂移和返工成本。这是把 AI 漫剧从概率性生成转向确定性生产的关键。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BigBanana 是否支持资产复用和九宫格预演？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持。你可以为角色、场景和道具沉淀参考资产并跨集复用，用九宫格预演镜头先确认构图，再把合适的格子或关键帧送去生成视频，有效降低试错成本。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BigBanana AI Director 需要付费吗？有隐藏收费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "工具本身可直接免费体验，不收取软件授权费、订阅费或功能解锁费，项目数据保存在本地浏览器中。实际生成图片和视频时，需要配置可用的模型接口并按调用量消耗额度，费用由对应模型服务商收取。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BigBanana 是否提供商业版源码？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本项目源码已公开，采用 PolyForm Noncommercial 1.0.0 许可证：个人学习、研究与非商业用途免费；商业使用（含私有化部署、二次开发、品牌定制、SaaS 等）需购买商业授权。可联系 antskpro@qq.com 咨询商业授权方案。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "使用 BigBanana 生成的内容可以商用吗？版权归谁？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "使用 BigBanana 创作的内容版权归创作者所有。但需注意：公开材料遵循仓库中声明的许可证，除非另有约定，仅可在许可证允许的非商业范围内使用；各 AI 模型供应商对生成内容的使用条款也各不相同，商用前请查阅对应供应商的服务协议。商业授权可联系 antskpro@qq.com。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "项目数据保存在哪里？安全吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "项目数据默认存储在用户本地浏览器中（IndexedDB），不依赖服务端存储。剧本、角色设定和生成画面优先留在本地设备内，适合正在孵化原创角色与尚未公开 IP 的创作者。该模式更适合个人创作与轻量协作。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "BigBanana 支持哪些使用方式？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在线工作台无需安装桌面客户端即可使用，浏览器直接访问 director.tree456.com；同时提供 Docker 部署（docker-compose 一键启动，浏览器访问 localhost:3005）与 Windows／macOS 桌面客户端两种方式。"
+          }
+        }
+      ]
+    }
+    </script>
+    
+    <!-- Structured Data: WebPage (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "AI漫剧制作平台与商业版源码",
+      "url": "https://director.tree456.com/",
+      "description": "BigBanana AI Director 提供 AI漫剧制作、动态漫画分镜、角色资产、关键帧、视频交付与商业版源码落地的一体化工作流。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "BigBanana AI Director",
+        "url": "https://director.tree456.com/"
+      }
+    }
+    </script>
+    
+    <!-- Tailwind 由构建管线（postcss + tailwind.entry.css）生成，生产环境不再依赖 CDN -->
+    <link rel="stylesheet" href="/styles/base.css" />
+    <!-- 主题 CSS 放在内联样式之后，确保 [data-theme] 的变量优先级高于 :root 回退 -->
+    <link rel="stylesheet" href="/styles/theme-dark.css" />
+    <link rel="stylesheet" href="/styles/theme-light.css" />
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <noscript>
+      <div class="no-js-shell">
+        <main class="no-js-guide">
+          <span class="no-js-badge">AI漫剧项目 / 商业版源码 / 私有化部署 / 剪辑交付</span>
+          <h1>BigBanana AI Director</h1>
+          <p>
+            这是一个面向可落地 AI漫剧、动态漫画、AI短剧与视觉预演项目的工作区。它把剧本策划、角色资产、镜头设计、九宫格预演、关键帧和剪辑交付放进同一条工作流里，商业版可提供完整源码交付、私有化部署、二次开发与商用落地支持。
+          </p>
+          <div class="no-js-grid">
+            <section class="no-js-card">
+              <h2>剧本策划</h2>
+              <p>适合需要先理清情节节奏、镜头密度和段落结构的项目。</p>
+            </section>
+            <section class="no-js-card">
+              <h2>镜头设计</h2>
+              <p>适合需要关键帧控制、九宫格预演和多轮返修的连续镜头生产。</p>
+            </section>
+            <section class="no-js-card">
+              <h2>剪辑交付</h2>
+              <p>在导出前统一复查镜头状态、时间线素材和成片结果，减少后期返工。</p>
+            </section>
+            <section class="no-js-card">
+              <h2>商业版源码</h2>
+              <p>适合需要源码交付、私有化部署、二次开发、品牌定制和商用落地的团队。</p>
+            </section>
+          </div>
+          <div class="no-js-links">
+            <a href="/ai-short-drama-generator.html">查看 AI短剧页面</a>
+            <a href="/ai-motion-comic-generator.html">查看 AI漫剧页面</a>
+            <a href="/ai-motion-comic-source-code.html">查看商业版源码</a>
+            <a href="/ai-storyboard-generator.html">查看 AI分镜页面</a>
+            <a href="/guides.html">查看教程与指南</a>
+          </div>
+        </main>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/bootstrap.tsx"></script>
+  </body>
+</html>

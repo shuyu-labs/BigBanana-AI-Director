@@ -1,0 +1,960 @@
+{
+  "quick": {
+    "title": "Start with one world rule",
+    "hint": "Write a rule that applies across episodes. Maps, places and factions can wait.",
+    "rule": "World rule",
+    "example": "At midnight, every clock stops. Only the river ferry can move.",
+    "skip": "Skip for now and go back",
+    "discard": "Discard this unsaved rule?",
+    "advanced": "Full editor and AI drafting",
+    "saveAndEdit": "Save and keep editing",
+    "save": "Save rule and return",
+    "saveError": "Could not save the rule: {{message}}"
+  },
+  "中文": "Chinese",
+  "取消": "Cancel",
+  "World Bible": "World Bible",
+  "返回项目概览": "Back to project overview",
+  "世界观构建": "Worldview Building",
+  "为项目建立一套结构化世界观，把地图、区域、地点和风格音乐沉淀成可复用锚点。AI 可以先根据剧情起草，你再逐层微调，这些设定会继续反哺后续剧情、角色、场景与镜头生成。": "Build a structured worldview for the project, turning maps, regions, locations, and musical direction into reusable anchors. AI can draft it from the story first, and you can refine it layer by layer. These settings continue to feed later plot, character, scene, and shot generation.",
+  "剧情来源 {{count}} 集": "Story source: {{count}} episodes",
+  "默认路径 先母设定后区域地点": "Default flow: core setting first, then regions and locations",
+  "当前状态 {{value}}": "Current status: {{value}}",
+  "健康概览": "Health overview",
+  "结构层": "Structure",
+  "区域与地点总量": "Total regions and locations",
+  "场景锚点": "Scene anchors",
+  "已挂接到区域的地点": "Locations linked to regions",
+  "势力层": "Faction layer",
+  "世界中的组织与阵营数量": "Organizations and factions in this world",
+  "地图已就绪": "Map ready",
+  "地图待补齐": "Map pending",
+  "地点挂接 {{linked}}/{{total}}": "Location links {{linked}}/{{total}}",
+  "支持整套生成与局部 AI 补全": "Supports full generation and partial AI completion",
+  "AI 会结合项目简介与当前项目中 {{count}} 集剧情内容，先起草一版可持续编辑的世界观、地图、区域、地点与音乐描述。本页支持整套生成，也支持按地图、单个区域、单个地点进行局部 AI 补全。": "AI combines the project brief and story content from {{count}} episodes to draft an editable worldview, map, regions, locations, and music direction. This page supports both full generation and partial completion by map, single region, or single location.",
+  "母设定": "Core setting",
+  "区域": "Regions",
+  "世界结构的母层": "The parent layer of world structure",
+  "地点": "Locations",
+  "可复用场景锚点": "Reusable scene anchors",
+  "已绑定": "Linked",
+  "已挂到区域下的地点": "Locations attached to regions",
+  "地图": "Map",
+  "已就绪": "Ready",
+  "待补齐": "Pending",
+  "项目概览会直接展示": "Shown directly in project overview",
+  "推荐起手顺序": "Recommended starting order",
+  "先让 AI 起草世界观，再补地图、区域和地点细节": "Let AI draft the worldview first, then add map, region, and location details",
+  "这样角色服装、场景气质、地点命名、区域配色和音乐风格会更容易对齐，后续剧情续写与分镜生成也更容易保持一致。": "This makes character costumes, scene tone, location naming, regional color palettes, and music style align more easily, and helps later plot continuation and storyboard generation stay consistent.",
+  "先起草母设定": "Draft the core setting first",
+  "先明确时代、核心冲突和整体风格，后面的区域与地点会更容易对齐。": "Clarify the era, core conflict, and overall style first so later regions and locations align more easily.",
+  "再补区域与地图": "Then add regions and the map",
+  "先稳定地理层与视觉母体，地点命名、配色和音乐方向会更统一。": "Stabilize the geographic layer and visual base first so naming, color, and music direction stay more unified.",
+  "最后补地点细节": "Finish with location details",
+  "让角色活动场景、镜头锚点和后续剧情延展都更稳，不容易跑偏。": "This keeps character activity scenes, shot anchors, and later story expansion steadier and less likely to drift.",
+  "标题：{{value}}": "Title: {{value}}",
+  "一句话梗概：{{value}}": "Logline: {{value}}",
+  "故事分段：\n{{value}}": "Story breakdown:\n{{value}}",
+  "项目信息": "Project info",
+  "项目标题：{{value}}": "Project title: {{value}}",
+  "项目简介：{{value}}": "Project summary: {{value}}",
+  "第 {{number}} 集": "Episode {{number}}",
+  "未命名区域": "Untitled region",
+  "待起草": "Draft not started",
+  "结构待补齐": "Structure incomplete",
+  "可继续细化": "Ready for refinement",
+  "已成型": "Established",
+  "先生成一版母设定，再逐步补区域与地点。": "Generate a first core-setting draft, then fill in regions and locations step by step.",
+  "建议先补几个区域，给地点、场景和地图一个稳定的上层结构。": "Add a few regions first to give locations, scenes, and the map a stable top-level structure.",
+  "建议补几个可复用地点，让后续剧情、场景和镜头调用更稳定。": "Add a few reusable locations so later plot, scene, and shot generation stays more stable.",
+  "可以继续补地图提示词或地图图像，让项目概览更完整。": "You can continue by refining the map prompt or map image to make the project overview more complete.",
+  "当前世界观已经具备继续扩写剧情、场景与镜头的基础。": "The current worldview already has enough foundation to continue expanding plot, scenes, and shots.",
+  "AI 生成中 · {{stage}}": "AI generating · {{stage}}",
+  "处理中": "Processing",
+  "根据剧情生成世界观": "Generate worldview from story",
+  "先用 AI 起草世界观": "Use AI to draft the worldview first",
+  "剧情解析": "Story parsing",
+  "识别场景时优先复用已有区域和地点命名，减少同一地点在不同集数被反复改名。": "When identifying scenes, reuse existing region and location names first to reduce repeated renaming across episodes.",
+  "剧情续写与改写": "Story continuation and rewriting",
+  "世界观约束会注入脚本续写、整稿改写和选段改写，保证故事继续沿着同一规则展开。": "Worldview constraints are injected into script continuation, full-draft rewriting, and excerpt rewriting so the story keeps unfolding under the same rules.",
+  "角色与场景生成": "Character and scene generation",
+  "时代、技术、文化、视觉识别和区域音乐都会进入角色与场景提示词，减少材质和气质漂移。": "Era, technology, culture, visual identity, and regional music all feed into character and scene prompts to reduce style drift.",
+  "镜头连续性": "Shot continuity",
+  "镜头和关键帧生成时会带上地区锚点、氛围与声音线索，降低建筑、色调和道具风格跳变。": "Shot and keyframe generation carry regional anchors, atmosphere, and sound cues to reduce jumps in architecture, color tone, and prop style.",
+  "删除区域": "Delete region",
+  "确定删除区域“{{name}}”吗？已绑定到该区域的地点会保留，但会取消区域归属。": "Delete region \"{{name}}\"? Locations linked to this region will be kept, but their region assignment will be removed.",
+  "删除地点": "Delete location",
+  "确定删除地点“{{name}}”吗？": "Delete location \"{{name}}\"?",
+  "确定删除区域“{{name}}”吗？": "Delete region \"{{name}}\"?",
+  "这会让 {{count}} 个地点失去区域归属，但地点本身仍会保留。": "This will detach {{count}} locations from the region, but the locations themselves will remain.",
+  "删除后不会影响其他地点内容。": "Deleting it will not affect other location content.",
+  "确定删除地点“{{name}}”吗？删除后需要手动在后续剧情或设定中替换它的命名锚点。": "Delete location \"{{name}}\"? After deletion, you will need to manually replace its naming anchor in later story or setting content.",
+  "删除势力": "Delete faction",
+  "确定删除势力“{{name}}”吗？": "Delete faction \"{{name}}\"?",
+  "- {{count}} 个历史事件会移除该势力关联": "- {{count}} historical events will remove this faction link",
+  "- {{count}} 个角色锚点会取消势力归属": "- {{count}} character anchors will lose this faction assignment",
+  "删除规则": "Delete rule",
+  "确定删除规则“{{name}}”吗？删除后，后续 AI 生成将不再参考这条世界规则。": "Delete rule \"{{name}}\"? After deletion, future AI generation will no longer reference this world rule.",
+  "未命名规则": "Untitled rule",
+  "删除历史事件": "Delete historical event",
+  "确定删除历史事件“{{name}}”吗？删除后，世界背景和势力关系中将不再保留这条历史锚点。": "Delete historical event \"{{name}}\"? After deletion, this historical anchor will no longer be kept in world background and faction relations.",
+  "未命名事件": "Untitled event",
+  "删除角色锚点": "Delete character anchor",
+  "确定删除角色锚点“{{name}}”吗？删除后，这个世界角色与势力、区域、地点的关联都会丢失。": "Delete character anchor \"{{name}}\"? After deletion, this character's links to factions, regions, and locations will all be lost.",
+  "删除锚点": "Delete anchor",
+  "未命名角色": "Untitled character",
+  "还没有可用于{{action}}的剧情或项目简介。请先补充项目简介，或至少完成一集剧情内容。": "There is no story content or project brief available yet for {{action}}. Please add a project brief first, or complete at least one episode.",
+  "地图已上传，你可以继续补充地图提示词或图例说明。": "Map uploaded. You can continue refining the map prompt or legend notes.",
+  "地图上传失败": "Map upload failed",
+  "已根据当前世界观整理出一版地图提示词草稿。": "A draft map prompt has been generated from the current worldview.",
+  "当前已经有世界观内容。继续后，AI 会在保留兼容设定的前提下，根据剧情重新整理一版草稿，你仍然可以手动微调。": "There is already worldview content. If you continue, AI will regenerate a draft from the story while keeping compatible settings, and you can still fine-tune it manually.",
+  "继续生成": "Continue generating",
+  "AI 已根据剧情生成一版世界观草稿。你可以继续手动调整地图、区域、地点和音乐描述。": "AI has generated a worldview draft from the story. You can continue adjusting the map, regions, locations, and music direction manually.",
+  "世界观生成失败，请稍后重试。": "Worldview generation failed. Please try again later.",
+  "生成世界观": "Generate worldview",
+  "骨架": "Framework",
+  "结构并行": "Structure parallelization",
+  "地点补全": "Location completion",
+  "历史与角色": "History and characters",
+  "AI 已按阶段完成世界观生成，当前保留了已成功返回的结果；其中有 {{count}} 个分支未完成，你可以稍后单独补齐。": "AI finished worldview generation in stages. Successfully returned results have been kept; {{count}} branches are still incomplete and can be filled in later.",
+  "AI 已按阶段完成世界观生成，骨架、结构、地点、历史与角色锚点都已写回当前项目。": "AI finished worldview generation in stages. Framework, structure, locations, history, and character anchors have all been written back to the current project.",
+  "整理地图提示词": "Prepare map prompt",
+  "AI 已根据剧情整理地图提示词和图例说明，你可以继续手动微调。": "AI has prepared the map prompt and legend notes from the story. You can continue refining them manually.",
+  "地图提示词生成失败，请稍后重试。": "Map prompt generation failed. Please try again later.",
+  "请先补充世界观设定，或先整理地图提示词，再生成地图图像。": "Please add worldview details first, or prepare the map prompt before generating the map image.",
+  "AI 地图图像已生成，你可以继续替换图片或修改提示词后再次生成。": "AI map image generated. You can replace the image or edit the prompt and generate again.",
+  "地图图像生成失败，请稍后重试。": "Map image generation failed. Please try again later.",
+  "生成区域": "Generate region",
+  "AI 已新增一个区域草稿。": "AI added a new region draft.",
+  "AI 已补全该区域，你可以继续手动微调。": "AI completed this region. You can keep fine-tuning it manually.",
+  "区域生成失败，请稍后重试。": "Region generation failed. Please try again later.",
+  "生成地点": "Generate location",
+  "AI 已新增一个地点草稿。": "AI added a new location draft.",
+  "AI 已补全该地点，你可以继续手动微调。": "AI completed this location. You can keep fine-tuning it manually.",
+  "地点生成失败，请稍后重试。": "Location generation failed. Please try again later.",
+  "当前还没有可复制的世界观提示词预览。": "There is no worldview prompt preview to copy yet.",
+  "世界观提示词预览已复制。": "Worldview prompt preview copied.",
+  "复制失败，请手动重试。": "Copy failed. Please try again manually.",
+  "section_faction_layer_description": "Factions are the core anchors for conflict, alliances, trade, and character alignment. Adding at least 2 to 4 is recommended.",
+  "section_core_worldview_description": "This is the global rule layer. It directly affects story parsing, continuation, rewriting, and later generation for characters, scenes, shots, and musical atmosphere.",
+  "section_long_form_additions_description": "These fields are more suitable for long-running series or heavyweight worldbuilding projects. For comic-style projects, you can leave them blank for now.",
+  "disclosure_ai_workflow_debug_title": "AI workflow and debugging (optional)",
+  "empty_historical_events_description": "Add one or two key historical events to make the worldview feel more like a living world than a static spec sheet.",
+  "select_unassigned_faction": "Unassigned faction",
+  "field_home_region": "Home region",
+  "field_home_location": "Home location",
+  "select_unassigned_location": "Unassigned location",
+  "editor": {
+    "language": {
+      "chinese": "Chinese"
+    },
+    "tabs": {
+      "settings": "Core setting",
+      "map": "Map",
+      "regions": "Regions",
+      "locations": "Locations"
+    },
+    "fields": {
+      "world": {
+        "name": {
+          "label": "Worldview name",
+          "placeholder": "For example: an industrial comic world where the Mistsea Federation coexists with deep-sea ruins"
+        },
+        "era": {
+          "label": "Era background",
+          "placeholder": "For example: late steam industry, with electricity mastered by only a few"
+        },
+        "climate": {
+          "label": "Macro climate",
+          "placeholder": "For example: humid and muggy near the coast, extremely cold and high-pressure in the outer sea"
+        },
+        "techLevel": {
+          "label": "Technology level",
+          "placeholder": "For example: steam machinery and primitive electricity coexist, with modern electronics still uncommon"
+        },
+        "culturalTone": {
+          "label": "Cultural tone",
+          "placeholder": "For example: colonial expansion, worship of the unknown, science and superstition coexisting"
+        },
+        "coreConflict": {
+          "label": "Core conflict",
+          "placeholder": "For example: the clash between imperial resource competition and unknown deep-sea power"
+        },
+        "concept": {
+          "label": "Worldview description",
+          "placeholder": "Explain why this world is unique, how it differs from reality, and what characters will encounter here."
+        },
+        "consistencyRules": {
+          "label": "Consistency rules",
+          "placeholder": "For example: no modern nylon fabrics; naming must follow the existing map system; deep-sea equipment should consistently use brass and steam aesthetics."
+        },
+        "visualIdentity": {
+          "label": "Visual identity",
+          "placeholder": "For example: aged brass, sea salt, deep ink blue, riveted structures, fog lamps, wet wooden decks"
+        },
+        "soundtrackDirection": {
+          "label": "Overall music direction",
+          "placeholder": "For example: low brass and tidal percussion, emphasizing exploration, mechanical pressure, and unknown echoes"
+        }
+      },
+      "region": {
+        "name": {
+          "label": "Region name",
+          "placeholder": "For example: Northern Frozen Belt / Crimson Tide Isles / Old Harbor Core"
+        },
+        "climate": {
+          "label": "Climate and waters",
+          "placeholder": "For example: year-round cold fog, salty winds, dramatic tides"
+        },
+        "terrain": {
+          "label": "Terrain",
+          "placeholder": "For example: island trenches, cliff coasts, shipwreck shoals"
+        },
+        "architecture": {
+          "label": "Architecture style",
+          "placeholder": "For example: riveted steel frames, floating docks, stone lighthouse clusters"
+        },
+        "summary": {
+          "label": "Region role",
+          "placeholder": "Summarize resources, factions, risks, and story usage for quick reuse later."
+        },
+        "culture": {
+          "label": "Culture and factions",
+          "placeholder": "For example: maritime trade league, old noble stronghold, miners' commune"
+        },
+        "visualStyle": {
+          "label": "Visual style",
+          "placeholder": "For example: damp industry, gray-blue stone walls, amber fog lamps"
+        },
+        "colorPalette": {
+          "label": "Suggested palette",
+          "placeholder": "For example: sea-fog gray, verdigris, old gold"
+        },
+        "musicStyle": {
+          "label": "Regional music style",
+          "placeholder": "For example: low brass + sea-tide drums / cold strings + metal strikes"
+        },
+        "ambientSound": {
+          "label": "Ambient sound",
+          "placeholder": "For example: steam venting, metal cables, seabirds and distant thunder"
+        },
+        "landmarks": {
+          "label": "Landmarks",
+          "placeholder": "For example: Black Lighthouse, sunken shipyard, volcano observatory"
+        }
+      },
+      "location": {
+        "name": {
+          "label": "Location name",
+          "placeholder": "For example: Crimson Tide Transit Port / Foglamp Watchtower / Wreck Black Market"
+        },
+        "type": {
+          "label": "Location type",
+          "placeholder": "For example: port / ruins / industrial city / military outpost"
+        },
+        "summary": {
+          "label": "Location description",
+          "placeholder": "Describe this place's geography, history, and typical activity so later scene usage stays consistent."
+        },
+        "visualAnchor": {
+          "label": "Visual anchor",
+          "placeholder": "For example: rail suspension bridge, fog tower, half-sunken dock, copper plates reflecting the tide"
+        },
+        "storyFunction": {
+          "label": "Narrative function",
+          "placeholder": "For example: character rally point / trading hub / final battle entrance"
+        },
+        "bestTime": {
+          "label": "Best time and lighting",
+          "placeholder": "For example: dawn mist, sunset backlight, midnight cold glow"
+        },
+        "mood": {
+          "label": "Mood",
+          "placeholder": "For example: mysterious, oppressive, damp, busy, decayed"
+        },
+        "musicCue": {
+          "label": "Music cue",
+          "placeholder": "For example: low drumbeats and metal scraping, slow but steadily closing in"
+        }
+      },
+      "faction": {
+        "name": {
+          "label": "Faction name",
+          "placeholder": "For example: Fog Harbor Chamber / Deep Sea Cult / Northern Guard"
+        },
+        "powerBase": {
+          "label": "Faction base",
+          "placeholder": "For example: Old Harbor Core and Blacktide Transit Port"
+        },
+        "summary": {
+          "label": "Faction role",
+          "placeholder": "Describe in one sentence who they are, what they control, and why they matter."
+        },
+        "goals": {
+          "label": "Core goals",
+          "placeholder": "For example: monopolize energy routes / awaken the deep-sea ruins"
+        },
+        "ideology": {
+          "label": "Values / ideology",
+          "placeholder": "For example: order first / trade above all / mystical worship"
+        },
+        "relationships": {
+          "label": "External relations",
+          "placeholder": "For example: balances against the guard, long-term hostility with the cult"
+        },
+        "visualStyle": {
+          "label": "Visual identity",
+          "placeholder": "For example: aged brass badges, deep blue uniforms, salt-corroded leather"
+        },
+        "musicStyle": {
+          "label": "Musical motif",
+          "placeholder": "For example: low brass and heavy percussion"
+        }
+      },
+      "rule": {
+        "name": {
+          "label": "Rule name",
+          "placeholder": "For example: Deep-sea echoes must not be stared at directly"
+        },
+        "scope": {
+          "label": "Scope",
+          "placeholder": "For example: whole world / deep-sea ruins / ritual ceremonies"
+        },
+        "summary": {
+          "label": "Rule description",
+          "placeholder": "Explain what this rule is and why it exists."
+        },
+        "impact": {
+          "label": "Story impact",
+          "placeholder": "Explain what happens when it is broken and how it constrains characters."
+        },
+        "exceptions": {
+          "label": "Exceptions",
+          "placeholder": "For example: only those carrying a salt-brass charm can be briefly exempt"
+        }
+      },
+      "event": {
+        "name": {
+          "label": "Event name",
+          "placeholder": "For example: The First Mistsea Navigation Collapse"
+        },
+        "era": {
+          "label": "Era",
+          "placeholder": "For example: three years ago / Imperial Year 214"
+        },
+        "summary": {
+          "label": "Event summary",
+          "placeholder": "Explain what happened."
+        },
+        "consequences": {
+          "label": "Consequences",
+          "placeholder": "Explain its effects on faction balance, regional order, and character fate."
+        }
+      },
+      "characterAnchor": {
+        "characterName": {
+          "label": "Character name",
+          "placeholder": "For example: Shen Yan"
+        },
+        "worldviewRole": {
+          "label": "World role",
+          "placeholder": "For example: a broker on smuggling sea routes"
+        },
+        "worldviewNeed": {
+          "label": "World motive",
+          "placeholder": "For example: searching for the missing tidal engineer"
+        },
+        "taboo": {
+          "label": "Taboo / bottom line",
+          "placeholder": "For example: never enter unlit waters"
+        },
+        "signatureMotif": {
+          "label": "Signature motif",
+          "placeholder": "For example: old brass compass, salty air, black rain cape"
+        }
+      }
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "continueGeneration": "Continue generating",
+      "deleteRegion": "Delete region",
+      "deleteLocation": "Delete location",
+      "deleteFaction": "Delete faction",
+      "deleteRule": "Delete rule",
+      "deleteHistoricalEvent": "Delete historical event",
+      "deleteEvent": "Delete event",
+      "deleteCharacterAnchor": "Delete character anchor",
+      "deleteAnchor": "Delete anchor",
+      "generateWorldview": "Generate worldview",
+      "prepareMapPrompt": "Prepare map prompt",
+      "generateRegion": "Generate region",
+      "generateLocation": "Generate location"
+    },
+    "alerts": {
+      "noStorySource": "There is no story content or project brief available yet for {{action}}. Please add a project brief first, or complete at least one episode.",
+      "mapUploadSuccess": "Map uploaded. You can continue refining the map prompt or legend notes.",
+      "mapUploadFailed": "Map upload failed",
+      "mapPromptSuggested": "A draft map prompt has been generated from the current worldview.",
+      "refreshWorldviewWarning": "There is already worldview content. If you continue, AI will regenerate a draft from the story while keeping compatible settings, and you can still fine-tune it manually.",
+      "worldviewGenerated": "AI has generated a worldview draft from the story. You can continue adjusting the map, regions, locations, and music direction manually.",
+      "worldviewGenerateFailed": "Worldview generation failed. Please try again later.",
+      "worldviewPipelinePartial": "AI finished worldview generation in stages. Successfully returned results have been kept; {{count}} branches are still incomplete and can be filled in later.",
+      "worldviewPipelineComplete": "AI finished worldview generation in stages. Framework, structure, locations, history, and character anchors have all been written back to the current project.",
+      "mapDraftGenerated": "AI has prepared the map prompt and legend notes from the story. You can continue refining them manually.",
+      "mapDraftFailed": "Map prompt generation failed. Please try again later.",
+      "mapImageMissingPrompt": "Please add worldview details first, or prepare the map prompt before generating the map image.",
+      "mapImageGenerated": "AI map image generated. You can replace the image or edit the prompt and generate again.",
+      "mapImageFailed": "Map image generation failed. Please try again later.",
+      "regionGeneratedCreate": "AI added a new region draft.",
+      "regionGeneratedRefined": "AI completed this region. You can keep fine-tuning it manually.",
+      "regionGenerateFailed": "Region generation failed. Please try again later.",
+      "locationGeneratedCreate": "AI added a new location draft.",
+      "locationGeneratedRefined": "AI completed this location. You can keep fine-tuning it manually.",
+      "locationGenerateFailed": "Location generation failed. Please try again later.",
+      "promptPreviewEmpty": "There is no worldview prompt preview to copy yet.",
+      "promptPreviewCopied": "Worldview prompt preview copied.",
+      "copyFailed": "Copy failed. Please try again manually."
+    },
+    "confirmations": {
+      "deleteRegion": {
+        "inlineMessage": "Delete region \"{{name}}\"? Locations linked to this region will be kept, but their region assignment will be removed.",
+        "title": "Delete region \"{{name}}\"?",
+        "impact": "This will detach {{count}} locations from the region, but the locations themselves will remain.",
+        "safe": "Deleting it will not affect other location content."
+      },
+      "deleteLocation": {
+        "inlineMessage": "Delete location \"{{name}}\"?",
+        "title": "Delete location \"{{name}}\"? After deletion, you will need to manually replace its naming anchor in later story or setting content."
+      },
+      "deleteFaction": {
+        "title": "Delete faction \"{{name}}\"?",
+        "eventImpact": "- {{count}} historical events will remove this faction link",
+        "anchorImpact": "- {{count}} character anchors will lose this faction assignment"
+      },
+      "deleteRule": {
+        "title": "Delete rule \"{{name}}\"? After deletion, future AI generation will no longer reference this world rule."
+      },
+      "deleteHistoricalEvent": {
+        "title": "Delete historical event \"{{name}}\"? After deletion, this historical anchor will no longer be kept in world background and faction relations."
+      },
+      "deleteCharacterAnchor": {
+        "title": "Delete character anchor \"{{name}}\"? After deletion, this character's links to factions, regions, and locations will all be lost."
+      }
+    },
+    "fallbacks": {
+      "untitledRegion": "Untitled region",
+      "untitledLocation": "Untitled location",
+      "untitledFaction": "Untitled faction",
+      "untitledRule": "Untitled rule",
+      "untitledEvent": "Untitled event",
+      "untitledCharacter": "Untitled character",
+      "factionBasePending": "Base pending",
+      "ruleScopePending": "Scope pending",
+      "eventEraPending": "Era pending",
+      "anchorRolePending": "World role pending"
+    },
+    "generation": {
+      "loadingStage": "AI generating · {{stage}}",
+      "processing": "Processing",
+      "fromStory": "Generate worldview from story",
+      "bootstrap": "Use AI to draft the worldview first",
+      "stages": {
+        "framework": "Framework",
+        "structureParallel": "Structure parallelization",
+        "locationCompletion": "Location completion",
+        "historyAndCharacters": "History and characters"
+      }
+    },
+    "health": {
+      "draftPending": "Draft not started",
+      "structurePending": "Structure incomplete",
+      "refinementReady": "Ready for refinement",
+      "established": "Established",
+      "hintDraftPending": "Generate a first core-setting draft, then fill in regions and locations step by step.",
+      "hintAddRegions": "Add a few regions first to give locations, scenes, and the map a stable top-level structure.",
+      "hintAddLocations": "Add a few reusable locations so later plot, scene, and shot generation stays more stable.",
+      "hintAddMap": "You can continue by refining the map prompt or map image to make the project overview more complete.",
+      "hintReady": "The current worldview already has enough foundation to continue expanding plot, scenes, and shots."
+    },
+    "locationSection": {
+      "title": "Location library",
+      "description": "Locations are reusable scene anchors. Later plot, scene, and shot generation will try to reuse these names, tones, and musical cues.",
+      "aiBusyAction": "AI busy",
+      "aiAddAction": "AI add location",
+      "blankAddAction": "Add blank location",
+      "emptyTitle": "No world locations yet",
+      "emptyDescription": "Key ports, ruins, black markets, capitals, war zones, or secret bases are all good candidates to preserve in the location library first so later story naming and shot reuse stay more stable.",
+      "assignedRegion": "Region: {{name}}",
+      "musicReady": "Music cue ready",
+      "musicPending": "Music cue pending",
+      "generatingAction": "AI generating",
+      "generateAction": "AI complete / rewrite",
+      "regionLabel": "Region"
+    },
+    "mapSection": {
+      "title": "World map",
+      "description": "You can upload a map manually, or let AI first prepare prompts and legends from the story before generating a concept map image.",
+      "organizeLoadingAction": "AI organizing",
+      "organizeAction": "AI prepare map prompt",
+      "generateImageLoadingAction": "AI generating image",
+      "generateImageAction": "AI generate map",
+      "uploadAction": "Upload map",
+      "imageAlt": "World map",
+      "emptyTitle": "No map image yet",
+      "emptyDescription": "You can upload a reference map first, or let AI prepare a map prompt before generating a world map concept image directly.",
+      "promptField": {
+        "label": "Map prompt",
+        "placeholder": "Describe the map perspective, cartographic style, annotation style, key terrain, routes, legends, and how regions are distinguished."
+      },
+      "notesField": {
+        "label": "Legend and notes",
+        "placeholder": "Record scale, danger zones, special symbols, route notes, or map usage rules."
+      },
+      "suggestPromptAction": "Prepare prompt from current settings",
+      "clearAction": "Clear map"
+    },
+    "page": {
+      "backToProject": "Back to project overview",
+      "title": "Worldview Building",
+      "subtitle": "Build a structured worldview for the project, turning maps, regions, locations, and musical direction into reusable anchors. AI can draft it from the story first, and you can refine it layer by layer. These settings continue to feed later plot, character, scene, and shot generation.",
+      "sourceEpisodes": "Story source: {{count}} episodes",
+      "defaultPath": "Default flow: core setting first, then regions and locations",
+      "currentStatus": "Current status: {{value}}",
+      "healthOverview": "Health overview",
+      "overview": {
+        "structure": {
+          "label": "Structure",
+          "hint": "Total regions and locations"
+        },
+        "sceneAnchors": {
+          "label": "Scene anchors",
+          "hint": "Locations linked to regions"
+        },
+        "factionLayer": {
+          "label": "Faction layer",
+          "hint": "Organizations and factions in this world"
+        }
+      },
+      "tags": {
+        "mapReady": "Map ready",
+        "mapPending": "Map pending",
+        "linkedLocationsSummary": "Location links {{linked}}/{{total}}",
+        "partialAiCompletion": "Supports full generation and partial AI completion"
+      },
+      "hiddenSummary": "AI combines the project brief and story content from {{count}} episodes to draft an editable worldview, map, regions, locations, and music direction. This page supports both full generation and partial completion by map, single region, or single location.",
+      "hiddenStats": {
+        "region": {
+          "label": "Regions",
+          "hint": "The parent layer of world structure"
+        },
+        "location": {
+          "label": "Locations",
+          "hint": "Reusable scene anchors"
+        },
+        "linked": {
+          "label": "Linked",
+          "hint": "Locations attached to regions"
+        },
+        "map": {
+          "label": "Map",
+          "hint": "Shown directly in project overview"
+        },
+        "ready": "Ready",
+        "pending": "Pending"
+      },
+      "recommended": {
+        "title": "Recommended starting order",
+        "lead": "Let AI draft the worldview first, then add map, region, and location details",
+        "description": "This makes character costumes, scene tone, location naming, regional color palettes, and music style align more easily, and helps later plot continuation and storyboard generation stay consistent.",
+        "step1": {
+          "title": "Draft the core setting first",
+          "description": "Clarify the era, core conflict, and overall style first so later regions and locations align more easily."
+        },
+        "step2": {
+          "title": "Then add regions and the map",
+          "description": "Stabilize the geographic layer and visual base first so naming, color, and music direction stay more unified."
+        },
+        "step3": {
+          "title": "Finish with location details",
+          "description": "This keeps character activity scenes, shot anchors, and later story expansion steadier and less likely to drift."
+        }
+      }
+    },
+    "preview": {
+      "injectionTitle": "Prompt injection preview",
+      "injectionDescription": "This structured worldview constraint block is injected into later story continuation, full-draft rewriting, excerpt rewriting, and AI generation flows related to characters, scenes, and shots.",
+      "copyAction": "Copy preview",
+      "continuityTitle": "Worldview continuity preview",
+      "continuityEmpty": "The current worldview information is not yet enough to form extra prompt constraints."
+    },
+    "regionSection": {
+      "title": "Region library",
+      "description": "Regions define broader climate, terrain, culture, architecture, and music style, serving as shared parent anchors for multiple locations.",
+      "aiBusyAction": "AI busy",
+      "aiAddAction": "AI add region",
+      "blankAddAction": "Add blank region",
+      "emptyTitle": "No world regions yet",
+      "emptyDescription": "It is usually best to let AI create a few clearly differentiated regions first, then attach locations, maps, and musical cues layer by layer for steadier plot and storyboard output later.",
+      "linkedLocations": "{{count}} linked locations",
+      "musicReady": "Regional music cues ready",
+      "musicPending": "Music style pending",
+      "generatingAction": "AI generating",
+      "generateAction": "AI complete / rewrite"
+    },
+    "selects": {
+      "unassignedRegion": "Unassigned region"
+    },
+    "settings": {
+      "factionSection": {
+        "title": "Faction layer",
+        "addAction": "Add faction",
+        "emptyTitle": "No faction anchors yet",
+        "emptyDescription": "Factions greatly improve the stability of plot progression, alignment choices, and character conflict."
+      },
+      "ruleSection": {
+        "title": "Rule layer",
+        "description": "Rules and taboos define the world's boundaries and act as the core safeguard for later continuation, rewriting, and storyboard stability.",
+        "addAction": "Add rule",
+        "emptyTitle": "No world rules yet",
+        "emptyDescription": "Add at least a few world rules, taboos, or cost mechanics so later AI output is less likely to drift."
+      },
+      "coreWorldview": {
+        "title": "Core worldview",
+        "retainedCoreHint": "Only the most commonly used core fields for comic-style projects are shown by default. Additional fields for longer-form novel-style worldbuilding are grouped below under \"Long-form additions (optional)\"."
+      },
+      "longForm": {
+        "title": "Long-form additions (optional)",
+        "debugDisclosureDescription": "Expand this only when you need to inspect source context, injected prompts, or generation behavior.",
+        "effectSection": {
+          "title": "How these settings take effect",
+          "description": "In the current version, the worldview is already wired into multiple key flows instead of being just a display page."
+        },
+        "sourceSummary": {
+          "title": "AI source summary",
+          "description": "When you click \"Generate worldview from story\" or trigger partial AI completion, the system reads this story and project context first."
+        }
+      },
+      "historySection": {
+        "title": "Historical events",
+        "description": "Historical events provide prior context for regional structure, faction relationships, and character motives.",
+        "addAction": "Add event",
+        "emptyTitle": "No historical events yet",
+        "relatedFactionsLabel": "Related factions",
+        "relatedRegionsLabel": "Related regions"
+      },
+      "characterAnchorSection": {
+        "title": "Character-world anchors",
+        "description": "This records how characters are tied to the world so later continuation and storyboard generation can keep motives and regional relationships consistent.",
+        "addAction": "Add character anchor",
+        "emptyTitle": "No character-world anchors yet",
+        "emptyDescription": "Giving a key character a place that truly belongs to this world makes later story choices more stable.",
+        "factionLabel": "Affiliated faction"
+      }
+    },
+    "storySource": {
+      "projectInfo": "Project info",
+      "projectTitle": "Project title: {{value}}",
+      "projectDescription": "Project summary: {{value}}",
+      "episode": "Episode {{number}}",
+      "block": {
+        "title": "Title: {{value}}",
+        "logline": "Logline: {{value}}",
+        "paragraphs": "Story breakdown:\n{{value}}"
+      },
+      "emptyEpisodes": "There is no story content available yet for worldview generation.",
+      "samplePreviewTitle": "Story sample preview",
+      "samplePreviewEmpty": "Add a project brief or at least one episode first so AI can extract world structure more reliably.",
+      "stats": {
+        "episodeCount": {
+          "label": "Story source",
+          "hint": "Number of sampled episodes"
+        },
+        "characterCount": {
+          "label": "Characters",
+          "hint": "Total context size used in this run"
+        },
+        "mapPrompt": {
+          "label": "Map prompt",
+          "hint": "Reused directly for map image generation"
+        }
+      }
+    },
+    "workflow": {
+      "parser": {
+        "title": "Story parsing",
+        "description": "When identifying scenes, reuse existing region and location names first to reduce repeated renaming across episodes."
+      },
+      "rewriting": {
+        "title": "Story continuation and rewriting",
+        "description": "Worldview constraints are injected into script continuation, full-draft rewriting, and excerpt rewriting so the story keeps unfolding under the same rules."
+      },
+      "characterScene": {
+        "title": "Character and scene generation",
+        "description": "Era, technology, culture, visual identity, and regional music all feed into character and scene prompts to reduce style drift."
+      },
+      "shotContinuity": {
+        "title": "Shot continuity",
+        "description": "Shot and keyframe generation carry regional anchors, atmosphere, and sound cues to reduce jumps in architecture, color tone, and prop style."
+      }
+    }
+  },
+  "未命名势力": "Untitled faction",
+  "根据地待补充": "Base pending",
+  "删除": "Delete",
+  "作用范围待补充": "Scope pending",
+  "世界观母设定": "Core worldview",
+  "默认只保留漫剧最常用的核心字段。更偏长线小说式世界观的补充内容，已经收进下方“长线补充（可选）”。": "Only the most commonly used core fields for comic-style projects are shown by default. Additional fields for longer-form novel-style worldbuilding are grouped below under \"Long-form additions (optional)\".",
+  "长线补充（可选）": "Long-form additions (optional)",
+  "AI 工作流与调试（可选）": "AI workflow and debugging (optional)",
+  "只有在你要检查来源上下文、注入提示词或排查生成效果时再展开。": "Expand this only when you need to inspect source context, injected prompts, or generation behavior.",
+  "这套设定如何生效": "How this setting takes effect",
+  "当前版本已经把世界观打进多个关键链路，不再只是一个展示页。": "The current version wires the worldview into multiple key flows. It is no longer just a display page.",
+  "AI 来源摘要": "AI source summary",
+  "点击“根据剧情生成世界观”或局部 AI 补全时，系统会优先读取这些剧情与项目上下文。": "When you click \"Generate worldview from story\" or run partial AI completion, the system reads this story and project context first.",
+  "剧情来源": "Story sources",
+  "已采样的剧集数量": "Sampled episode count",
+  "字符量": "Character count",
+  "本轮生成用到的上下文总量": "Total context used in this run",
+  "地图提示词": "Map prompt",
+  "地图图像生成会直接复用": "Used directly for map image generation",
+  "还没有可用于生成世界观的剧情内容。": "There is no story content available yet for worldview generation.",
+  "剧情采样预览": "Story sample preview",
+  "先补充项目简介或至少一集剧情，AI 才能更稳定地提炼世界结构。": "Add a project brief or at least one episode first so AI can extract world structure more reliably.",
+  "提示词注入预览": "Prompt injection preview",
+  "这段结构化世界观约束会注入后续剧情续写、整稿改写、选段改写，以及角色、场景、镜头相关的 AI 生成流程。": "These structured worldview constraints are injected into later story continuation, full-draft rewriting, excerpt rewriting, and AI generation flows for characters, scenes, and shots.",
+  "复制预览": "Copy preview",
+  "世界观连续性预览": "Worldview continuity preview",
+  "当前世界观信息还不足以形成额外的提示词约束。": "Current worldview information is not yet enough to form additional prompt constraints.",
+  "历史事件": "Historical events",
+  "历史事件负责给地区格局、势力关系和角色动机提供前史。": "Historical events provide prior context for regional patterns, faction relationships, and character motivations.",
+  "新增事件": "Add event",
+  "还没有历史事件": "No historical events yet",
+  "补 1-2 个关键历史事件，就能让世界观从“设定表”更接近“正在运转的世界”。": "Add one or two key historical events to make the worldview feel more like a living world than a static spec sheet.",
+  "时期待补充": "Era pending",
+  "关联势力": "Linked factions",
+  "关联区域": "Linked regions",
+  "角色-世界锚点": "Character-world anchors",
+  "这里记录角色与世界的绑定关系，后续续写和分镜会更容易保持人物动机与地域关系一致。": "This records how characters are tied to the world, making later writing and storyboards more consistent with motivation and region context.",
+  "新增角色锚点": "Add character anchor",
+  "还没有角色世界锚点": "No character-world anchors yet",
+  "给关键角色补一个“属于这个世界”的位置，会让后续剧情选择更稳。": "Giving a key character a clear place in this world helps later story decisions stay grounded.",
+  "世界角色待补充": "World role pending",
+  "所属势力": "Faction",
+  "归属区域": "Home region",
+  "归属地点": "Home location",
+  "所属区域": "Region",
+  "未绑定势力": "Unassigned faction",
+  "世界地图": "World map",
+  "地图既可以手动上传，也可以先让 AI 根据剧情整理提示词与图例，再生成概念地图图像。": "You can upload a map manually, or let AI prepare the prompt and legend from the story before generating a concept map image.",
+  "AI 整理中": "AI preparing",
+  "AI 整理地图提示词": "AI prepare map prompt",
+  "AI 出图中": "AI rendering",
+  "AI 生成地图": "AI generate map",
+  "上传地图": "Upload map",
+  "还没有地图图像": "No map image yet",
+  "你可以先上传参考地图，也可以让 AI 先整理地图提示词，再直接生成一张世界地图概念图。": "You can upload a reference map first, or let AI prepare the map prompt and then generate a world map concept image directly.",
+  "描述地图视角、制图风格、标注方式、关键地形、航线、图例和区域区分方式。": "Describe the map perspective, cartographic style, labeling, key terrain, routes, legend, and how regions are distinguished.",
+  "图例与说明": "Legend and notes",
+  "记录比例尺、危险区域、特殊符号、航线说明或地图使用规则。": "Record scale, dangerous areas, special symbols, route notes, or rules for using the map.",
+  "按当前设定整理提示词": "Prepare prompt from current settings",
+  "清除地图": "Clear map",
+  "区域库": "Region library",
+  "区域定义的是更大尺度的气候、地貌、文化、建筑和音乐风格，是多个地点共享的母层锚点。": "Regions define large-scale climate, terrain, culture, architecture, and music style. They are the parent anchors shared by multiple locations.",
+  "AI 处理中": "AI working",
+  "AI 新增区域": "AI add region",
+  "新增空白区域": "Add empty region",
+  "还没有世界区域": "No world regions yet",
+  "建议先让 AI 生成几块气质明显不同的区域，再把地点、地图和音乐线索逐层挂进去，这会让后续剧情和分镜更稳。": "Let AI generate a few clearly different regions first, then layer locations, map details, and music cues onto them. This makes later story and storyboard work more stable.",
+  "已关联 {{count}} 个地点": "{{count}} linked locations",
+  "已有区域音乐线索": "Regional music cue added",
+  "音乐风格待补齐": "Music style pending",
+  "AI 生成中": "AI generating",
+  "AI 补全/重写": "AI complete / rewrite",
+  "地点库": "Location library",
+  "地点是可复用的场景锚点，后续剧情、场景和镜头生成会尽量复用这些名称、气质和音乐线索。": "Locations are reusable scene anchors. Later story, scene, and shot generation will try to reuse these names, tones, and music cues.",
+  "AI 新增地点": "AI add location",
+  "新增空白地点": "Add empty location",
+  "还没有世界地点": "No world locations yet",
+  "关键港口、遗迹、黑市、主城、战区或秘密基地都适合先沉淀为地点库，后续剧情命名和镜头复用会更稳定。": "Key ports, ruins, black markets, capitals, war zones, and secret bases are good candidates for the location library first. This makes later naming and shot reuse more stable.",
+  "未命名地点": "Untitled location",
+  "所属区域：{{name}}": "Region: {{name}}",
+  "未绑定地点": "Unassigned location",
+  "未绑定区域": "Unassigned region",
+  "已有音乐提示": "Music cue added",
+  "音乐提示待补齐": "Music cue pending",
+  "例如：赤潮中转港": "Example: Crimson Tide Transfer Port",
+  "例如：港口 / 遗迹 / 工业城": "Example: port / ruins / industrial city",
+  "规则层": "Rule layer",
+  "规则和禁忌决定世界边界，是后续续写、改写和分镜稳定性的核心保险。": "Rules and taboos define the world's boundaries and are a core safeguard for stable continuation, rewriting, and storyboards.",
+  "新增规则": "Add rule",
+  "还没有世界规则": "No world rules yet",
+  "至少补几条世界规则、禁忌或代价逻辑，AI 后续就更不容易乱改设定。": "Add at least a few world rules, taboos, or cost logics so AI is less likely to drift from the setting later.",
+  "还没有势力锚点": "No faction anchors yet",
+  "势力是剧情冲突、联盟、交易和角色站位的核心锚点。建议至少补 2-4 个。": "Factions are the core anchors for conflict, alliances, trade, and character alignment. Adding at least 2 to 4 is recommended.",
+  "新增势力": "Add faction",
+  "势力能显著增强剧情推进、站队选择和角色冲突的稳定性。": "Factions significantly improve the stability of plot progression, side-taking choices, and character conflict.",
+  "世界观名称": "Worldview name",
+  "例如：雾海联邦与深海遗迹并存的工业漫剧世界": "Example: an industrial comic world where the Mist-Sea Federation coexists with deep-sea ruins",
+  "时代背景": "Era background",
+  "例如：蒸汽工业末期，电力刚被少数人掌握": "Example: late steam-industrial era, with electricity just beginning to be controlled by a few people",
+  "宏观气候": "Macro climate",
+  "例如：近海潮湿闷热，外海极寒高压": "Example: humid and muggy nearshore climate, with freezing high-pressure conditions offshore",
+  "技术水平": "Technology level",
+  "例如：蒸汽机械与原始电力并存，尚未普及现代电子": "Example: steam machinery and primitive electricity coexist; modern electronics are not yet widespread",
+  "文化基调": "Cultural tone",
+  "例如：殖民扩张、未知崇拜、科学与迷信并行": "Example: colonial expansion, worship of the unknown, science and superstition existing side by side",
+  "核心冲突": "Core conflict",
+  "例如：帝国资源争夺与深海未知力量的对撞": "Example: the clash between imperial resource competition and unknown deep-sea forces",
+  "世界观描述": "Worldview description",
+  "写清楚这个世界为什么独特，它和现实有哪些偏差，角色会在这里遭遇什么。": "Explain why this world is unique, how it diverges from reality, and what characters will encounter here.",
+  "一致性规则": "Consistency rules",
+  "例如：服装材质不可出现现代尼龙；命名沿用既有地图体系；深海设备统一走黄铜与蒸汽风格。": "Example: clothing materials must not use modern nylon; naming should follow the established map system; deep-sea equipment should consistently use brass and steam aesthetics.",
+  "视觉识别": "Visual identity",
+  "例如：旧铜、潮盐、深墨蓝、铆钉结构、雾灯、湿木甲板": "Example: aged copper, sea salt, deep ink blue, riveted structures, fog lamps, damp wooden decks",
+  "整体音乐方向": "Overall music direction",
+  "例如：低频铜管与潮汐打击乐，强调探索感、机械压迫感和未知回响": "Example: low brass and tidal percussion emphasizing exploration, mechanical pressure, and unknown resonance",
+  "区域名称": "Region name",
+  "例如：北境冻海带 / 赤潮群岛 / 旧港核心区": "Example: Northern Frozen Sea Belt / Crimson Tide Archipelago / Old Port Core District",
+  "气候与水文": "Climate and hydrology",
+  "例如：终年冷雾、高盐强风、潮汐变化剧烈": "Example: year-round cold fog, salty strong winds, dramatic tidal shifts",
+  "地貌": "Terrain",
+  "例如：群岛海沟、断崖海岸、沉船浅滩": "Example: archipelago trenches, cliff coasts, shipwreck shoals",
+  "建筑风格": "Architectural style",
+  "例如：铆钉钢架、浮动码头、石砌灯塔群": "Example: riveted steel frames, floating docks, stone lighthouse clusters",
+  "区域定位": "Region summary",
+  "概括资源、势力、危险性和剧情用途，方便后续快速复用。": "Summarize resources, factions, risks, and story usage so this region can be reused quickly later.",
+  "文化与势力": "Culture and factions",
+  "例如：海商同盟、旧贵族据点、矿工公社": "Example: maritime trade alliance, old noble stronghold, miners' commune",
+  "视觉风格": "Visual style",
+  "例如：潮湿工业、灰蓝石墙、橙黄雾灯": "Example: damp industry, gray-blue stone walls, orange-yellow fog lamps",
+  "配色建议": "Color palette suggestion",
+  "例如：海雾灰、铜绿、旧金色": "Example: sea-fog gray, verdigris, aged gold",
+  "区域音乐风格": "Regional music style",
+  "例如：低频铜管 + 海潮鼓点 / 冷弦乐 + 金属敲击": "Example: low brass + sea-tide drums / cold strings + metallic percussion",
+  "环境声音": "Ambient sound",
+  "例如：蒸汽泄压、金属拉索、海鸟与远雷": "Example: steam pressure release, metal cables, seabirds, and distant thunder",
+  "地标": "Landmarks",
+  "例如：黑灯塔、沉船船厂、火山观测站": "Example: Black Lighthouse, Shipwreck Yard, Volcano Observatory",
+  "地点名称": "Location name",
+  "例如：赤潮中转港 / 雾灯瞭望台 / 沉船黑市": "Example: Crimson Tide Transfer Port / Foglamp Watchtower / Shipwreck Black Market",
+  "地点类型": "Location type",
+  "例如：港口 / 废墟 / 工业城 / 军事前哨": "Example: port / ruins / industrial city / military outpost",
+  "地点描述": "Location description",
+  "说明这个地点的地理身份、历史背景和常见活动，让后续场景调用更稳定。": "Describe this location's geographic identity, historical context, and common activities so later scene reuse stays stable.",
+  "视觉锚点": "Visual anchor",
+  "例如：铁轨吊桥、雾灯塔、半沉船坞、潮水反射的铜牌": "Example: rail suspension bridge, fog lighthouse, half-sunken dock, tide-reflecting bronze sign",
+  "叙事功能": "Narrative function",
+  "例如：角色集结地 / 交易转运站 / 决战入口": "Example: character gathering point / trading transfer hub / final-battle entrance",
+  "推荐时间与光线": "Recommended time and lighting",
+  "例如：黎明薄雾、黄昏逆光、深夜冷光": "Example: dawn mist, sunset backlight, midnight cold light",
+  "情绪氛围": "Mood and atmosphere",
+  "例如：神秘、压迫、潮湿、繁忙、腐朽": "Example: mysterious, oppressive, damp, busy, decayed",
+  "音乐提示": "Music cue",
+  "例如：低频鼓点与金属摩擦声，节奏缓慢但持续逼近": "Example: low drumbeats and metal friction, with a slow but steadily closing rhythm",
+  "势力名称": "Faction name",
+  "例如：雾港商会 / 深海教团 / 北境守备军": "Example: Mist Harbor Chamber of Commerce / Deep Sea Cult / Northern Guard",
+  "势力根据地": "Faction base",
+  "例如：旧港核心区与黑潮转运港": "Example: Old Port Core District and Black Tide Transfer Port",
+  "势力定位": "Faction summary",
+  "一句话说明它是谁、控制什么、为什么重要。": "Explain in one sentence who it is, what it controls, and why it matters.",
+  "核心目标": "Core goals",
+  "例如：垄断能源航线 / 唤醒海底遗迹": "Example: monopolize energy routes / awaken undersea ruins",
+  "价值观/意识形态": "Values / ideology",
+  "例如：秩序优先 / 贸易至上 / 神秘崇拜": "Example: order first / trade above all / mystical devotion",
+  "对外关系": "External relationships",
+  "例如：与守备军互相制衡，与教团长期敌对": "Example: balances against the guard, remains in long-term hostility with the cult",
+  "例如：旧铜徽章、深蓝制服、盐蚀皮革": "Example: aged copper badges, deep blue uniforms, salt-corroded leather",
+  "音乐动机": "Musical motif",
+  "例如：低频铜管与沉重鼓点": "Example: low brass and heavy drums",
+  "规则名称": "Rule name",
+  "例如：深海回声不可直视": "Example: deep-sea echoes must not be looked at directly",
+  "作用范围": "Scope",
+  "例如：全世界 / 深海遗迹 / 祭祀仪式": "Example: whole world / deep-sea ruins / ritual ceremonies",
+  "规则描述": "Rule description",
+  "说明这条规则是什么、为什么存在。": "Explain what this rule is and why it exists.",
+  "剧情影响": "Story impact",
+  "违反后会发生什么，会如何限制人物行动。": "Explain what happens when it is broken and how it limits character actions.",
+  "例外条件": "Exceptions",
+  "例如：只有携带盐铜护符者可短暂豁免": "Example: only those carrying a salt-bronze talisman can gain a brief exemption",
+  "事件名称": "Event name",
+  "例如：第一次雾海断航": "Example: the first shutdown of the Mist Sea route",
+  "发生时期": "Time period",
+  "例如：三年前 / 帝历 214 年": "Example: three years ago / Imperial Year 214",
+  "事件概述": "Event overview",
+  "说明发生了什么。": "Explain what happened.",
+  "后果": "Consequences",
+  "说明它对势力格局、区域秩序、人物命运的影响。": "Explain its impact on faction balance, regional order, and character fate.",
+  "角色名": "Character name",
+  "例如：沈砚": "Example: Shen Yan",
+  "世界角色": "World role",
+  "例如：走私航线上的中介者": "Example: an intermediary on smuggling routes",
+  "世界动机": "World motivation",
+  "例如：寻找失踪的潮汐工程师": "Example: searching for a missing tidal engineer",
+  "禁忌/底线": "Taboos / bottom lines",
+  "例如：绝不进入无灯海域": "Example: never enter unlit waters",
+  "标志性母题": "Signature motif",
+  "例如：旧铜罗盘、潮盐气味、黑色雨披": "Example: aged copper compass, salt-air scent, black rain cape",
+  "世界观生成失败：当前模型返回的不是合法 JSON。请优先切换到更稳定的聊天模型后重试。": "Worldview generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+  "世界观生成失败：模型没有返回可用的世界观结构。请重试，或切换到更稳定的聊天模型。": "Worldview generation failed: the model did not return a usable worldview structure. Try again, or switch to a more stable chat model.",
+  "世界观种子生成失败：当前模型返回的不是合法 JSON。请切换到更稳定的聊天模型后重试。": "Worldview seed generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+  "世界观种子生成失败：模型没有返回可用的骨架设定、区域、势力或规则。": "Worldview seed generation failed: the model did not return usable core setting, regions, factions, or rules.",
+  "势力补全失败：当前模型返回的不是合法 JSON。请稍后重试。": "Faction completion failed: the current model did not return valid JSON. Please try again later.",
+  "势力补全失败：模型没有返回可用的势力结构。": "Faction completion failed: the model did not return a usable faction structure.",
+  "规则补全失败：当前模型返回的不是合法 JSON。请稍后重试。": "Rule completion failed: the current model did not return valid JSON. Please try again later.",
+  "规则补全失败：模型没有返回可用的规则结构。": "Rule completion failed: the model did not return a usable rule structure.",
+  "地点种子生成失败：当前模型返回的不是合法 JSON。请稍后重试。": "Location seed generation failed: the current model did not return valid JSON. Please try again later.",
+  "地点种子生成失败：模型没有返回可用的地点结构。": "Location seed generation failed: the model did not return a usable location structure.",
+  "历史事件生成失败：当前模型返回的不是合法 JSON。请稍后重试。": "Historical event generation failed: the current model did not return valid JSON. Please try again later.",
+  "历史事件生成失败：模型没有返回可用的历史事件结构。": "Historical event generation failed: the model did not return a usable historical-event structure.",
+  "角色锚点生成失败：当前模型返回的不是合法 JSON。请稍后重试。": "Character anchor generation failed: the current model did not return valid JSON. Please try again later.",
+  "角色锚点生成失败：模型没有返回可用的角色锚点结构。": "Character anchor generation failed: the model did not return a usable character-anchor structure.",
+  "地图提示词生成失败：当前模型返回的不是合法 JSON。请切换到更稳定的聊天模型后重试。": "Map prompt generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+  "地图提示词生成失败：模型没有返回可用的地图提示词结构。请重试。": "Map prompt generation failed: the model did not return a usable map-prompt structure. Please try again.",
+  "区域生成失败：当前模型返回的不是合法 JSON。请切换到更稳定的聊天模型后重试。": "Region generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+  "区域生成失败：模型没有返回可用的区域结构。请重试。": "Region generation failed: the model did not return a usable region structure. Please try again.",
+  "地点生成失败：当前模型返回的不是合法 JSON。请切换到更稳定的聊天模型后重试。": "Location generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+  "地点生成失败：模型没有返回可用的地点结构。请重试。": "Location generation failed: the model did not return a usable location structure. Please try again.",
+  "serviceErrors": {
+    "worldviewDraft": {
+      "invalidJson": "Worldview generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+      "unusable": "Worldview generation failed: the model did not return a usable worldview structure. Try again, or switch to a more stable chat model."
+    },
+    "worldviewSeed": {
+      "invalidJson": "Worldview seed generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+      "unusable": "Worldview seed generation failed: the model did not return usable core setting, regions, factions, or rules."
+    },
+    "factionBatch": {
+      "invalidJson": "Faction completion failed: the current model did not return valid JSON. Please try again later.",
+      "unusable": "Faction completion failed: the model did not return a usable faction structure."
+    },
+    "ruleBatch": {
+      "invalidJson": "Rule completion failed: the current model did not return valid JSON. Please try again later.",
+      "unusable": "Rule completion failed: the model did not return a usable rule structure."
+    },
+    "locationSeed": {
+      "invalidJson": "Location seed generation failed: the current model did not return valid JSON. Please try again later.",
+      "unusable": "Location seed generation failed: the model did not return a usable location structure."
+    },
+    "historicalEventBatch": {
+      "invalidJson": "Historical event generation failed: the current model did not return valid JSON. Please try again later.",
+      "unusable": "Historical event generation failed: the model did not return a usable historical-event structure."
+    },
+    "characterAnchorBatch": {
+      "invalidJson": "Character anchor generation failed: the current model did not return valid JSON. Please try again later.",
+      "unusable": "Character anchor generation failed: the model did not return a usable character-anchor structure."
+    },
+    "worldMapDraft": {
+      "invalidJson": "Map prompt generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+      "unusable": "Map prompt generation failed: the model did not return a usable map-prompt structure. Please try again."
+    },
+    "regionDraft": {
+      "invalidJson": "Region generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+      "unusable": "Region generation failed: the model did not return a usable region structure. Please try again."
+    },
+    "locationDraft": {
+      "invalidJson": "Location generation failed: the current model did not return valid JSON. Switch to a more stable chat model and try again.",
+      "unusable": "Location generation failed: the model did not return a usable location structure. Please try again."
+    }
+  }
+}

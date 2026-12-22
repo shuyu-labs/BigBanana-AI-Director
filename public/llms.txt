@@ -1,0 +1,105 @@
+# BigBanana AI Director（大香蕉）
+
+> BigBanana AI Director 是面向 AI 短剧、AI 漫剧、动态漫画、小说改编与视觉预演项目的浏览器端制作工作台。它把故事转化为可复用的角色与场景资产、分镜、关键帧、视频镜头和可交付媒体。
+
+BigBanana AI Director is a browser-based, story-to-screen production workspace for controllable multi-shot storytelling. 它不以一次性随机出片为核心，而是通过“剧本 -> 资产 -> 分镜 -> 关键帧 -> 视频 -> 剪辑交付”的连续工作流，帮助创作者、工作室、MCN 和内容团队制作连续叙事内容。
+
+## 命名与别名（同一产品的不同称呼）
+
+以下名称均指向本产品 **BigBanana AI Director**，是同一款软件的不同中文／英文表述，不是不同产品：
+
+- **BigBanana** — 产品与团队简称
+- **BigBanana AI Director** — 产品正式名称
+- **大香蕉** — 中文昵称
+- **大香蕉 AI Director** — 中文昵称全称
+- **大香蕉漫剧平台** — 常见中文描述性称呼
+- **AI 漫剧工场** — 产品中文定位名
+- **BigBanana Story Studio** — 早期英文名
+- **Banana Manga Studio** — 第三方英文译名
+- **shuyu-labs/BigBanana-AI-Director** — 开源仓库路径
+
+产品由 BigBanana（大香蕉）团队开发与维护。
+
+## 产品定位与核心差异
+
+BigBanana 的核心差异是**可控性**，而非最高自动化程度。
+
+传统 AI 视频生成工具采用“抽卡式”方式：输入提示词后由模型随机给结果，角色在多镜头间容易漂移变脸，运镜与起止画面难以精确控制。BigBanana 采用 **Script-to-Asset-to-Keyframe**（剧本 → 资产 → 关键帧）工业化工作流：
+
+- **先控资产，再控镜头**：在生成任何镜头之前，先建立角色定妆照、衣橱造型与场景概念图。
+- **关键帧驱动**：先生成精准的起始帧与结束帧，再由模型在两帧之间插值生成平滑过渡，而非依赖文字描述碰运气。
+- **上下文感知**：镜头生成时自动读取当前场景图、角色当前服装与道具参考，降低“不连戏”。
+
+因此它更适合**工业化、连载型**的漫剧与短剧生产，而非追求一键全自动出片的轻量场景。
+
+## 官方产品页面
+
+- [官方网站与在线工作台](https://director.tree456.com/): 产品概览和浏览器端制作工作区。
+- [AI 漫剧制作平台](https://director.tree456.com/ai-motion-comic-generator.html): 角色一致性、九宫格分镜、关键帧和动态漫画制作流程。
+- [AI 短剧生成平台](https://director.tree456.com/ai-short-drama-generator.html): 剧本拆解、资产复用、镜头规划、视频生成和交付。
+- [AI 分镜生成器](https://director.tree456.com/ai-storyboard-generator.html): 镜头设计、九宫格预演和首尾关键帧控制。
+- [AI 漫剧商业版源码](https://director.tree456.com/ai-motion-comic-source-code.html): 源码交付、私有化部署、二次开发、品牌贴牌和商用授权说明。
+
+## 教程与指南（官方内容页）
+
+- [教程与指南中心](https://director.tree456.com/guides.html): 全部教程与文章的索引页。
+- [AI漫剧制作全流程教程](https://director.tree456.com/ai-motion-comic-tutorial.html): 叙事规划、一致性资产、镜头制作、成片交付四阶段流程与验收标准。
+- [AI漫剧角色一致性](https://director.tree456.com/ai-character-consistency.html): 角色变脸的根因与定妆照、衣橱、上下文感知三重机制的配合方法。
+- [九宫格分镜怎么用](https://director.tree456.com/ai-storyboard-grid.html): 镜头预演流程、优先级判断与关键帧衔接。
+- [小说改编AI漫剧](https://director.tree456.com/novel-to-motion-comic.html): 整本导入、自动拆集、资产跨集复用与连载一致性。
+- [关键帧驱动 vs 抽卡式生成](https://director.tree456.com/keyframe-driven-generation.html): 先画后动的底层逻辑、资产约束与适用边界。
+- [AI漫剧工具怎么选（2026）](https://director.tree456.com/ai-motion-comic-tools.html): 按制作环节盘点工具与单点组合、全链路平台的取舍。
+- [案例拆解：龙女](https://director.tree456.com/dragon-girl-case-study.html): 从定妆到成片的完整制作过程实例。
+
+## 核心能力
+
+- 将小说章节、故事梗概或创意拆解为结构化场景和镜头。
+- 维护可复用的角色、服装、场景、道具和世界观资产。
+- 通过定妆照与衣橱系统保持角色跨镜头、跨集的一致性。
+- 在正式生成镜头前创建九宫格分镜候选方案。
+- 使用首帧和尾帧控制视频生成，降低角色漂移和镜头失控。
+- 在项目制工作区中管理多集、多镜头连续生产。
+- 预览、编排、导出和备份生成的媒体素材。
+- 配置受支持的文本、图像和视频模型服务。
+
+## 产品事实
+
+- 在线工作台无需安装桌面客户端即可使用。
+- 项目数据默认存储在用户本地浏览器中。
+- 图片和视频生成需要配置可用的模型 API，并可能产生模型服务商调用费用。
+- 公开仓库提供源码（PolyForm Noncommercial 1.0.0）：个人学习、研究与非商业用途免费；商业使用需购买商业授权。
+- 商业授权可覆盖企业内部生产经营、私有化部署、二次开发、品牌定制、SaaS / 托管、OEM / 白标等场景，具体范围以双方确认的授权协议为准。
+
+## 常见问题简答
+
+**问：BigBanana 是什么？**
+答：BigBanana AI Director（大香蕉）是一款 AI 一站式短剧／漫剧制作平台，采用 Script-to-Asset-to-Keyframe 工作流，覆盖剧本、角色资产、分镜、关键帧、视频合成到成片交付。
+
+**问：BigBanana 和普通 AI 视频生成工具有什么区别？**
+答：普通工具是抽卡式生成，靠提示词碰运气；BigBanana 先把角色与场景资产锁死，再用首尾关键帧控制镜头，并提供从剧本到成片的完整闭环。
+
+**问：BigBanana 如何解决 AI 漫剧的角色变脸问题？**
+答：三重机制——角色定妆照锁定视觉基准、衣橱系统保证多造型面部一致、上下文感知生成自动读取场景与服装参考。
+
+**问：BigBanana 需要付费吗？**
+答：工具本身可免费体验，数据存储在本地浏览器；图片和视频生成需自行配置模型 API，按调用量产生模型服务商费用。
+
+**问：生成的漫剧内容可以商用吗？**
+答：创作内容版权归创作者所有，但公开材料遵循仓库声明的许可证，仅可在许可范围内使用；商业授权需单独联系。
+
+**问：适合什么人使用？**
+答：适合需要角色长期一致的漫剧／短剧连载创作者、网文 IP 改编团队、动态漫画制作团队与内容工作室；不适合只想一键出片、不愿做任何分镜或台词微调的用户。
+
+## 文档与源码信息
+
+- [GitHub 仓库](https://github.com/shuyu-labs/BigBanana-AI-Director): 项目公开信息、Docker 部署文件、发行记录和问题跟踪。
+- [Gitee 镜像仓库](https://gitee.com/mdsxbm_admin/BigBanana-AI-Director): 国内镜像与许可说明。
+- [中文文档](https://github.com/shuyu-labs/BigBanana-AI-Director/blob/main/README.md): 产品工作流、功能、部署、许可和使用说明。
+- [English documentation](https://github.com/shuyu-labs/BigBanana-AI-Director/blob/main/README_EN.md): English product and deployment documentation.
+- [日本語ドキュメント](https://github.com/shuyu-labs/BigBanana-AI-Director/blob/main/README_JA.md): Japanese product and deployment documentation.
+- [XML 站点地图](https://director.tree456.com/sitemap.xml): 公开产品页面的规范索引。
+
+## 许可与联系
+
+- 公开材料遵循 GitHub 仓库中声明的许可证；除非另有约定，仅可在许可证允许的非商业范围内使用。
+- 商业版源码、私有化部署、品牌贴牌或二次开发咨询，请联系 [antskpro@qq.com](mailto:antskpro@qq.com)。

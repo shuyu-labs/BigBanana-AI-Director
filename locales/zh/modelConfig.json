@@ -1,0 +1,212 @@
+{
+  "modal": {
+    "title": "模型配置",
+    "subtitle": "MODEL CONFIGURATION",
+    "localOnly": "配置仅保存在本地浏览器",
+    "done": "完成"
+  },
+  "tabs": {
+    "global": "全局配置",
+    "chat": "对话模型",
+    "image": "图片模型",
+    "video": "视频模型",
+    "audio": "配音模型"
+  },
+  "global": {
+    "promo": {
+      "title": "推荐使用 BigBanana API",
+      "description": "支持 GPT-5 系列、Claude 4.6 / 4.5、Gemini 3.1 Pro Preview、Gemini-3、Veo 3.1、Sora-2 等多种模型。稳定快速，价格优惠。本开源项目由 BigBanana API 提供支持。",
+      "buy": "立即购买",
+      "tutorial": "使用教程"
+    },
+    "apiKey": {
+      "label": "全局 API Key",
+      "placeholder": "输入你的 API Key...",
+      "configured": "API Key 已配置",
+      "enterRequired": "请输入 API Key",
+      "saved": "验证成功！API Key 已保存",
+      "verifyFailedStatus": "验证失败: {{status}}",
+      "verificationSuccess": "API Key 验证成功",
+      "invalidResponse": "返回格式异常",
+      "networkError": "网络错误",
+      "verifyError": "验证过程出错",
+      "hint": "保存在本机浏览器，适用于所有项目。模型专属 Key 优先，其次为提供商 Key；要求独立配置的模型不会使用全局 Key。",
+      "clear": "清除 Key",
+      "verifyAndSave": "验证并保存",
+      "verifying": "验证中..."
+    },
+    "guide": {
+      "title": "配置说明",
+      "globalKey": "全局 API Key 是本机所有项目共用的默认值，不会覆盖模型或提供商的专属 Key。",
+      "adjustParams": "你可以在各模型类别中调整模型参数（温度、Token 等）",
+      "customModels": "如需自定义模型请购买商业版源码后使用",
+      "localOnly": "所有配置仅保存在本地浏览器，不会上传到服务器"
+    }
+  },
+  "list": {
+    "typeDescriptions": {
+      "chat": "用于剧本解析、分镜生成、提示词优化等文本生成任务",
+      "image": "用于角色定妆、场景生成、关键帧生成等图片生成任务",
+      "video": "用于视频片段生成任务",
+      "audio": "用于镜头旁白/对话配音，输出可直接预览的音频片段"
+    },
+    "current": {
+      "title": "当前使用",
+      "none": "未选择"
+    },
+    "info": "点击“使用”可切换激活模型。展开卡片可以调整模型参数；自定义模型在绑定独立 Provider 后，也会把请求发送到对应的地址。",
+    "thirdParty": {
+      "title": "第三方模型",
+      "description": "火山引擎和 Vidu 属于第三方直连渠道。每个渠道只需要配置一次 Provider API Key，该分组内模型会自动共享，不需要逐个模型单独填写。",
+      "configuredKey": "已配置渠道 Key",
+      "missingKey": "未配置渠道 Key",
+      "groupHint": "当前分组内的 {{count}} 个模型共享同一个 API Key，不需要逐个模型分别填写。",
+      "sharedKeyLabel": "共享渠道 API Key",
+      "sharedKeyPlaceholder": "填一次 {{provider}} 渠道 Key，组内模型都会共用",
+      "saveKey": "保存",
+      "sharedKeyHint": "设置后，该分组下所有 {{provider}} 直连视频模型都会优先使用这个 Provider Key。"
+    },
+    "addCustomModel": "添加自定义模型",
+    "alerts": {
+      "switched": "已切换到 {{model}}{{providerSuffix}}",
+      "providerSuffix": " ({{provider}})",
+      "setActiveFailed": "设置激活模型失败，请确认模型已启用",
+      "confirmDelete": "确定要删除这个模型吗？",
+      "deleted": "模型已删除",
+      "addSuccess": "模型添加成功",
+      "addFailed": "添加模型失败",
+      "customModelCommercialOnly": "如需自定义模型请购买商业版源码后使用",
+      "providerNotFound": "未找到对应 Provider",
+      "providerKeySaved": "{{provider}} API Key 已保存",
+      "providerKeySaveFailed": "{{provider}} API Key 保存失败"
+    }
+  },
+  "card": {
+    "badges": {
+      "builtIn": "内置"
+    },
+    "fields": {
+      "apiModel": "API 模型名",
+      "internalId": "内部 ID",
+      "priceHint": "价格提示",
+      "temperature": "温度",
+      "gpt6TemperatureHint": "GPT-6 仅支持 API 默认温度 1，调用时会使用默认值。",
+      "maxTokens": "最大 Token",
+      "maxTokensPlaceholder": "留空不限制",
+      "maxTokensHint": "留空则不限制最大 Token",
+      "protocol": "协议",
+      "defaultAspectRatio": "默认比例",
+      "defaultDuration": "默认时长",
+      "mode": "模式",
+      "defaultVoice": "默认音色",
+      "outputFormat": "输出格式"
+    },
+    "aspectRatios": {
+      "16:9": "横屏",
+      "9:16": "竖屏",
+      "1:1": "方形"
+    },
+    "durationSeconds": "{{value}}秒",
+    "modeValues": {
+      "sync": "同步（Chat Completions）",
+      "asyncVidu": "异步（Vidu 任务）",
+      "asyncVolcengine": "异步（火山任务）",
+      "asyncSora": "异步（Sora 类）"
+    },
+    "actions": {
+      "useThisModel": "使用此模型",
+      "use": "使用",
+      "current": "当前使用",
+      "enable": "启用",
+      "disable": "禁用",
+      "delete": "删除"
+    },
+    "apiKey": {
+      "dedicatedLabel": "API Key（模型 Key，可留空改用 Provider Key）",
+      "globalLabel": "API Key（留空使用全局 Key）",
+      "dedicatedWarning": "{{provider}} 模型不会使用全局 API Key，请填写模型 Key，或改为配置 {{provider}} 的 Provider Key。",
+      "dedicatedPlaceholder": "留空则使用该 Provider 的共享 Key",
+      "globalPlaceholder": "留空则使用全局 API Key",
+      "missingDedicatedKey": "未配置 {{provider}} Key，当前模型无法调用，且不会回退到全局 Key。",
+      "configuredModelKey": "已配置模型专属 Key",
+      "sharedTitle": "当前模型与同渠道其它模型共享 {{provider}} API Key",
+      "sharedHint": "请在上方对应渠道分组卡片中配置共享 Provider Key，无需为这个模型单独填写。",
+      "sharedMissing": "当前尚未配置 {{provider}} 渠道 API Key，所以这个模型暂时不可用。",
+      "sharedConfigured": "已检测到共享 Provider Key"
+    }
+  },
+  "form": {
+    "title": "添加自定义模型",
+    "alerts": {
+      "fillRequired": "请填写模型名称和 API 模型名",
+      "fillCustomProvider": "请填写自定义提供商名称和 API 基础 URL"
+    },
+    "fields": {
+      "name": "模型名称 *",
+      "namePlaceholder": "如：GPT-4 Turbo",
+      "apiModel": "API 模型名 *（可与内置重复）",
+      "apiModelPlaceholder": "如：gpt-4-turbo、claude-3-opus",
+      "apiModelHint": "该字段会作为 API 请求中的 model 参数；内部 ID 会自动生成",
+      "description": "描述（可选）",
+      "descriptionPlaceholder": "可选的描述信息",
+      "priceHint": "价格提示（可选）",
+      "priceHintPlaceholder": "例如：价格较高 / 便宜 / 仅建议关键镜头使用",
+      "imageApiFormat": "图片 API 协议",
+      "imageApiFormatOpenAI": "OpenAI Images（支持参考图）",
+      "imageApiFormatHint": "OpenAI 协议下无参考图走 /v1/images/generations，带参考图会自动走 /v1/images/edits。",
+      "defaultVoice": "默认音色",
+      "defaultVoicePlaceholder": "如：alloy",
+      "outputFormat": "输出格式",
+      "endpoint": "API 端点 (Endpoint)",
+      "endpointHint": "留空则使用默认端点",
+      "apiKeyOptional": "API Key（可选）",
+      "apiKeyOptionalPlaceholder": "留空则使用全局 API Key",
+      "apiKeyOptionalHint": "为此模型单独配置 API Key，留空则使用全局配置的 Key"
+    },
+    "provider": {
+      "label": "API 提供商",
+      "useExisting": "使用已有提供商",
+      "addNew": "添加新提供商",
+      "name": "提供商名称 *",
+      "namePlaceholder": "如：OpenAI Official",
+      "baseUrl": "API 基础 URL *",
+      "baseUrlPlaceholder": "如：https://api.openai.com",
+      "apiKey": "提供商 API Key *",
+      "apiKeyPlaceholder": "输入此提供商的 API Key",
+      "apiKeyHint": "此 API Key 会用于该提供商下的所有模型"
+    },
+    "videoModes": {
+      "label": "API 模式",
+      "sync": "同步模式（Chat Completion 类）",
+      "async": "异步模式（Sora 类）",
+      "viduCompat": "异步模式（Vidu Q3/Q4 中转）",
+      "task": "异步模式（火山任务类）",
+      "hintEndpoints": "同步模式：/v1/chat/completions；Sora 类异步或 Vidu Q3/Q4 中转：/v1/videos；火山任务类：/api/v3/contents/generations/tasks",
+      "hintVidu": "API Base 填 https://api.antsk.cn，API Model 填 viduq3-turbo、viduq3-pro 或 viduq4-preview。Q3 支持 1-16 秒，2 张图为首尾帧，3-7 张图为多参考图；Q4 支持 3-16 秒，最多 15 张参考图，不支持首尾帧。"
+    },
+    "actions": {
+      "addModel": "添加模型",
+      "cancel": "取消"
+    }
+  },
+  "legacyTab": {
+    "providerDeleteConfirm": "确定要删除这个提供商吗？",
+    "providerDeleted": "提供商已删除",
+    "providerNamePlaceholder": "提供商名称",
+    "providerBaseUrlPlaceholder": "API 基础 URL（如 https://api.example.com）",
+    "providerApiKeyPlaceholder": "独立 API Key（可选，不填则使用全局 Key）",
+    "editProviderApiKeyPlaceholder": "独立 API Key（可选）",
+    "addProviderConfirm": "确认添加",
+    "defaultBadge": "默认",
+    "defaultGenerationSettings": "默认生成设置"
+  },
+  "notices": {
+    "expensiveVideo": {
+      "title": "高价模型提醒",
+      "message": "该模型价格非常高，请确认是否使用。",
+      "selectedModelMessage": "当前选择的是「{{model}}」，{{message}}",
+      "confirmText": "继续使用",
+      "cancelText": "取消"
+    }
+  }
+}

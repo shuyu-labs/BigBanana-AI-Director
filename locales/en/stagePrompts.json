@@ -1,0 +1,235 @@
+{
+  "categories": {
+    "all": "All",
+    "templates": "Templates",
+    "characters": "Characters",
+    "scenes": "Scenes",
+    "props": "Props",
+    "keyframes": "Keyframes"
+  },
+  "review": {
+    "before": "Before",
+    "after": "After",
+    "preview": "Preview variables · unavailable values stay as placeholders",
+    "use": "Use preview in draft",
+    "scope": "Image and video prompts · shot {{number}} only",
+    "return": "Return to shot {{number}}",
+    "all": "Show all shots",
+    "templateScope": "Templates affect future generation in this episode ({{count}} shots), not existing media or other episodes.",
+    "confirm": "Change episode templates",
+    "restore": "Confirm version rollback"
+  },
+  "page": {
+    "title": "Prompt Library",
+    "description": "Review, search, and edit prompts and templates for characters, scenes, props, and keyframes in one place.",
+    "totalItems": "Total {{count}}",
+    "currentResults": "Results {{count}}",
+    "editing": "Editing: {{label}}",
+    "searchPlaceholder": "Search prompts, characters, scenes, or actions...",
+    "clearSearch": "Clear search",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "noFilteredTitle": "No prompts match the current filters",
+    "noFilteredHint": "Try changing the category or clearing the search keywords.",
+    "viewAllCategories": "View all categories",
+    "noDataTitle": "No prompt data yet",
+    "noDataHint": "Generate characters and scenes in Story Planning first, or create storyboards in Shot Design.",
+    "filterLabel": "Filter",
+    "viewLabel": "View"
+  },
+  "sections": {
+    "characters": "Characters",
+    "scenes": "Scenes",
+    "props": "Props",
+    "keyframes": "Storyboard keyframes",
+    "templates": "Template variables"
+  },
+  "collapsible": {
+    "count": "Showing {{count}} items"
+  },
+  "common": {
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "restoreDefault": "Restore default",
+    "notSetPrompt": "Prompt not set"
+  },
+  "characterSection": {
+    "variations": "Character variations"
+  },
+  "keyframeSection": {
+    "shot": "Shot {{index}}",
+    "defaultShotSize": "Standard shot",
+    "startFrame": "Start frame",
+    "endFrame": "End frame",
+    "keyframeAlt": "{{type}} keyframe",
+    "videoPrompt": "Video generation prompt",
+    "unsavedVideoPromptWarning": "This video was generated without saving the prompt. The content above is an inferred version."
+  },
+  "promptEditor": {
+    "placeholder": "Enter a prompt...",
+    "historyTitle": "Prompt history",
+    "rollback": "Rollback",
+    "sourceLabels": {
+      "ai-generated": "AI",
+      "manual-edit": "Manual",
+      "rollback": "Rollback",
+      "imported": "Imported",
+      "system": "System"
+    },
+    "lintSeverity": {
+      "error": "error",
+      "warning": "warning",
+      "info": "info"
+    }
+  },
+  "status": {
+    "pending": "Queued",
+    "completed": "Generated",
+    "generating": "Generating",
+    "failed": "Failed",
+    "idle": "Not generated"
+  },
+  "templateSection": {
+    "customTemplateHint": "This run will prioritize the custom templates configured here. Restoring defaults switches the flow back to the built-in templates.",
+    "restoreAllDefaults": "Restore all defaults",
+    "noMatches": "No templates match the current filters",
+    "custom": "Custom",
+    "default": "Default",
+    "restoreOne": "Restore this",
+    "restoreOneHint": "Restore only this item to the built-in default",
+    "restoreAllHint": "Restore every customized item in this section to built-in defaults"
+  },
+  "templateCategories": {
+    "storyboard": "Storyboard",
+    "keyframe": "Start / end frames",
+    "nineGrid": "Nine-grid",
+    "video": "Video"
+  },
+  "templateFields": {
+    "storyboard_shotGeneration": {
+      "title": "Main storyboard generation prompt",
+      "description": "Primary template used to generate the shot list for a scene."
+    },
+    "storyboard_shotRepair": {
+      "title": "Storyboard repair prompt",
+      "description": "Automatic correction template used when the shot count is incorrect."
+    },
+    "storyboard_actionSuggestion": {
+      "title": "Action suggestion template",
+      "description": "Template used when AI suggests shot actions."
+    },
+    "storyboard_shotSplit": {
+      "title": "Shot split template",
+      "description": "Template used when AI splits a rough shot into sub-shots."
+    },
+    "keyframe_startFrameGuide": {
+      "title": "Start frame constraints",
+      "description": "Requirements appended when generating the start-frame prompt."
+    },
+    "keyframe_endFrameGuide": {
+      "title": "End frame constraints",
+      "description": "Requirements appended when generating the end-frame prompt."
+    },
+    "keyframe_characterConsistencyGuide": {
+      "title": "Character consistency constraints",
+      "description": "Shared consistency rules applied to both start and end frames."
+    },
+    "keyframe_propWithImageGuide": {
+      "title": "Prop consistency with reference image",
+      "description": "Constraint template used when props include reference images."
+    },
+    "keyframe_propWithoutImageGuide": {
+      "title": "Prop description constraints without image",
+      "description": "Text-only constraint template for props without reference images."
+    },
+    "keyframe_nineGridSourceMeta": {
+      "title": "Nine-grid source metadata",
+      "description": "Source metadata injected when a start frame is generated from a grid panel."
+    },
+    "keyframe_optimizeBoth": {
+      "title": "Optimize both keyframes",
+      "description": "Template used when AI optimizes both the start and end frame prompts together."
+    },
+    "keyframe_optimizeSingle": {
+      "title": "Single keyframe optimization",
+      "description": "Template used when AI optimizes one keyframe prompt."
+    },
+    "keyframe_enhance": {
+      "title": "Keyframe prompt enhancement",
+      "description": "Template used when AI enhances a base prompt for image generation."
+    },
+    "nineGrid_splitSystem": {
+      "title": "Nine-grid split system template",
+      "description": "System prompt used in the first step of grid splitting."
+    },
+    "nineGrid_splitUser": {
+      "title": "Nine-grid split user template",
+      "description": "User prompt used in the first step of grid splitting."
+    },
+    "nineGrid_imagePrefix": {
+      "title": "Nine-grid image prefix",
+      "description": "Prefix template used when generating a grid image prompt."
+    },
+    "nineGrid_imagePanelTemplate": {
+      "title": "Nine-grid panel template",
+      "description": "Template used when composing each panel description."
+    },
+    "nineGrid_imageSuffix": {
+      "title": "Nine-grid image suffix",
+      "description": "Suffix template used when generating a grid image prompt."
+    },
+    "nineGrid_imageNoTextConstraint": {
+      "title": "Nine-grid no-text hard constraint",
+      "description": "Hard constraint that prevents any text from appearing in nine-grid images."
+    },
+    "nineGrid_translatePrompt": {
+      "title": "Nine-grid translation template",
+      "description": "Template used when AI translates English nine-grid descriptions into Chinese."
+    },
+    "nineGrid_rewritePrompt": {
+      "title": "Nine-grid rewrite template",
+      "description": "Template used when AI rewrites grid panels in batch based on an instruction."
+    },
+    "video_sora2Chinese": {
+      "title": "Video template - Sora Chinese",
+      "description": "Chinese video prompt template for the standard mode."
+    },
+    "video_sora2English": {
+      "title": "Video template - Sora English",
+      "description": "English video prompt template for the standard mode."
+    },
+    "video_sora2NineGridChinese": {
+      "title": "Video template - Nine-grid Chinese",
+      "description": "Chinese video prompt template for nine-grid storyboard mode."
+    },
+    "video_sora2NineGridEnglish": {
+      "title": "Video template - Nine-grid English",
+      "description": "English video prompt template for nine-grid storyboard mode."
+    },
+    "video_veoStartOnly": {
+      "title": "Video template - Veo start-frame mode",
+      "description": "Template used when the video is driven only by the start frame."
+    },
+    "video_veoStartEnd": {
+      "title": "Video template - Veo start/end frame mode",
+      "description": "Template used when both start and end frame constraints are applied."
+    },
+    "video_nineGridGuardrailsChinese": {
+      "title": "Nine-grid video guardrails - Chinese",
+      "description": "Chinese guardrail template for nine-grid video generation."
+    },
+    "video_nineGridGuardrailsEnglish": {
+      "title": "Nine-grid video guardrails - English",
+      "description": "English guardrail template for nine-grid video generation."
+    },
+    "video_endFrameConstraintNote": {
+      "title": "End-frame constraint note",
+      "description": "Note appended when the model supports an end-frame constraint."
+    },
+    "video_ignoredEndFrameNote": {
+      "title": "Ignored end-frame note",
+      "description": "Note appended when the model ignores the end-frame constraint."
+    }
+  }
+}

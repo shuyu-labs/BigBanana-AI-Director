@@ -1,0 +1,62 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bigbanana-web
+    ports:
+      - "3005:80"
+    depends_on:
+      - media-proxy
+      - new-api-proxy
+      - cutos-api
+    restart: unless-stopped
+
+  media-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.media-proxy
+    container_name: bigbanana-media-proxy
+    environment:
+      MEDIA_PROXY_PORT: "8787"
+      MEDIA_PROXY_ALLOWED_HOSTS: "volces.com,amazonaws.com,amazonaws.com.cn,antsk.cn"
+      MEDIA_PROXY_ALLOWED_PROTOCOLS: "https"
+      MEDIA_PROXY_TIMEOUT_MS: "1800000"
+      MEDIA_PROXY_MAX_URL_LENGTH: "4096"
+      MEDIA_PROXY_CORS_ORIGIN: "*"
+    expose:
+      - "8787"
+    restart: unless-stopped
+
+  new-api-proxy:
+    build:
+      context: .
+      dockerfile: Dockerfile.new-api-proxy
+    container_name: bigbanana-new-api-proxy
+    environment:
+      NEW_API_PROXY_PORT: "8788"
+      NEW_API_PROXY_DEFAULT_ENDPOINT: "https://api.antsk.cn"
+      NEW_API_PROXY_TIMEOUT_MS: "900000"
+      NEW_API_ALLOWED_HOSTS: ""
+      NEW_API_ALLOW_PRIVATE_HOSTS: "false"
+    expose:
+      - "8788"
+    restart: unless-stopped
+
+
+  cutos-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.cutos-api
+    container_name: bigbanana-cutos-api
+    environment:
+      CUTOS_API_PORT: "8789"
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+    expose:
+      - "8789"
+    volumes:
+      - cutos-kode-store:/app/.kode-bigbanana
+    restart: unless-stopped
+
+volumes:
+  cutos-kode-store:
