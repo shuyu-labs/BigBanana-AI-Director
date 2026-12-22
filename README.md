@@ -205,7 +205,7 @@ BigBanana 采用「社区版 + 商业版」双轨发布模式：
 
 ### 社区版和商业版有什么区别？
 
-社区版源码公开，采用 PolyForm Noncommercial 1.0.0 许可证，适合个人学习、非商业创作与评估；商业使用（含工作室 / 企业生产经营、付费服务、SaaS、OEM / 白标等）需购买商业授权。商业版提供最新版完整源码、商业授权、企业功能（多人协作、权限、审计、多租户、计费、SSO、OEM / 白标等）与优先支持。详见 [RELEASE-POLICY.md](./RELEASE-POLICY.md) 与 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
+社区版源码公开，采用 PolyForm Noncommercial 1.0.0 许可证，适合个人学习、非商业创作与评估；商业使用（含工作室 / 企业生产经营、付费服务、SaaS、OEM / 白标等）需购买商业授权。商业版提供最新版完整源码、商业授权、企业功能（多人协作、权限、审计、多租户、计费、SSO、OEM / 白标等）与优先支持。企业可申请 30 天免费评估授权；年营收不超过 100 万元的小微团队可申请免费商用授权。详见 [RELEASE-POLICY.md](./RELEASE-POLICY.md) 与 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
 
 ### 生成的漫剧内容可以商用吗？版权归谁？
 
@@ -356,6 +356,8 @@ docker-compose up -d --force-recreate
 - ❌ 不得使用 BigBanana / AntSK 的名称、Logo 等品牌资产（详见 [TRADEMARK.md](./TRADEMARK.md)）
 
 商业授权咨询：**antskpro@qq.com** ｜ 详见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)
+
+> 企业可申请 30 天免费评估授权；年营收不超过 100 万元的小微团队可申请免费商用授权，详见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
 
 > 中文参考译本见 [LICENSE.zh-CN.md](./LICENSE.zh-CN.md)；如与英文原文不一致，以英文原文为准。
 

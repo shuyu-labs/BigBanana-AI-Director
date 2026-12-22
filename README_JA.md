@@ -205,7 +205,7 @@ BigBanana は「コミュニティ版 + 商用版」の 2 エディション制�
 
 ### コミュニティ版と商用版の違いは何ですか？
 
-コミュニティ版はソースコードが公開され、PolyForm Noncommercial 1.0.0 ライセンスの下で個人の学習・非商用制作・評価に利用できます。商用利用（スタジオ／企業の生産利用、有料サービス、SaaS、OEM／ホワイトラベルなど）には商用ライセンスが必要です。商用版では最新版の完全ソースコード、商用ライセンス、企業向け機能（共同作業、権限、監査、マルチテナント、課金、SSO、OEM／ホワイトラベルなど）、優先サポートを提供します。詳細は [RELEASE-POLICY.md](./RELEASE-POLICY.md) と [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) をご覧ください。
+コミュニティ版はソースコードが公開され、PolyForm Noncommercial 1.0.0 ライセンスの下で個人の学習・非商用制作・評価に利用できます。商用利用（スタジオ／企業の生産利用、有料サービス、SaaS、OEM／ホワイトラベルなど）には商用ライセンスが必要です。商用版では最新版の完全ソースコード、商用ライセンス、企業向け機能（共同作業、権限、監査、マルチテナント、課金、SSO、OEM／ホワイトラベルなど）、優先サポートを提供します。企業は 30 日間の無料評価ライセンスを申請でき、年商 100 万元（人民元）以下の小規模チームは無料商用ライセンスを申請できます。詳細は [RELEASE-POLICY.md](./RELEASE-POLICY.md) と [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) をご覧ください。
 
 ### 生成したコンテンツは商用利用できますか？著作権は誰に？
 
@@ -356,6 +356,8 @@ QR コードをスキャンして【大香蕉】製品体験グループに参�
 - ❌ BigBanana／AntSK の名称・ロゴなどのブランド資産の使用は不可（詳細は [TRADEMARK.md](./TRADEMARK.md)）
 
 商用ライセンスのお問い合わせ：**antskpro@qq.com** ｜ 詳細は [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)
+
+> 企業向けに 30 日間の無料評価ライセンス、年商 100 万元（人民元）以下の小規模チーム向けに無料商用ライセンスの申請制度があります。詳細は [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) をご覧ください。
 
 > 中国語参考訳は [LICENSE.zh-CN.md](./LICENSE.zh-CN.md) にあります。英語原文と不一致がある場合は英語原文が優先されます。
 

@@ -205,7 +205,7 @@ Free for personal study, research, and noncommercial use. The Docker image, desk
 
 ### What is the difference between the Community and Commercial editions?
 
-The Community Edition is source-available under the PolyForm Noncommercial License 1.0.0 and is intended for personal study, noncommercial creation, and evaluation. Commercial use (including studio / enterprise production, paid services, SaaS, OEM / white-label, etc.) requires a commercial license. The Commercial Edition provides the latest full source code, a commercial license, enterprise features (collaboration, permissions, audit, multi-tenant, billing, SSO, OEM / white-label, etc.), and priority support. See [RELEASE-POLICY.md](./RELEASE-POLICY.md) and [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md).
+The Community Edition is source-available under the PolyForm Noncommercial License 1.0.0 and is intended for personal study, noncommercial creation, and evaluation. Commercial use (including studio / enterprise production, paid services, SaaS, OEM / white-label, etc.) requires a commercial license. The Commercial Edition provides the latest full source code, a commercial license, enterprise features (collaboration, permissions, audit, multi-tenant, billing, SSO, OEM / white-label, etc.), and priority support. Enterprises can apply for a free 30-day evaluation license; small teams with annual revenue of no more than RMB 1,000,000 can apply for a free commercial license. See [RELEASE-POLICY.md](./RELEASE-POLICY.md) and [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md).
 
 ### Can I use generated content commercially? Who owns the copyright?
 
@@ -356,6 +356,8 @@ This project is released under the [PolyForm Noncommercial 1.0.0](./LICENSE) lic
 - ❌ No right to use BigBanana / AntSK names, logos, or other brand assets (see [TRADEMARK.md](./TRADEMARK.md))
 
 Commercial licensing: **antskpro@qq.com** | See [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)
+
+> Enterprises can apply for a free 30-day evaluation license; small teams with annual revenue of no more than RMB 1,000,000 can apply for a free commercial license. See [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md).
 
 > A Chinese reference translation is available at [LICENSE.zh-CN.md](./LICENSE.zh-CN.md). If there is any inconsistency, the English text controls.
 

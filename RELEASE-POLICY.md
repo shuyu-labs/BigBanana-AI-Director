@@ -34,6 +34,7 @@ BigBanana AI Director 采用「社区版 + 商业版」双轨发布模式：两�
 - 变更前已发布的版本仍受其发布时的许可证约束，不因本次变更而撤回。
 - 历史版本曾使用 CC BY-NC-SA 4.0 与 BigBanana Community License 1.0；这些版本同样禁止商业使用。
 - 已签约商业客户按合同继续享有权益，不因许可证变更而失效。
+- 商业授权政策（含 30 天免费评估授权、小微企业免费商用授权）见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
 
 ## 4. 官方发布渠道
 
