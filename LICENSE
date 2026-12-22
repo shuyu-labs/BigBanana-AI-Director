@@ -1,77 +1,75 @@
-BigBanana Community License 1.0
+Required Notice: Copyright (c) 2026 BigBanana AI Director (https://github.com/shuyu-labs/BigBanana-AI-Director)
 
-Copyright (c) 2026 BigBanana AI Director
+# PolyForm Noncommercial License 1.0.0
 
-An official Chinese reference translation is available in LICENSE.zh-CN.md.
-If there is any inconsistency between the English version and the Chinese translation, the English version controls.
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
 
-This license applies to the source code and other materials in this repository unless a file states otherwise.
+## Acceptance
 
-1. Purpose
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
 
-This repository is provided under a source-available community license. It is intended for personal learning, research, evaluation, and other non-commercial uses. It is not an OSI-approved open source license.
+## Copyright License
 
-2. Rights Granted
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
 
-Subject to the terms of this license, you may:
+## Distribution License
 
-- use, copy, and run the Software for personal, educational, research, testing, and other non-commercial purposes;
-- modify the Software and create derivative works;
-- share the original or modified Software for non-commercial purposes.
+The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
 
-3. Conditions
+## Notices
 
-If you use, modify, or redistribute the Software, you must:
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
 
-- keep existing copyright, attribution, and license notices;
-- include a copy of this license with any substantial portion of the Software;
-- clearly state whether you changed the Software;
-- not imply that BigBanana, AntSK, or the authors endorse you or your use.
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
 
-4. Commercial Use Restrictions
+## Changes and New Works License
 
-You may not, without prior written authorization from the copyright holder:
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
 
-- use the Software in connection with commercial activity, paid services, or revenue-generating operations;
-- sell, sublicense, lease, or commercially distribute the Software or a derivative work;
-- provide the Software as a hosted service, managed service, SaaS product, OEM offering, or white-label solution for third parties;
-- use the Software internally within a business for production commercial operations.
+## Patent License
 
-5. Trademarks, Brands, and Logos
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
 
-This license does not grant any right to use any project name, product name, domain name, logo, icon, visual identity, or other brand asset of BigBanana, AntSK, or the authors.
+## Noncommercial Purposes
 
-If you distribute a modified version, you must remove or replace official brand identifiers unless you have separate written permission.
+Any noncommercial purpose is a permitted purpose.
 
-Brand usage is governed by the repository trademark policy and any separate written agreement.
+## Personal Uses
 
-6. Hosted Services and API Endpoints
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
 
-This license does not grant any right to access, resell, mirror, proxy, bundle, or rely on any official hosted service, account system, quota, or API endpoint operated by the authors or their affiliates, including api.antsk.cn.
+## Noncommercial Organizations
 
-Use of any official API or hosted service is governed by separate service terms, pricing, quotas, and access rules. Access may be changed, limited, or revoked separately from this license.
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
 
-7. Commercial Licensing
+## Fair Use
 
-Commercial rights, including commercial deployment, private deployment, OEM distribution, white-label use, brand authorization, and production support, require a separate commercial license.
+You may have "fair use" rights for the software under the law. These terms do not limit them.
 
-Commercial licensing contact:
+## No Other Rights
 
-Email: antskpro@qq.com
-GitHub: https://github.com/shuyu-labs/BigBanana-AI-Director
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
 
-8. Termination
+## Patent Defense
 
-Your rights under this license terminate automatically if you violate its terms. If the violation is cured within 30 days after you become aware of it, the copyright holder may choose to restore your rights.
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
 
-9. Disclaimer of Warranty
+## Violations
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
 
-10. Limitation of Liability
+## No Liability
 
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE SOFTWARE.
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
 
-11. Entire License Scope
+## Definitions
 
-This license governs copyright permission for the repository contents only. Service access, trademark usage, support obligations, and commercial permissions are outside this license unless expressly granted in a separate written agreement.
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.

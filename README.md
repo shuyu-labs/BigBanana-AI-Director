@@ -6,7 +6,7 @@
 [![中文](https://img.shields.io/badge/Language-中文-blue.svg)](./README.md)
 [![English](https://img.shields.io/badge/Language-English-gray.svg)](./README_EN.md)
 [![日本語](https://img.shields.io/badge/Language-日本語-gray.svg)](./README_JA.md)
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-lightgrey.svg)](./LICENSE)
 [![Deploy: Docker](https://img.shields.io/badge/Deploy-Docker-2496ED.svg)](./docker-compose.yaml)
 [![Platform: Web / Windows / macOS](https://img.shields.io/badge/Platform-Web%20%7C%20Windows%20%7C%20macOS-informational.svg)](#在线使用)
 
@@ -28,7 +28,7 @@
 | **和「一句话生成」工具有什么不同？** | 它反对「抽卡式」生成，采用 **Script-to-Asset-to-Keyframe** 工作流：先把角色和场景资产锁死，再用首尾关键帧控制镜头，而不是靠提示词碰运气。 |
 | **最适合谁？** | 需要**角色长期一致**的连载创作者、网文 IP 改编团队、有剧本意识且愿意做轻量微调的内容工作室。 |
 | **不适合谁？** | 只想点一次按钮就出爆款、完全不愿做分镜或台词微调的用户。这是**工业化生产工具，不是一键生成玩具**。 |
-| **免费吗？** | 软件本身免费（Docker 镜像 / 客户端 / 在线版均无授权费）。AI 模型调用按实际用量付费，通过 API Key 自行配置。 |
+| **免费吗？** | 个人学习与非商业用途免费（PolyForm Noncommercial 1.0.0）；商业使用需购买商业授权。AI 模型调用按实际用量付费，通过 API Key 自行配置。 |
 | **能用在哪里？** | 在线版（浏览器直接开）、Docker 自托管、Windows / macOS 桌面客户端，共三种方式。 |
 | **数据存在哪？** | 主要保存在**本地浏览器环境**（IndexedDB），不上传服务器，角色 IP 与创意留在创作者手里。 |
 
@@ -65,10 +65,18 @@ AI 漫剧最致命的痛点不是画质、不是配音，而是**角色一致性
 
 ## 版本发布说明
 
-由于近期出现大量抄袭、搬运不署名，且个别情况较为恶劣，后续版本将仅通过官方 Docker 镜像发布，不再继续公开同步源码。
+BigBanana 采用「社区版 + 商业版」双轨发布模式：
 
-当前仓库保留为公开说明与历史参考版本，实际部署、更新与运行请以 `docker-compose.yaml` 和官方镜像为准。
-我们仍然针对商业版用户提供完整源码交付。
+| | 社区版 Community | 商业版 Commercial |
+|---|---|---|
+| **许可证** | PolyForm Noncommercial 1.0.0（非商业免费） | 商业许可合同 |
+| **源码** | GitHub 公开（稳定版） | 最新版完整源码 + 私有化交付 |
+| **更新** | 每 3–6 个月同步一次稳定版 | 持续更新 + 优先支持 |
+| **商用** | 需购买商业授权 | 已授权 |
+| **功能** | 核心全链路工作流（单人 / 本地存储） | 增加多人协作、权限、审计、多租户、计费、SSO、OEM / 白标 |
+| **品牌** | 保留版权声明，不得使用官方 logo / 名称 | 可获品牌授权、可白标 / OEM |
+
+> 历史版本曾以 CC BY-NC-SA 4.0 / BigBanana Community License 1.0 发布，已发布版本的许可不因本次变更而撤回。完整规则见 [RELEASE-POLICY.md](./RELEASE-POLICY.md)，商业授权见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
 
 ---
 
@@ -180,12 +188,12 @@ AI 漫剧最致命的痛点不是画质、不是配音，而是**角色一致性
 | **Docker 自托管** | `docker-compose up -d` 一键启动，浏览器访问 `localhost:3005` | 私有化部署、团队内网、数据自主可控 |
 | **桌面客户端** | Windows 10+ / macOS 11+，基于 Electron 构建，安装包约 122MB，安装即用 | 离线剧本编辑、本地工作流 |
 
-### 公开版运行形态
+### 社区版运行形态
 
-* **交付方式**：公开仓库主要提供说明文档、`docker-compose.yaml` 与官方 Docker 镜像部署入口，不再持续同步源码更新。
-* **运行方式**：通过官方 Docker 镜像启动完整工作台，浏览器访问即可使用，无需自行编译前端或手动组装运行环境。
+* **交付方式**：GitHub 公开仓库（稳定版源码）、`docker-compose.yaml` 与官方 Docker 镜像。
+* **运行方式**：可通过官方 Docker 镜像一键启动，也可基于公开源码自行构建；浏览器访问 `localhost:3005`。
 * **模型接入**：默认通过 AntSK API 统一接入文本、图像、视频模型，面向一站式配置与调用。
-* **数据保存**：项目数据主要保存在本地浏览器环境中，适合个人创作与轻量协作；版本升级以官方镜像发布为准。
+* **数据保存**：项目数据主要保存在本地浏览器环境中，适合个人创作与轻量协作；版本升级以社区版稳定版发布为准。
 
 ---
 
@@ -193,23 +201,21 @@ AI 漫剧最致命的痛点不是画质、不是配音，而是**角色一致性
 
 ### BigBanana 是免费的吗？有隐藏收费吗？
 
-软件本身免费。Docker 镜像、桌面客户端和在线版均不收取软件授权费、订阅费或功能解锁费。**AI 模型调用费用由各供应商按实际用量收取**，你需要在各平台注册并配置 API Key。如需低成本体验，建议先用免费额度较多的模型（如 DeepSeek）。
+个人学习、研究与非商业用途免费。Docker 镜像、桌面客户端和在线版均不收取软件授权费、订阅费或功能解锁费。**商业使用需购买商业授权**（工作室 / 企业生产经营、付费服务、SaaS、OEM / 白标等，详见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)）。**AI 模型调用费用由各供应商按实际用量收取**，你需要在各平台注册并配置 API Key。如需低成本体验，建议先用免费额度较多的模型（如 DeepSeek）。
 
-### 为什么后续版本不再公开同步源码？
+### 社区版和商业版有什么区别？
 
-由于多次出现抄袭、不署名转载甚至恶意搬运，后续功能更新将只通过官方 Docker 镜像提供，不再同步公开源码。当前公开仓库保留为说明文档、`docker-compose.yaml` 与历史参考信息。**我们仍然针对商业版用户提供完整源码交付。**
-
-> 这是一个被动的维护策略调整，并非放弃开源社区。完整的授权条款与商业合作方式见下方「许可证」章节。
+社区版源码公开，采用 PolyForm Noncommercial 1.0.0 许可证，适合个人学习、非商业创作与评估；商业使用（含工作室 / 企业生产经营、付费服务、SaaS、OEM / 白标等）需购买商业授权。商业版提供最新版完整源码、商业授权、企业功能（多人协作、权限、审计、多租户、计费、SSO、OEM / 白标等）与优先支持。详见 [RELEASE-POLICY.md](./RELEASE-POLICY.md) 与 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)。
 
 ### 生成的漫剧内容可以商用吗？版权归谁？
 
 使用 BigBanana 创作的内容**版权归创作者所有**。但需注意两点：
-1. 本项目代码采用 **CC BY-NC-SA 4.0** 协议，**商业使用需获取授权**（联系 antskpro@qq.com）。
+1. 本项目代码采用 **PolyForm Noncommercial 1.0.0** 协议，**商业使用需获取商业授权**（联系 antskpro@qq.com）。
 2. 各 AI 模型供应商对生成内容的使用条款不同（如 OpenAI 允许商用、Google 有特定限制），商用前请查阅对应供应商的服务协议。
 
 ### 必须使用 AntSK API 吗？可以换成别的模型渠道吗？
 
-公开版默认通过 AntSK API 统一接入，其优势是**跨模型兼容**（文本 / 图像 / 视频一站配置）与**价格优势**（低于官方渠道 80%）。如果你更倾向其他渠道，完全可以自行使用 OpenAI 或 Google 官方服务——这是正常且被尊重的选择。如需对接私有模型网关或深度定制，可基于商业版源码交付另行适配。
+社区版默认通过 AntSK API 统一接入，其优势是**跨模型兼容**（文本 / 图像 / 视频一站配置）与**价格优势**（低于官方渠道 80%）。如果你更倾向其他渠道，完全可以自行使用 OpenAI 或 Google 官方服务——这是正常且被尊重的选择。如需对接私有模型网关或深度定制，可基于商业版源码交付另行适配。
 
 ### 数据存在哪里？安全吗？
 
@@ -268,7 +274,7 @@ BigBanana 是**工业化生产工具**，不是一键生成玩具。你不需要
 
 ## 项目部署
 
-### 镜像部署（公开版）
+### 镜像部署（社区版）
 
 ```bash
 # 1. 获取部署文件
@@ -342,13 +348,16 @@ docker-compose up -d --force-recreate
 
 ## 许可证
 
-本项目采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 许可证。
+本项目采用 [PolyForm Noncommercial 1.0.0](./LICENSE)（源码开放，非 OSI 批准的开源许可证）。
 
-- ✅ 允许个人学习和非商业用途
-- ✅ 允许修改和二次创作（需使用相同许可证）
-- ❌ 禁止商业用途（需获得商业授权）
+- ✅ 允许个人学习、研究、实验、非商业创作
+- ✅ 允许修改和再分发（限非商业目的，需保留版权声明与 `Required Notice`）
+- ❌ 商业使用需获得商业授权（含企业内部生产经营、付费服务、SaaS、OEM / 白标等）
+- ❌ 不得使用 BigBanana / AntSK 的名称、Logo 等品牌资产（详见 [TRADEMARK.md](./TRADEMARK.md)）
 
-如需商业授权，请联系：**antskpro@qq.com**
+商业授权咨询：**antskpro@qq.com** ｜ 详见 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)
+
+> 中文参考译本见 [LICENSE.zh-CN.md](./LICENSE.zh-CN.md)；如与英文原文不一致，以英文原文为准。
 
 ---
 
@@ -359,6 +368,9 @@ docker-compose up -d --force-recreate
 | GitHub 仓库 | [github.com/shuyu-labs/BigBanana-AI-Director](https://github.com/shuyu-labs/BigBanana-AI-Director) |
 | 在线体验 | [director.tree456.com](https://director.tree456.com/) |
 | 商业版源码咨询 | [AI 漫剧制作平台与商业版源码](https://director.tree456.com/ai-motion-comic-generator.html) |
+| 发布策略 | [RELEASE-POLICY.md](./RELEASE-POLICY.md) |
+| 商业授权说明 | [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md) |
+| 许可证 | [PolyForm Noncommercial 1.0.0](./LICENSE) |
 | AntSK API 注册 | [api.antsk.cn](https://api.antsk.cn/) |
 | 轻量创作工坊 | [bigbanana.tree456.com](https://bigbanana.tree456.com/) |
 
