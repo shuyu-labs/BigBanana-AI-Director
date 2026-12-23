@@ -190,7 +190,8 @@
   },
   "models": {
     "descriptions": {
-      "muse-video": "Async JSON /v1/videos generation with text or a single first frame. The workbench supports a first frame or sequential storyboard-grid shots. Desired duration: 1-60s, default 5s. Resolution is automatic; actual duration and framing may vary.",
+      "muse-video-2": "Async JSON /v1/videos generation, 5-30s (default 5s), 720p, and 16:9 / 9:16. Images are passed only through the reference_images array; single-frame fields are rejected.",
+      "kling-4.5": "Async JSON /v1/videos generation, 3-45s (default 5s) at 1080p, with 16:9 / 9:16 / 1:1 and an optional single image_url frame.",
       "gemini-omni-1.2-flash": "Async JSON /v1/videos generation, 3-15s, default 5s at 720p. Always uses reference mode with the opening image and scene/character/prop images, up to 10 total. No end-frame input.",
       "gpt-5.5": "OpenAI's most capable model with strong instruction following and coding ability, long context support, and excellent fit for large-scale text work.",
       "gpt-5.4": "A stable, cost-effective model with strong instruction following and coding ability, long context support, and good fit for large-scale text work.",
@@ -228,7 +229,8 @@
       "gpt-audio-mini": "A lightweight voice model with faster speed, suitable for rapid iteration."
     },
     "priceHints": {
-      "muse-video": "$1/generation, billed per request, not per second.",
+      "muse-video-2": "$0.3/sec, billed per second.",
+      "kling-4.5": "$0.6/sec, billed per second.",
       "gemini-omni-1.2-flash": "$3/generation, billed per request, not per second.",
       "sora-2": "$0.1/sec, low cost, strong for animation, and good for cost-effective generation.",
       "veo_3_1-fast": "$0.4 per 8 seconds, about $0.05/sec, low cost, suitable for testing live-action scenes, with moderate stability.",
@@ -444,8 +446,10 @@
     "invalidAspectRatio": "{{model}} does not support aspect ratio {{ratio}}.",
     "emptyPrompt": "Video prompt must not be empty.",
     "museSingleFrame": "Muse supports text or one first frame only, not end frames or multiple references.",
+    "museReferenceOnly": "Muse Video 2 accepts images only through the reference_images array, not end frames or single-frame fields.",
+    "klingSingleFrame": "Kling 4.5 supports at most one start frame, not end frames or reference images.",
     "omniReferenceOnly": "Omni always uses reference mode and does not accept an end frame; use the opening image and scene/character/prop references.",
-    "tooManyReferences": "Omni supports up to {{count}} reference images, including the opening composition.",
+    "tooManyReferences": "Up to {{count}} reference images are supported, including the opening composition.",
     "tooManyReferenceImages": "{{model}} supports up to {{max}} input images.",
     "happywanReferencesRequired": "HappyWan reference mode needs at least one image.",
     "klingReferencesRequired": "Kling-V3 reference mode needs the first frame and at least one distinct reference. Add a scene, character, or prop image.",

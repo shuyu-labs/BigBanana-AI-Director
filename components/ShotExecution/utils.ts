@@ -40,6 +40,7 @@ import {
   isBachReferenceVideoModelId,
   isGeminiOmniVideoModelId,
   isHappyWanVideoModelId,
+  isMuseVideoModelId,
   isSophnetReferenceVideoModelId,
   isViduQ3VideoModelId,
   isViduQ4VideoModelId,
@@ -936,17 +937,19 @@ export const prepareViduVideoReferenceBundle = async (
     videoModel?: string;
   }
 ): Promise<PreparedViduVideoReferenceBundle> => {
-  const isOmni = isGeminiOmniVideoModelId(options?.videoModel);
+  const isReferenceArrayModel =
+    isGeminiOmniVideoModelId(options?.videoModel) ||
+    isMuseVideoModelId(options?.videoModel);
   const maxReferenceImages = resolveMaxVideoInputImagesForModel(options?.videoModel || '');
   const preserveIndividualReferences =
     isBachReferenceVideoModelId(options?.videoModel) ||
-    isOmni ||
+    isReferenceArrayModel ||
     isSophnetReferenceVideoModelId(options?.videoModel) ||
     String(options?.videoModel || '').trim().toLowerCase() === 'bigbanana-2.5' ||
     isViduQ3VideoModelId(options?.videoModel) ||
     isViduQ4VideoModelId(options?.videoModel);
   const reservedReferenceSlots =
-    (options?.hasStartFrame ? 1 : 0) + (!isOmni && options?.hasEndFrame ? 1 : 0);
+    (options?.hasStartFrame ? 1 : 0) + (!isReferenceArrayModel && options?.hasEndFrame ? 1 : 0);
   const refResult = getRefImagesForShot(shot, scriptData);
   const referenceEntries = refResult.entries;
   const referencePack = await prepareShotReferencePackForGeneration(referenceEntries, {
@@ -973,7 +976,7 @@ export const prepareViduVideoReferenceBundle = async (
         ? '首帧九宫格分镜图，用于锁定镜头起始构图、主体位置、分镜顺序和动作节奏。'
         : '首帧关键帧图，用于锁定镜头起始构图、主体状态、光线和空间位置。'
       : undefined,
-    endImageAnnotation: !isOmni && options?.hasEndFrame
+    endImageAnnotation: !isReferenceArrayModel && options?.hasEndFrame
       ? '尾帧关键帧图，用于锁定镜头结尾构图、动作落点和主体最终状态。'
       : undefined,
     referencePack,
@@ -2027,7 +2030,12 @@ ${renderPromptTemplate(ignoredEndFrameTemplate, {})}`
   }
   
   // 普通模式
-  if (routing.family === 'sora' || routing.family === 'muse' || (routing.family === 'doubao-task' && !routing.supportsEndFrame)) {
+  if (
+    routing.family === 'sora' ||
+    routing.family === 'muse' ||
+    routing.family === 'kling' ||
+    (routing.family === 'doubao-task' && !routing.supportsEndFrame)
+  ) {
     const template = isChinese
       ? withTemplateFallback(
           templates.video.sora2Chinese,

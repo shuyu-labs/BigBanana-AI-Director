@@ -9,7 +9,7 @@ import { videoProviderHandlers } from './providers';
 import { resolveVideoHandlerId } from './router';
 import { normalizeVideoInputImage } from './shared';
 import { ResolvedVideoGenerationRequest, ViduReferenceSubject } from './types';
-import { isGeminiOmniVideoModelId, isMuseVideoModelId } from '../../videoModelCapabilities';
+import { isGeminiOmniVideoModelId, isKling45VideoModelId, isMuseVideoModelId } from '../../videoModelCapabilities';
 import { beginVideoTask, getTasks, ProductionTask, routeSignature, trackVideoTask, VideoTaskContext } from '../../productionTasks';
 import { pollAndDownloadOpenAiAsyncVideo } from './providers/openaiAsyncBase';
 import i18n from '../../../locales';
@@ -44,7 +44,9 @@ const resolveVideoGenerationRequest = async (
   const resolvedProviderId = resolvedVideoModel?.providerId || '';
   const normalizedRequestModel = (requestModel || resolvedVideoModelId || '').toLowerCase();
   const resolvedDuration = duration ?? (
-    isMuseVideoModelId(normalizedRequestModel) || isGeminiOmniVideoModelId(normalizedRequestModel)
+    isMuseVideoModelId(normalizedRequestModel) ||
+    isKling45VideoModelId(normalizedRequestModel) ||
+    isGeminiOmniVideoModelId(normalizedRequestModel)
       ? resolvedVideoModel?.params.defaultDuration ?? 5
       : 8
   );

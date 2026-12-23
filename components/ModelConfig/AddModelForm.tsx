@@ -21,7 +21,8 @@ import {
   DEFAULT_VIDEO_PARAMS_SORA,
   DEFAULT_VIDEO_PARAMS_BACH,
   DEFAULT_VIDEO_PARAMS_VEO,
-  DEFAULT_VIDEO_PARAMS_MUSE,
+  DEFAULT_VIDEO_PARAMS_MUSE_2,
+  DEFAULT_VIDEO_PARAMS_KLING_4_5,
   DEFAULT_VIDEO_PARAMS_GEMINI_OMNI,
   DEFAULT_VIDEO_PARAMS_DOUBAO_SEEDANCE,
   DEFAULT_VIDEO_PARAMS_VIDU_Q2_PRO,
@@ -34,6 +35,7 @@ import { useAlert } from '../GlobalAlert';
 import {
   isGeminiOmniVideoModelId,
   isBachReferenceVideoModelId,
+  isKling45VideoModelId,
   isMuseVideoModelId,
   isViduQ2VideoModelId,
   isViduQ4VideoModelId,
@@ -132,7 +134,9 @@ const AddModelForm: React.FC<AddModelFormProps> = ({ type, onSave, onCancel }) =
         isBachReferenceVideoModelId(normalizedApiModel)
           ? { ...DEFAULT_VIDEO_PARAMS_BACH }
           : isMuseVideoModelId(normalizedApiModel)
-          ? { ...DEFAULT_VIDEO_PARAMS_MUSE }
+          ? { ...DEFAULT_VIDEO_PARAMS_MUSE_2 }
+          : isKling45VideoModelId(normalizedApiModel)
+            ? { ...DEFAULT_VIDEO_PARAMS_KLING_4_5 }
           : isGeminiOmniVideoModelId(normalizedApiModel)
             ? { ...DEFAULT_VIDEO_PARAMS_GEMINI_OMNI }
           : videoMode === 'sync'
@@ -151,6 +155,7 @@ const AddModelForm: React.FC<AddModelFormProps> = ({ type, onSave, onCancel }) =
         resolvedEndpoint =
           isBachReferenceVideoModelId(normalizedApiModel) ||
           isMuseVideoModelId(normalizedApiModel) ||
+          isKling45VideoModelId(normalizedApiModel) ||
           isGeminiOmniVideoModelId(normalizedApiModel)
             ? '/v1/videos'
             : videoMode === 'sync'

@@ -6,6 +6,7 @@ export const VEO_FAST_MODEL_ID = 'veo_3_1-fast';
 export const VEO_FAST_4K_MODEL_ID = 'veo_3_1-fast-4K';
 export const MAX_VIDU_VIDEO_INPUT_IMAGES = 7;
 export const MAX_VIDU_Q4_VIDEO_INPUT_IMAGES = 15;
+export const MAX_MUSE_VIDEO_INPUT_IMAGES = 10;
 export const MAX_GEMINI_OMNI_VIDEO_INPUT_IMAGES = 10;
 export const MAX_BACH_VIDEO_INPUT_IMAGES = 12;
 export const MAX_SOPHNET_VIDEO_INPUT_IMAGES = 9;
@@ -20,7 +21,10 @@ const LEGACY_VEO_MODEL_ALIASES = new Set([
   'veo-r2v',
 ]);
 
-const LEGACY_VIDEO_MODEL_ALIASES = new Map<string, string>();
+const LEGACY_VIDEO_MODEL_ALIASES = new Map<string, string>([
+  // muse-video 已下架，上游转发服务仍保留旧名别名，统一迁移到 muse-video-2。
+  ['muse-video', 'muse-video-2'],
+]);
 
 const SORA_COMPATIBLE_VIDEO_MODELS = new Set([
   'sora-2',
@@ -62,6 +66,7 @@ const DOUBAO_TASK_REFERENCE_VIDEO_MODELS = new Set([
 
 export type VideoModelFamily =
   | 'muse'
+  | 'kling'
   | 'gemini-omni'
   | 'sora'
   | 'bach-openai'
@@ -249,8 +254,13 @@ export const isSoraCompatibleVideoModelId = (videoModel?: string | null): boolea
   return SORA_COMPATIBLE_VIDEO_MODELS.has(normalized) || normalized.startsWith('sora');
 };
 
-export const isMuseVideoModelId = (videoModel?: string | null): boolean =>
-  normalizeVideoModelKey(videoModel) === 'muse-video';
+export const isMuseVideoModelId = (videoModel?: string | null): boolean => {
+  const normalized = normalizeVideoModelKey(videoModel);
+  return normalized === 'muse-video' || normalized === 'muse-video-2';
+};
+
+export const isKling45VideoModelId = (videoModel?: string | null): boolean =>
+  normalizeVideoModelKey(videoModel) === 'kling-4.5';
 
 export const isGeminiOmniVideoModelId = (videoModel?: string | null): boolean =>
   normalizeVideoModelKey(videoModel) === 'gemini-omni-1.2-flash';
@@ -331,7 +341,17 @@ export const resolveVideoModelRouting = (videoModel: string): VideoModelRouting 
       normalizedModelId,
       supportsStartFrame: true,
       supportsEndFrame: false,
-      prefersNineGridStoryboard: isMuseVideoModelId(id),
+      prefersNineGridStoryboard: false,
+    };
+  }
+
+  if (isKling45VideoModelId(id)) {
+    return {
+      family: 'kling',
+      normalizedModelId,
+      supportsStartFrame: true,
+      supportsEndFrame: false,
+      prefersNineGridStoryboard: true,
     };
   }
 
@@ -456,7 +476,7 @@ export const resolveVideoModelRouting = (videoModel: string): VideoModelRouting 
 
 export const supportsReferenceImageVideoInputs = (videoModel: string): boolean => {
   const normalizedModelId = normalizeVideoModelId(videoModel).toLowerCase();
-  if (isGeminiOmniVideoModelId(normalizedModelId)) {
+  if (isMuseVideoModelId(normalizedModelId) || isGeminiOmniVideoModelId(normalizedModelId)) {
     return true;
   }
   if (isBachReferenceVideoModelId(normalizedModelId) || isSophnetReferenceVideoModelId(normalizedModelId)) {
@@ -489,6 +509,9 @@ export const prefersStoryboardGridForVideoModel = (videoModel: string): boolean 
 export const resolveMaxVideoInputImagesForModel = (videoModel: string): number => {
   const normalizedModelId = normalizeVideoModelId(videoModel).toLowerCase();
   if (isMuseVideoModelId(normalizedModelId)) {
+    return MAX_MUSE_VIDEO_INPUT_IMAGES;
+  }
+  if (isKling45VideoModelId(normalizedModelId)) {
     return 1;
   }
   if (isGeminiOmniVideoModelId(normalizedModelId)) {

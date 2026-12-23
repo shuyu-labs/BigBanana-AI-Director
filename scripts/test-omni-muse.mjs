@@ -40,7 +40,7 @@ const pngImage = (index) => `data:image/png;base64,${Buffer.concat([
 ]).toString('base64')}`;
 const videoBytes = 'offline-video-bytes';
 const videoDataUrl = `data:video/mp4;base64,${Buffer.from(videoBytes).toString('base64')}`;
-const request = (model = 'muse-video', overrides = {}) => ({
+const request = (model = 'muse-video-2', overrides = {}) => ({
   prompt: 'A kite rises over a quiet field.',
   aspectRatio: '16:9',
   duration: 5,
@@ -109,9 +109,10 @@ try {
 
   await test('catalogs, pricing, default durations and continuous sliders match the contract', async () => {
     const english = JSON.parse(await readFile(path.join(process.cwd(), 'locales', 'en', 'common.json'), 'utf8'));
-    for (const [id, price, min, max, ratios] of [
-      ['muse-video', 1, 1, 60, ['16:9', '9:16', '1:1']],
-      ['gemini-omni-1.2-flash', 3, 3, 15, ['16:9', '9:16']],
+    for (const [id, price, min, max, ratios, perSecond] of [
+      ['muse-video-2', '0.3', 5, 30, ['16:9', '9:16'], true],
+      ['kling-4.5', '0.6', 3, 45, ['16:9', '9:16', '1:1'], true],
+      ['gemini-omni-1.2-flash', '3', 3, 15, ['16:9', '9:16'], false],
     ]) {
       const model = api.BUILTIN_VIDEO_MODELS.find((item) => item.id === id);
       const legacy = api.AVAILABLE_VIDEO_MODELS.find((item) => item.value === id);
@@ -125,68 +126,131 @@ try {
       assert.deepEqual(model.params.supportedDurations, durations);
       assert.deepEqual(legacy.supportedDurations, durations);
       assert.deepEqual(model.params.supportedAspectRatios, ratios);
-      assert.equal(model.priceHint, `${price}$/次，按次计费，不乘视频秒数`);
+      assert.equal(model.priceHint, perSecond
+        ? `${price}$/秒，按秒计费`
+        : `${price}$/次，按次计费，不乘视频秒数`);
       assert.equal(legacy.priceHint, model.priceHint);
-      assert.equal(english.models.priceHints[id], `$${price}/generation, billed per request, not per second.`);
+      assert.equal(english.models.priceHints[id], perSecond
+        ? `$${price}/sec, billed per second.`
+        : `$${price}/generation, billed per request, not per second.`);
       assert.equal(api.isContinuousVideoDurationRange(durations), true);
       assert.ok(api.getSelectableVideoModels().some((item) => item.id === id));
     }
+    assert.ok(!api.BUILTIN_VIDEO_MODELS.some((item) => item.id === 'muse-video'));
+    assert.ok(!api.AVAILABLE_VIDEO_MODELS.some((item) => item.value === 'muse-video'));
   });
 
-  await test('existing registries acquire the new models without changing active selections', () => {
+  await test('existing registries acquire the new models and migrate legacy muse-video selections', () => {
     const state = api.loadRegistry();
     storage.set('bigbanana_model_registry', JSON.stringify({
       ...state,
-      models: state.models.filter((model) => !['muse-video', 'gemini-omni-1.2-flash'].includes(model.id)),
+      models: state.models.filter((model) => !['muse-video-2', 'kling-4.5', 'gemini-omni-1.2-flash'].includes(model.id)),
     }));
     const loaded = api.loadRegistry();
     assert.deepEqual(loaded.activeModels, state.activeModels);
-    for (const id of ['muse-video', 'gemini-omni-1.2-flash']) {
+    for (const id of ['muse-video-2', 'kling-4.5', 'gemini-omni-1.2-flash']) {
       assert.ok(loaded.models.some((model) => model.id === id));
     }
+    const legacyModel = { ...api.BUILTIN_VIDEO_MODELS.find((model) => model.id === 'muse-video-2'), id: 'muse-video', apiModel: 'muse-video' };
+    storage.set('bigbanana_model_registry', JSON.stringify({
+      ...state,
+      models: [...state.models, legacyModel],
+      activeModels: { ...state.activeModels, video: 'muse-video' },
+    }));
+    const migrated = api.loadRegistry();
+    assert.ok(!migrated.models.some((model) => model.id === 'muse-video'));
+    assert.equal(migrated.activeModels.video, 'muse-video-2');
   });
 
   await test('new models use JSON routing and correct frame/reference capabilities', () => {
-    for (const id of ['muse-video', 'gemini-omni-1.2-flash']) {
+    for (const id of ['muse-video-2', 'kling-4.5', 'gemini-omni-1.2-flash']) {
       assert.equal(api.resolveVideoHandlerId(request(id)), 'omni-muse-async');
       assert.equal(api.resolveVideoHandlerId(request(id, { resolvedProviderId: 'custom-gateway' })), 'omni-muse-async');
     }
-    assert.equal(api.resolveVideoModelRouting('muse-video').family, 'muse');
-    assert.equal(api.resolveVideoModelRouting('muse-video').supportsEndFrame, false);
-    assert.equal(api.prefersStoryboardGridForVideoModel('muse-video'), true);
-    assert.equal(api.supportsReferenceImageVideoInputs('muse-video'), false);
-    assert.equal(api.resolveMaxVideoInputImagesForModel('muse-video'), 1);
+    assert.equal(api.resolveVideoModelRouting('muse-video-2').family, 'muse');
+    assert.equal(api.resolveVideoModelRouting('muse-video-2').supportsEndFrame, false);
+    assert.equal(api.prefersStoryboardGridForVideoModel('muse-video-2'), false);
+    assert.equal(api.supportsReferenceImageVideoInputs('muse-video-2'), true);
+    assert.equal(api.resolveMaxVideoInputImagesForModel('muse-video-2'), 10);
+    assert.equal(api.resolveVideoModelRouting('kling-4.5').family, 'kling');
+    assert.equal(api.resolveVideoModelRouting('kling-4.5').supportsEndFrame, false);
+    assert.equal(api.prefersStoryboardGridForVideoModel('kling-4.5'), true);
+    assert.equal(api.supportsReferenceImageVideoInputs('kling-4.5'), false);
+    assert.equal(api.resolveMaxVideoInputImagesForModel('kling-4.5'), 1);
     assert.equal(api.resolveVideoModelRouting('gemini-omni-1.2-flash').family, 'gemini-omni');
     assert.equal(api.resolveVideoModelRouting('gemini-omni-1.2-flash').supportsEndFrame, false);
     assert.equal(api.supportsReferenceImageVideoInputs('gemini-omni-1.2-flash'), true);
     assert.equal(api.resolveMaxVideoInputImagesForModel('gemini-omni-1.2-flash'), 10);
     assert.equal(api.resolveVideoHandlerId(request('sora-2')), 'sora-async');
     assert.equal(api.resolveVideoHandlerId(request('viduq3-turbo')), 'vidu-antsk-async');
-    assert.equal(api.routeVideoFrameInputs('muse-video', image(1), image(2)).ignoredEndFrame, true);
+    assert.equal(api.routeVideoFrameInputs('muse-video-2', image(1), image(2)).ignoredEndFrame, true);
+    assert.equal(api.routeVideoFrameInputs('kling-4.5', image(1), image(2)).ignoredEndFrame, true);
     assert.equal(api.routeVideoFrameInputs('gemini-omni-1.2-flash', image(1), image(2)).ignoredEndFrame, true);
   });
 
-  await test('Muse JSON has numeric duration, automatic resolution and only a single image', () => {
-    for (let duration = 1; duration <= 60; duration++) {
-      assert.deepEqual(api.buildOmniMuseVideoPayload(request('muse-video', { duration, aspectRatio: '1:1' })), {
-        model: 'muse-video',
+  await test('Muse Video 2 JSON uses reference_images multi-reference with 720p and 5-30 seconds', () => {
+    for (let duration = 5; duration <= 30; duration++) {
+      assert.deepEqual(api.buildOmniMuseVideoPayload(request('muse-video-2', { duration, aspectRatio: '9:16' })), {
+        model: 'muse-video-2',
         prompt: 'A kite rises over a quiet field.',
         duration,
-        aspect_ratio: '1:1',
-        resolution: 'auto',
+        aspect_ratio: '9:16',
+        resolution: '720p',
       });
     }
-    assert.equal(api.buildOmniMuseVideoPayload(request('muse-video', { preparedStartImage: image(1) })).image, image(1));
+    const withStartImage = api.buildOmniMuseVideoPayload(request('muse-video-2', { preparedStartImage: image(1) }));
+    assert.deepEqual(withStartImage.reference_images, [image(1)]);
+    assert.match(withStartImage.prompt, /@1/);
+    assert.ok(!Object.hasOwn(withStartImage, 'image'));
+    assert.ok(!Object.hasOwn(withStartImage, 'image_url'));
+    const withReferences = api.buildOmniMuseVideoPayload(request('muse-video-2', {
+      preparedStartImage: image(1),
+      preparedReferenceImages: [image(2), image(3)],
+      referenceAnnotations: ['Scene', 'Character'],
+    }));
+    assert.deepEqual(withReferences.reference_images, [image(1), image(2), image(3)]);
+    assert.match(withReferences.prompt, /@1/);
+    assert.match(withReferences.prompt, /@3/);
+    const subjects = api.buildOmniMuseVideoPayload(request('muse-video-2', {
+      preparedReferenceSubjects: [{ name: 'Character', images: [image(1), image(2)] }],
+    }));
+    assert.deepEqual(subjects.reference_images, [image(1), image(2)]);
+    assert.throws(() => api.buildOmniMuseVideoPayload(request('muse-video-2', {
+      preparedStartImage: image(0),
+      preparedReferenceImages: Array.from({ length: 10 }, (_, index) => image(index + 1)),
+    })), /10/);
+    assert.equal(api.buildOmniMuseVideoPayload(request('muse-video')).model, 'muse-video-2');
+    for (const overrides of [
+      { preparedEndImage: image(2) },
+    ]) {
+      assert.throws(() => api.buildOmniMuseVideoPayload(request('muse-video-2', overrides)), /Muse/);
+    }
+  });
+
+  await test('Kling 4.5 JSON sends 1080p, 3-45 seconds and an optional single image_url frame', () => {
+    for (const [duration, aspectRatio] of [[3, '16:9'], [5, '9:16'], [45, '1:1']]) {
+      assert.deepEqual(api.buildOmniMuseVideoPayload(request('kling-4.5', { duration, aspectRatio })), {
+        model: 'kling-4.5',
+        prompt: 'A kite rises over a quiet field.',
+        duration,
+        aspect_ratio: aspectRatio,
+        resolution: '1080p',
+      });
+    }
+    const withStartImage = api.buildOmniMuseVideoPayload(request('kling-4.5', { preparedStartImage: image(1) }));
+    assert.equal(withStartImage.image_url, image(1));
+    assert.ok(!Object.hasOwn(withStartImage, 'image'));
+    assert.ok(!Object.hasOwn(withStartImage, 'input_reference'));
     for (const overrides of [
       { preparedEndImage: image(2) },
       { preparedReferenceImages: [image(2)] },
       { preparedReferenceSubjects: [{ name: 'Character', images: [image(2)] }] },
     ]) {
-      assert.throws(() => api.buildOmniMuseVideoPayload(request('muse-video', overrides)), /Muse/);
+      assert.throws(() => api.buildOmniMuseVideoPayload(request('kling-4.5', overrides)), /Kling/);
     }
   });
 
-  await test('Muse shares Sora first-frame and sequential grid prompts without exceeding short duration budgets', () => {
+  await test('Kling 4.5 shares Sora grid prompts while Muse Video 2 uses reference prompts without exceeding short duration budgets', () => {
     const grid = {
       layout: { cols: 3, rows: 3, panelCount: 9 },
       panels: Array.from({ length: 9 }, (_, index) => ({
@@ -196,14 +260,16 @@ try {
     for (const language of ['English', '中文']) {
       const args = ['A kite rises.', 'Dolly forward', language, '3d-animation', grid, 5];
       const sora = api.buildVideoPrompt(args[0], args[1], 'sora-2', ...args.slice(2));
-      const muse = api.buildVideoPrompt(args[0], args[1], 'muse-video', ...args.slice(2));
-      assert.equal(muse, sora);
-      assert.match(muse, /\[FULLSCREEN\]/);
-      assert.match(muse, /Kite movement 9/);
-      assert.equal(
-        api.buildVideoPrompt(args[0], args[1], 'muse-video', language, '3d-animation'),
-        api.buildVideoPrompt(args[0], args[1], 'sora-2', language, '3d-animation')
-      );
+      const routed = api.buildVideoPrompt(args[0], args[1], 'kling-4.5', ...args.slice(2));
+      assert.equal(routed, sora);
+      assert.match(routed, /\[FULLSCREEN\]/);
+      assert.match(routed, /Kite movement 9/);
+      for (const model of ['muse-video-2', 'kling-4.5']) {
+        assert.equal(
+          api.buildVideoPrompt(args[0], args[1], model, language, '3d-animation'),
+          api.buildVideoPrompt(args[0], args[1], 'sora-2', language, '3d-animation')
+        );
+      }
     }
     const templates = {
       ...api.DEFAULT_PROMPT_TEMPLATE_CONFIG,
@@ -212,11 +278,12 @@ try {
         sora2NineGridEnglish: 'Each panel: {secondsPerPanel} seconds.\n{panelDescriptions}',
       },
     };
-    const shortPrompt = api.buildVideoPrompt('A kite rises.', '', 'muse-video', 'English', '3d-animation', grid, 1, undefined, templates);
+    const shortPrompt = api.buildVideoPrompt('A kite rises.', '', 'kling-4.5', 'English', '3d-animation', grid, 1, undefined, templates);
     const secondsPerPanel = Number(shortPrompt.match(/Each panel: ([\d.]+)/)[1]);
     assert.ok(secondsPerPanel > 0 && secondsPerPanel * 9 <= 1);
-    assert.equal(api.resolveShotVideoInputMode({ videoModel: 'muse-video' }), 'storyboard-grid');
-    assert.equal(api.resolveShotVideoInputMode({ videoModel: 'muse-video', videoInputMode: 'keyframes' }), 'keyframes');
+    assert.equal(api.resolveShotVideoInputMode({ videoModel: 'muse-video-2' }), 'keyframes');
+    assert.equal(api.resolveShotVideoInputMode({ videoModel: 'muse-video-2', videoInputMode: 'storyboard-grid' }), 'storyboard-grid');
+    assert.equal(api.resolveShotVideoInputMode({ videoModel: 'kling-4.5' }), 'storyboard-grid');
     assert.equal(api.resolveShotVideoInputMode({ videoModel: 'gemini-omni-1.2-flash' }), 'keyframes');
   });
 
@@ -259,7 +326,8 @@ try {
 
   await test('invalid durations, prompts, ratios and mixed Omni inputs are explicitly rejected', () => {
     for (const [model, durations] of [
-      ['muse-video', [0, 61, 2.5, '10', NaN]],
+      ['muse-video-2', [0, 4, 31, 2.5, '10', NaN]],
+      ['kling-4.5', [0, 2, 46, 2.5, '10', NaN]],
       ['gemini-omni-1.2-flash', [2, 16, 2.5, '10', NaN]],
     ]) {
       for (const duration of durations) {
@@ -268,6 +336,8 @@ try {
       assert.throws(() => api.buildOmniMuseVideoPayload(request(model, { prompt: ' ' })), /不能为空|empty/);
       assert.throws(() => api.buildOmniMuseVideoPayload(request(model, { aspectRatio: '4:3' })), /画幅|aspect ratio/);
     }
+    assert.throws(() => api.buildOmniMuseVideoPayload(request('muse-video-2', { aspectRatio: '1:1' })), /画幅|aspect ratio/);
+    assert.throws(() => api.buildOmniMuseVideoPayload(request('kling-4.5', { aspectRatio: '21:9' })), /画幅|aspect ratio/);
     assert.throws(() => api.buildOmniMuseVideoPayload(request('gemini-omni-1.2-flash', { aspectRatio: '1:1' })), /画幅|aspect ratio/);
     assert.throws(() => api.buildOmniMuseVideoPayload(request('gemini-omni-1.2-flash', { preparedEndImage: image(2) })), /尾帧|end frame/);
     assert.throws(() => api.buildOmniMuseVideoPayload(request('gemini-omni-1.2-flash', {
@@ -355,7 +425,7 @@ try {
     assert.ok(!Object.hasOwn(body, 'last_frame'));
   });
 
-  await test('Muse sends a single grid image and sequential fullscreen prompt without asset arrays', async () => {
+  await test('Muse Video 2 sends reference_images multi-reference while Kling 4.5 sends a single image_url frame', async () => {
     configureRegistry(api);
     const grid = {
       layout: { cols: 3, rows: 3, panelCount: 9 },
@@ -363,32 +433,55 @@ try {
         index, shotSize: 'medium', cameraAngle: 'eye-level', description: `Kite movement ${index + 1}.`,
       })),
     };
-    const prompt = api.buildVideoPrompt('A kite rises.', 'Dolly forward', 'muse-video', 'English', '3d-animation', grid, 5);
-    const frames = api.routeVideoFrameInputs('muse-video', png, pngImage(1), 'storyboard-grid');
-    let body;
-    globalThis.fetch = async (url, init) => {
-      if (init.method === 'POST') {
-        body = JSON.parse(init.body);
-        return response({ id: 'task_grid', status: 'pending' });
-      }
-      return url.endsWith('/content')
-        ? new Response(videoBytes, { headers: { 'Content-Type': 'video/mp4' } })
-        : response({ id: 'task_grid', status: 'completed' });
+    const createMock = (onBody) => {
+      globalThis.fetch = async (url, init) => {
+        if (init.method === 'POST') {
+          onBody(JSON.parse(init.body));
+          return response({ id: 'task_grid', status: 'pending' });
+        }
+        return url.endsWith('/content')
+          ? new Response(videoBytes, { headers: { 'Content-Type': 'video/mp4' } })
+          : response({ id: 'task_grid', status: 'completed' });
+      };
     };
-    assert.equal(await api.generateVideo(prompt, frames.startImage, frames.endImage, 'muse-video', '16:9', 5), videoDataUrl);
-    assert.equal(body.image, png);
-    assert.match(body.prompt, /\[FULLSCREEN\]/);
-    assert.match(body.prompt, /Kite movement 9/);
-    for (const field of ['image_references', 'images', 'first_frame', 'last_frame']) {
-      assert.ok(!Object.hasOwn(body, field));
+    let museBody;
+    createMock((body) => { museBody = body; });
+    const museFrames = api.routeVideoFrameInputs('muse-video-2', png, pngImage(9), 'keyframes');
+    assert.equal(museFrames.endImage, undefined);
+    assert.equal(await api.generateVideo(
+      'A kite rises.', museFrames.startImage, museFrames.endImage, 'muse-video-2', '16:9', 5,
+      { referenceImages: [pngImage(1), pngImage(2)], referenceAnnotations: ['Scene', 'Character'] }
+    ), videoDataUrl);
+    assert.equal(museBody.model, 'muse-video-2');
+    assert.equal(museBody.resolution, '720p');
+    assert.deepEqual(museBody.reference_images, [png, pngImage(1), pngImage(2)]);
+    assert.match(museBody.prompt, /@1/);
+    assert.match(museBody.prompt, /@3/);
+    for (const field of ['image', 'image_url', 'image_references', 'images', 'first_frame', 'last_frame', 'input_reference']) {
+      assert.ok(!Object.hasOwn(museBody, field));
+    }
+
+    let klingBody;
+    createMock((body) => { klingBody = body; });
+    const prompt = api.buildVideoPrompt('A kite rises.', 'Dolly forward', 'kling-4.5', 'English', '3d-animation', grid, 5);
+    const frames = api.routeVideoFrameInputs('kling-4.5', png, pngImage(1), 'storyboard-grid');
+    assert.equal(await api.generateVideo(prompt, frames.startImage, frames.endImage, 'kling-4.5', '16:9', 5), videoDataUrl);
+    assert.equal(klingBody.model, 'kling-4.5');
+    assert.equal(klingBody.resolution, '1080p');
+    assert.equal(klingBody.image_url, png);
+    assert.match(klingBody.prompt, /\[FULLSCREEN\]/);
+    assert.match(klingBody.prompt, /Kite movement 9/);
+    for (const field of ['image', 'reference_images', 'image_references', 'images', 'first_frame', 'last_frame', 'input_reference']) {
+      assert.ok(!Object.hasOwn(klingBody, field));
     }
   });
 
   await test('public generation entrypoint creates JSON, polls and downloads authenticated content', async () => {
     configureRegistry(api);
-    for (const [model, duration, end] of [
-      ['muse-video', 60, undefined],
-      ['gemini-omni-1.2-flash', 15, undefined],
+    for (const [model, duration, resolution, imageField] of [
+      ['muse-video-2', 30, '720p', 'reference_images'],
+      ['kling-4.5', 45, '1080p', 'image_url'],
+      ['gemini-omni-1.2-flash', 15, '720p', 'image_references'],
     ]) {
       const calls = [];
       globalThis.fetch = async (url, init) => {
@@ -401,16 +494,20 @@ try {
           assert.equal(payload.duration, duration);
           assert.equal(typeof payload.duration, 'number');
           assert.equal(payload.aspect_ratio, '9:16');
+          assert.equal(payload.resolution, resolution);
           assert.ok(!Object.hasOwn(payload, 'seconds'));
           assert.ok(!Object.hasOwn(payload, 'input_reference'));
-          if (model === 'muse-video') {
-            assert.equal(payload.image, png);
-            assert.equal(payload.resolution, 'auto');
-          } else {
+          if (imageField === 'image_url') {
+            assert.equal(payload.image_url, png);
+          } else if (imageField === 'reference_images') {
+            assert.deepEqual(payload.reference_images, [png]);
+            for (const field of ['image', 'image_url', 'image_references', 'first_frame', 'last_frame', 'input_reference']) {
+              assert.ok(!Object.hasOwn(payload, field));
+            }
+          } else if (imageField === 'image_references') {
             assert.deepEqual(payload.image_references, [png]);
             assert.ok(!Object.hasOwn(payload, 'first_frame'));
             assert.ok(!Object.hasOwn(payload, 'last_frame'));
-            assert.equal(payload.resolution, '720p');
           }
           return response({ id: 'task_local', status: 'pending' });
         }
@@ -425,7 +522,7 @@ try {
           output: { url: '/v1/videos/task_local/content' },
         });
       };
-      assert.equal(await api.generateVideo('A kite rises.', png, end, model, '9:16', duration), videoDataUrl);
+      assert.equal(await api.generateVideo('A kite rises.', png, undefined, model, '9:16', duration), videoDataUrl);
       assert.deepEqual(calls.map(([url, init]) => [url, init.method]), [
         ['/api/antsk-proxy/v1/videos', 'POST'],
         ['/api/antsk-proxy/v1/videos/task_local', 'GET'],
@@ -489,7 +586,7 @@ try {
     configureRegistry(api);
     let calls = 0;
     globalThis.fetch = async () => { calls++; throw new Error('unexpected submit'); };
-    await assert.rejects(api.generateVideo('Test', png, png, 'muse-video', '16:9', 5, undefined, context));
+    await assert.rejects(api.generateVideo('Test', png, png, 'muse-video-2', '16:9', 5, undefined, context));
     assert.equal(calls, 0);
     assert.deepEqual(api.getTasks(context.episodeId), []);
   });
@@ -497,7 +594,7 @@ try {
     configureRegistry(api);
     let cancelled = false, calls = 0;
     globalThis.fetch = async () => { calls++; throw new Error('unexpected submit'); };
-    const pending = api.generateVideo('Pending input', png, undefined, 'muse-video', '16:9', 5, undefined,
+    const pending = api.generateVideo('Pending input', png, undefined, 'muse-video-2', '16:9', 5, undefined,
       { ...context, shouldCancel: () => cancelled });
     cancelled = true;
     await assert.rejects(pending, /AUTO_PRODUCTION_CANCELLED/);
@@ -514,7 +611,7 @@ try {
       return url.endsWith('/content') ? new Response(videoBytes, { headers: { 'Content-Type': 'video/mp4' } })
         : response({ status: 'completed' });
     };
-    await assert.rejects(api.generateVideo('Request', png, undefined, 'muse-video', '16:9', 5, undefined, context));
+    await assert.rejects(api.generateVideo('Request', png, undefined, 'muse-video-2', '16:9', 5, undefined, context));
     const [job] = api.getTasks(context.episodeId);
     assert.equal(job.status, 'unknown');
     assert.equal(job.taskId, 'retained');
@@ -538,7 +635,7 @@ try {
       if (url.endsWith('/content')) return new Response(videoBytes, { headers: { 'Content-Type': 'video/mp4' } });
       return response({ id: 'remote-003', status: 'completed', video_id: 'remote-003' });
     };
-    const send = () => api.generateVideo('Local test content.', png, undefined, 'muse-video', '16:9', 5, undefined, context);
+    const send = () => api.generateVideo('Local test content.', png, undefined, 'muse-video-2', '16:9', 5, undefined, context);
     await assert.rejects(send());
     const [job] = api.getTasks('episode');
     assert.equal(job.status, 'unknown');
@@ -567,7 +664,7 @@ try {
     configureRegistry(api);
     let attempts = 0;
     globalThis.fetch = async () => { attempts++; throw new Error('connection lost'); };
-    const run = () => api.generateVideo('Pending request', png, undefined, 'muse-video', '16:9', 5, undefined, context);
+    const run = () => api.generateVideo('Pending request', png, undefined, 'muse-video-2', '16:9', 5, undefined, context);
     await assert.rejects(run());
     const [job] = api.getTasks('episode');
     assert.equal(job.status, 'unknown');
@@ -610,7 +707,7 @@ try {
   await test('scoped approvals retain the episode numbering of noncanonical shot IDs', () => {
     configureRegistry(api);
     const project = { id: 'episode', scriptData: fixture, shots: ['left', 'right'].map(id => ({
-      id, characters: [], keyframes: [], actionSummary: 'Still', sceneId: 'one', videoModel: 'muse-video',
+      id, characters: [], keyframes: [], actionSummary: 'Still', sceneId: 'one', videoModel: 'muse-video-2',
     })) };
     const scoped = api.buildAutoProductionPlan(project, 'shots', new Set(['right']));
     assert.deepEqual(scoped.shots.map(shot => [shot.shotId, shot.shotLabel]), [['right', 'SHOT 002']]);
@@ -619,38 +716,38 @@ try {
   });
   await test('model, exact seconds, shot scope and missing panel text are part of the reviewed price', () => {
     configureRegistry(api);
-    const shot = { id: '003', videoModel: 'muse-video', interval: { duration: 7 }, videoInputMode: 'keyframes',
+    const shot = { id: '003', videoModel: 'muse-video-2', interval: { duration: 7 }, videoInputMode: 'keyframes',
       keyframes: [{ type: 'start', imageUrl: png }], characters: [], sceneId: 'one' };
     const project = { id: 'episode', scriptData: fixture, shots: [shot] };
     const change = (plan, update) => api.applyManualAutoProductionShotOverride(project, plan, '003', update);
     const scoped = api.buildAutoProductionPlan(project, 'shots');
     assert.equal(scoped.shots[0].duration, 7);
     assert.equal(scoped.summary.remainingImageCount, 0, 'do not bill unrelated episode assets');
-    const input = { limit: '1', video: '', text: '', image: '0.20' };
-    assert.equal(api.quoteProduction(scoped, input).known, 1000000);
+    const input = { limit: '3', video: '', text: '', image: '0.20' };
+    assert.equal(api.quoteProduction(scoped, input).known, 2100000);
     const seconds = change(scoped, { modelId: 'sora-2', duration: 9 });
     assert.equal(api.quoteProduction(seconds, input).videos[0].amount, 900000);
     const grid = change(scoped, { mode: 'storyboard-grid', panelCount: 4 });
     const unpriced = api.quoteProduction(grid, { ...input, limit: '2' });
     assert.equal(unpriced.complete, false);
-    const rates = { ...input, limit: '1.200001', text: '0.000001' };
+    const rates = { ...input, limit: '2.300001', text: '0.000001' };
     const quote = api.quoteProduction(grid, rates);
-    assert.equal(quote.known, 1200001);
+    assert.equal(quote.known, 2300001);
     assert.equal(quote.valid, true);
     const approval = { input: rates, trial: false, quoteId: quote.quoteId };
     assert.throws(() => api.authorizeProduction(change(grid, { panelCount: 6 }), approval));
     assert.throws(() => api.authorizeProduction(grid, { ...approval, trial: true }));
-    for (const limit of ['0', '-1', '1.2', '1.2000001']) {
+    for (const limit of ['0', '-1', '2.3', '2.3000001']) {
       assert.equal(api.quoteProduction(grid, { ...rates, limit }).valid, false);
     }
   });
   await test('stopping a batch blocks dispatch and the next authorization is isolated; rejected advice is not retried', async () => {
     configureRegistry(api);
     const project = { id: 'episode', scriptData: fixture, shots: [
-      { id: '003', videoModel: 'muse-video', actionSummary: 'Look up.', keyframes: [], characters: [], sceneId: 'one' },
+      { id: '003', videoModel: 'muse-video-2', actionSummary: 'Look up.', keyframes: [], characters: [], sceneId: 'one' },
     ] };
     const plan = api.buildAutoProductionPlan(project, 'shots');
-    const input = { limit: '2', image: '0.1', text: '0.1', video: '' };
+    const input = { limit: '3', image: '0.1', text: '0.1', video: '' };
     const approval = { input, trial: false, quoteId: api.quoteProduction(plan, input).quoteId };
     let posts = 0;
     globalThis.fetch = async (url, init) => {
@@ -659,7 +756,7 @@ try {
     };
     const batch = api.authorizeProduction(plan, approval);
     try {
-      const pending = api.generateVideo('A kite rises.', png, undefined, 'muse-video', '16:9',
+      const pending = api.generateVideo('A kite rises.', png, undefined, 'muse-video-2', '16:9',
         plan.shots[0].duration, undefined, context);
       batch.stop();
       await assert.rejects(pending);
@@ -687,13 +784,13 @@ try {
   });
   await test('only unmade media is quoted; trial omits the asset batch, unknown rates and excess spend block submission', async () => {
     configureRegistry(api);
-    const shot = { id: '003', actionSummary: 'Look up.', videoModel: 'muse-video', cameraMovement: 'static',
+    const shot = { id: '003', actionSummary: 'Look up.', videoModel: 'muse-video-2', cameraMovement: 'static',
       keyframes: [{ type: 'start', imageUrl: png }], characters: [], sceneId: 'one' };
     const project = { id: 'episode', scriptData: fixture, shots: [
       { ...shot, id: '001', interval: { videoUrl: 'done.mp4' } }, shot,
     ] };
     const plan = api.applyManualAutoProductionShotOverride(project, api.buildAutoProductionPlan(project), '003', { mode: 'keyframes' });
-    const input = { limit: '1', video: '', text: '', image: '' };
+    const input = { limit: '2.4', video: '', text: '', image: '' };
     const full = api.quoteProduction(plan, input);
     assert.equal(full.valid, false);
     assert.equal(full.unknownImages, true);
@@ -717,7 +814,7 @@ try {
       return new Response(videoBytes, { headers: { 'Content-Type': 'video/mp4' } });
     };
     try {
-      const run = () => api.generateVideo('A kite rises.', png, undefined, 'muse-video', '16:9',
+      const run = () => api.generateVideo('A kite rises.', png, undefined, 'muse-video-2', '16:9',
         trial.shots[0].duration, undefined, context);
       assert.equal(await run(), videoDataUrl);
       await assert.rejects(run());
@@ -726,7 +823,7 @@ try {
   });
   await test('new model calls without an explicit duration use the five-second default', async () => {
     configureRegistry(api);
-    for (const model of ['muse-video', 'gemini-omni-1.2-flash']) {
+    for (const model of ['muse-video-2', 'kling-4.5', 'gemini-omni-1.2-flash']) {
       let body;
       globalThis.fetch = async (url, init) => {
         if (init.method === 'POST') {

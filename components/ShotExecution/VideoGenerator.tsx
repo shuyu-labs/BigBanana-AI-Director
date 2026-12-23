@@ -222,6 +222,8 @@ const VideoGenerator: React.FC<VideoGeneratorProps> = ({
   const routingLabel =
     modelRouting.family === 'muse'
       ? 'Muse'
+      : modelRouting.family === 'kling'
+        ? 'Kling'
       : modelRouting.family === 'gemini-omni'
         ? 'Gemini Omni'
       : modelRouting.family === 'bach-openai'
@@ -267,10 +269,10 @@ const VideoGenerator: React.FC<VideoGeneratorProps> = ({
 
   const getRecommendedModeLabel = (modelId: string): string => {
     const routing = resolveVideoModelRouting(modelId);
-    if (routing.family === 'gemini-omni') {
+    if (routing.family === 'gemini-omni' || routing.family === 'muse') {
       return t('video.model.recommendedMode.omni');
     }
-    if (routing.family === 'muse') {
+    if (routing.family === 'kling') {
       return t('video.model.recommendedMode.gridOrStart');
     }
     if (supportsReferenceImageVideoInputs(modelId)) {

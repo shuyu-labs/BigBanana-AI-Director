@@ -1,11 +1,14 @@
 import {
   DEFAULT_VIDEO_PARAMS_GEMINI_OMNI,
-  DEFAULT_VIDEO_PARAMS_MUSE,
+  DEFAULT_VIDEO_PARAMS_KLING_4_5,
+  DEFAULT_VIDEO_PARAMS_MUSE_2,
 } from '../../../../types/model';
 import {
   isGeminiOmniVideoModelId,
+  isKling45VideoModelId,
   isMuseVideoModelId,
   MAX_GEMINI_OMNI_VIDEO_INPUT_IMAGES,
+  MAX_MUSE_VIDEO_INPUT_IMAGES,
 } from '../../../videoModelCapabilities';
 import {
   ASYNC_VIDEO_CREATE_TIMEOUT_MS,
@@ -28,20 +31,28 @@ interface OmniMuseVideoPayload {
   prompt: string;
   duration: ResolvedVideoGenerationRequest['duration'];
   aspect_ratio: ResolvedVideoGenerationRequest['aspectRatio'];
-  resolution: 'auto' | '720p';
-  image?: string;
+  resolution: '720p' | '1080p';
+  image_url?: string;
+  reference_images?: string[];
   image_references?: string[];
 }
 
 export const buildOmniMuseVideoPayload = (
   request: ResolvedVideoGenerationRequest
 ): OmniMuseVideoPayload => {
-  const model = request.requestModel || request.resolvedVideoModelId;
-  const isMuse = isMuseVideoModelId(model);
-  if (!isMuse && !isGeminiOmniVideoModelId(model)) {
-    throw new Error(tv('videoGateway.unsupportedModel', { model }));
+  const rawModel = request.requestModel || request.resolvedVideoModelId;
+  const isMuse = isMuseVideoModelId(rawModel);
+  const isKling = isKling45VideoModelId(rawModel);
+  const isOmni = isGeminiOmniVideoModelId(rawModel);
+  if (!isMuse && !isKling && !isOmni) {
+    throw new Error(tv('videoGateway.unsupportedModel', { model: rawModel }));
   }
-  const profile = isMuse ? DEFAULT_VIDEO_PARAMS_MUSE : DEFAULT_VIDEO_PARAMS_GEMINI_OMNI;
+  const model = isMuse ? 'muse-video-2' : isKling ? 'kling-4.5' : rawModel;
+  const profile = isMuse
+    ? DEFAULT_VIDEO_PARAMS_MUSE_2
+    : isKling
+      ? DEFAULT_VIDEO_PARAMS_KLING_4_5
+      : DEFAULT_VIDEO_PARAMS_GEMINI_OMNI;
   if (!Number.isInteger(request.duration) || !profile.supportedDurations.includes(request.duration)) {
     throw new Error(tv('videoGateway.invalidDuration', {
       model,
@@ -71,14 +82,37 @@ export const buildOmniMuseVideoPayload = (
     prompt: request.prompt,
     duration: request.duration,
     aspect_ratio: request.aspectRatio,
-    resolution: isMuse ? 'auto' : '720p',
+    resolution: isKling ? '1080p' : '720p',
   };
 
   if (isMuse) {
-    if (request.preparedEndImage || references.length > 0) {
-      throw new Error(tv('videoGateway.museSingleFrame'));
+    if (request.preparedEndImage) {
+      throw new Error(tv('videoGateway.museReferenceOnly'));
     }
-    if (request.preparedStartImage) payload.image = request.preparedStartImage;
+    // Muse Video 2 只接受 reference_images 参考图数组，拒绝 image / input_reference / image_url 等单帧字段。
+    // 首帧或九宫格整图作为第一张参考图，与场景/角色/道具参考图一起放入数组（含首帧最多 10 张）。
+    const items = dedupeReferenceItems([
+      { image: request.preparedStartImage, annotation: request.startImageAnnotation || 'Opening composition.' },
+      ...references,
+    ]);
+    if (items.length > 0) {
+      if (items.length > MAX_MUSE_VIDEO_INPUT_IMAGES) {
+        throw new Error(tv('videoGateway.tooManyReferences', { count: MAX_MUSE_VIDEO_INPUT_IMAGES }));
+      }
+      payload.reference_images = items.map((item) => item.image);
+      payload.prompt = buildPromptWithCompactImageAnnotations(
+        request.prompt,
+        items.map((item, index) => item.annotation || `Reference image ${index + 1}.`)
+      );
+    }
+    return payload;
+  }
+
+  if (isKling) {
+    if (request.preparedEndImage || references.length > 0) {
+      throw new Error(tv('videoGateway.klingSingleFrame'));
+    }
+    if (request.preparedStartImage) payload.image_url = request.preparedStartImage;
     return payload;
   }
 

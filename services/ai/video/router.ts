@@ -3,6 +3,7 @@ import { isSoraCompatibleVideoModel } from './shared';
 import {
   isDoubaoOpenAiVideoModelId,
   isGeminiOmniVideoModelId,
+  isKling45VideoModelId,
   isMuseVideoModelId,
   isSophnetReferenceVideoModelId,
   isDoubaoVideoModelId,
@@ -15,7 +16,11 @@ import {
 export const resolveVideoHandlerId = (
   request: ResolvedVideoGenerationRequest
 ): VideoHandlerId => {
-  if (isMuseVideoModelId(request.normalizedRequestModel) || isGeminiOmniVideoModelId(request.normalizedRequestModel)) {
+  if (
+    isMuseVideoModelId(request.normalizedRequestModel) ||
+    isKling45VideoModelId(request.normalizedRequestModel) ||
+    isGeminiOmniVideoModelId(request.normalizedRequestModel)
+  ) {
     return 'omni-muse-async';
   }
 

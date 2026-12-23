@@ -9,7 +9,8 @@ import {
   DEFAULT_CHAT_MODEL_ID,
   DEFAULT_IMAGE_MODEL_ID,
   DEFAULT_VIDEO_PARAMS_BACH,
-  DEFAULT_VIDEO_PARAMS_MUSE,
+  DEFAULT_VIDEO_PARAMS_MUSE_2,
+  DEFAULT_VIDEO_PARAMS_KLING_4_5,
   DEFAULT_VIDEO_PARAMS_GEMINI_OMNI,
   DEFAULT_VIDEO_PARAMS_VIDU_Q3_ANTSK,
   DEFAULT_VIDEO_PARAMS_VIDU_Q4,
@@ -110,7 +111,14 @@ export const loadModelConfig = (): ModelManagerState => {
       }
       // 下架模型的旧选择回退到默认视频模型。
       const videoModelName = parsed.currentConfig?.videoModel?.modelName || '';
-      if (
+      if (String(videoModelName).trim().toLowerCase() === 'muse-video') {
+        parsed.currentConfig.videoModel = {
+          ...parsed.currentConfig.videoModel,
+          modelName: 'muse-video-2',
+          endpoint: '/v1/videos',
+        };
+        shouldPersistMigration = true;
+      } else if (
         isLegacyVeoVideoModelId(videoModelName) ||
         isVeoFastVideoModelId(videoModelName) ||
         ['bigbanana-2.5', 'gemini-omni-flash'].includes(String(videoModelName).trim().toLowerCase())
@@ -461,7 +469,8 @@ const SORA_VIDEO_DURATIONS: VideoDuration[] = [4, 5, 6, 7, 8, 9, 10, 11, 12];
 const SEEDANCE_VIDEO_DURATIONS: VideoDuration[] = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 
 export const AVAILABLE_VIDEO_MODELS = [
-  { name: 'Muse Video', value: 'muse-video', type: 'sora' as const, description: '首帧或九宫格顺序镜头模式，期望时长 1-60 秒，默认 5 秒，分辨率自动决定', priceHint: '1$/次，按次计费，不乘视频秒数', supportedDurations: DEFAULT_VIDEO_PARAMS_MUSE.supportedDurations },
+  { name: 'Muse Video 2', value: 'muse-video-2', type: 'sora' as const, description: '支持 5-30 秒，默认 5 秒、720p、16:9 / 9:16；图片仅通过 reference_images 多参考图数组传入', priceHint: '0.3$/秒，按秒计费', supportedDurations: DEFAULT_VIDEO_PARAMS_MUSE_2.supportedDurations },
+  { name: 'Kling 4.5', value: 'kling-4.5', type: 'sora' as const, description: '支持 3-45 秒，默认 5 秒、1080p，支持 16:9 / 9:16 / 1:1，可传单张首帧', priceHint: '0.6$/秒，按秒计费', supportedDurations: DEFAULT_VIDEO_PARAMS_KLING_4_5.supportedDurations },
   { name: 'Gemini Omni 1.2 Flash', value: 'gemini-omni-1.2-flash', type: 'sora' as const, description: '支持 3-15 秒，默认 5 秒、720p；多参考图模式，首帧与场景/角色/道具合计最多 10 张，不传尾帧', priceHint: '3$/次，按次计费，不乘视频秒数', supportedDurations: DEFAULT_VIDEO_PARAMS_GEMINI_OMNI.supportedDurations },
   { name: 'Sora-2', value: 'sora-2', type: 'sora' as const, description: '不支持真人，更适合动画内容，支持 4-12 秒', priceHint: '价格便宜，动画效果好', supportedDurations: SORA_VIDEO_DURATIONS },
   { name: 'Doubao Seedance 2.0 Mini', value: 'doubao-seedance-2-0-mini', type: 'sora' as const, description: '高性价比多参考图模型，不支持真人，支持 5-15 秒', priceHint: '0.6$/秒，不支持真人，性价比高', supportedDurations: SEEDANCE_VIDEO_DURATIONS },

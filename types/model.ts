@@ -303,18 +303,29 @@ export const DEFAULT_VIDEO_PARAMS_BACH: VideoModelParams = {
   supportedDurations: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
 };
 
-export const DEFAULT_VIDEO_PARAMS_MUSE: VideoModelParams = {
+export const DEFAULT_VIDEO_PARAMS_MUSE_2: VideoModelParams = {
+  mode: 'async',
+  defaultAspectRatio: '16:9',
+  supportedAspectRatios: ['16:9', '9:16'],
+  defaultDuration: 5,
+  supportedDurations: [
+    5, 6, 7, 8, 9, 10,
+    11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+    21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+  ],
+};
+
+export const DEFAULT_VIDEO_PARAMS_KLING_4_5: VideoModelParams = {
   mode: 'async',
   defaultAspectRatio: '16:9',
   supportedAspectRatios: ['16:9', '9:16', '1:1'],
   defaultDuration: 5,
   supportedDurations: [
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+    3, 4, 5, 6, 7, 8, 9, 10,
     11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
     21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
     31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
-    41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
-    51, 52, 53, 54, 55, 56, 57, 58, 59, 60,
+    41, 42, 43, 44, 45,
   ],
 };
 
@@ -714,17 +725,30 @@ export const BUILTIN_IMAGE_MODELS: ImageModelDefinition[] = [
  */
 export const BUILTIN_VIDEO_MODELS: VideoModelDefinition[] = [
   {
-    id: 'muse-video',
-    apiModel: 'muse-video',
-    name: 'Muse Video',
+    id: 'muse-video-2',
+    apiModel: 'muse-video-2',
+    name: 'Muse Video 2',
     type: 'video',
     providerId: 'antsk',
     endpoint: '/v1/videos',
-    description: '通过 /v1/videos JSON 接口异步生成，支持文生视频或单首帧，工作台可用首帧或九宫格顺序镜头模式，期望时长 1-60 秒，默认 5 秒；分辨率自动决定，时长和画幅以实际成片为准。',
-    priceHint: '1$/次，按次计费，不乘视频秒数',
+    description: '通过 /v1/videos JSON 接口异步生成，支持 5-30 秒（默认 5 秒）、720p、16:9 / 9:16；图片仅通过 reference_images 多参考图数组传入。',
+    priceHint: '0.3$/秒，按秒计费',
     isBuiltIn: true,
     isEnabled: true,
-    params: { ...DEFAULT_VIDEO_PARAMS_MUSE },
+    params: { ...DEFAULT_VIDEO_PARAMS_MUSE_2 },
+  },
+  {
+    id: 'kling-4.5',
+    apiModel: 'kling-4.5',
+    name: 'Kling 4.5',
+    type: 'video',
+    providerId: 'antsk',
+    endpoint: '/v1/videos',
+    description: '通过 /v1/videos JSON 接口异步生成，支持 3-45 秒（默认 5 秒）、1080p、16:9 / 9:16 / 1:1，可传单张首帧 image_url。',
+    priceHint: '0.6$/秒，按秒计费',
+    isBuiltIn: true,
+    isEnabled: true,
+    params: { ...DEFAULT_VIDEO_PARAMS_KLING_4_5 },
   },
   {
     id: 'gemini-omni-1.2-flash',
