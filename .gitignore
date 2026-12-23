@@ -45,4 +45,5 @@ test-results/
 .qoder/
 .claude/
 ui-review/
+diag-output/
 *.bak
