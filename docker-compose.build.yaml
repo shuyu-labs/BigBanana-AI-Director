@@ -1,3 +1,4 @@
+# 从源码构建：按当前机器架构原生构建（Apple Silicon 会自动构建 linux/arm64 镜像）
 services:
   web:
     build:

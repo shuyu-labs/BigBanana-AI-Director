@@ -286,6 +286,8 @@ docker-compose logs -f
 docker-compose down
 ```
 
+> **Apple Silicon（M1–M4）说明**：官方镜像目前仅提供 `linux/amd64` 架构，`docker-compose.yaml` 已默认指定 `platform: ${DOCKER_PLATFORM:-linux/amd64}`，Docker Desktop 会自动通过 Rosetta / QEMU 转译运行，可直接使用 `docker-compose up -d`。如需原生 arm64 性能，推荐使用下方「从源码构建」在本机构建 arm64 镜像。后续发布多架构镜像后，可设置 `DOCKER_PLATFORM=linux/arm64` 拉取原生镜像。
+
 ### 更新官方镜像
 
 ```bash
@@ -296,7 +298,7 @@ docker-compose up -d --force-recreate
 
 ### 从源码构建（可选）
 
-仓库包含完整源码与 Dockerfile，也可以直接从源码构建：
+仓库包含完整源码与 Dockerfile，也可以直接从源码构建（按当前机器架构原生构建，Apple Silicon 会自动构建 arm64 镜像）：
 
 ```bash
 git clone https://github.com/shuyu-labs/BigBanana-AI-Director.git

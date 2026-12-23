@@ -1,6 +1,10 @@
+# 官方镜像当前仅提供 linux/amd64 架构。这里固定请求 amd64 镜像，
+# 让 Apple Silicon（M1–M4）上的 Docker Desktop 通过 Rosetta / QEMU 自动转译运行。
+# 后续发布多架构镜像后，可设置 DOCKER_PLATFORM=linux/arm64 拉取原生 arm64 镜像。
 services:
   web:
     image: registry.cn-hangzhou.aliyuncs.com/tree456/bigbanana-ai-director:web-3.5.0
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
     container_name: bigbanana-ai-director-web
     ports:
       - "3005:80"
@@ -12,6 +16,7 @@ services:
 
   media-proxy:
     image: registry.cn-hangzhou.aliyuncs.com/tree456/bigbanana-ai-director:media-3.5.0
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
     container_name: bigbanana-ai-director-media-proxy
     environment:
       MEDIA_PROXY_PORT: "8787"
@@ -26,6 +31,7 @@ services:
 
   new-api-proxy:
     image: registry.cn-hangzhou.aliyuncs.com/tree456/bigbanana-ai-director:newapi-3.5.0
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
     container_name: bigbanana-ai-director-new-api-proxy
     environment:
       NEW_API_PROXY_PORT: "8788"
@@ -38,6 +44,7 @@ services:
 
   cutos-api:
     image: registry.cn-hangzhou.aliyuncs.com/tree456/bigbanana-ai-director:cutos-3.5.0
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
     container_name: bigbanana-ai-director-cutos-api
     environment:
       CUTOS_API_PORT: "8789"

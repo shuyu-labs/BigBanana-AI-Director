@@ -286,6 +286,8 @@ docker-compose logs -f
 docker-compose down
 ```
 
+> **Apple Silicon（M1〜M4）について**：公式イメージは現在 `linux/amd64` のみ提供しています。`docker-compose.yaml` では `platform: ${DOCKER_PLATFORM:-linux/amd64}` を指定しているため、Docker Desktop の Rosetta / QEMU エミュレーションで `docker-compose up -d` がそのまま利用できます。ネイティブ arm64 の性能が必要な場合は、下記「ソースからビルド」でローカルに arm64 イメージを構築することをおすすめします。マルチアーキテクチャイメージ公開後は `DOCKER_PLATFORM=linux/arm64` を設定するとネイティブイメージを取得できます。
+
 ### 公式イメージの更新
 
 ```bash
@@ -296,7 +298,7 @@ docker-compose up -d --force-recreate
 
 ### ソースからビルド（任意）
 
-リポジトリには完全なソースコードと Dockerfile が含まれています。ソースから直接ビルドすることもできます：
+リポジトリには完全なソースコードと Dockerfile が含まれています。ソースから直接ビルドすることもできます（現在のマシンアーキテクチャに合わせてネイティブビルドされ、Apple Silicon では linux/arm64 イメージが自動的に構築されます）：
 
 ```bash
 git clone https://github.com/shuyu-labs/BigBanana-AI-Director.git

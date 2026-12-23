@@ -286,6 +286,8 @@ docker-compose logs -f
 docker-compose down
 ```
 
+> **Apple Silicon (M1–M4) note**: The official images are currently published for `linux/amd64` only. `docker-compose.yaml` sets `platform: ${DOCKER_PLATFORM:-linux/amd64}`, so Docker Desktop can run them automatically through Rosetta / QEMU emulation with `docker-compose up -d`. For native arm64 performance, use "Build from source" below to build an arm64 image locally. Once multi-arch images are published, set `DOCKER_PLATFORM=linux/arm64` to pull the native image.
+
 ### Update the official image
 
 ```bash
@@ -296,7 +298,7 @@ docker-compose up -d --force-recreate
 
 ### Build from source (optional)
 
-The repository contains the full source code and Dockerfiles. You can also build directly from source:
+The repository contains the full source code and Dockerfiles. You can also build directly from source (built natively for your machine's architecture; Apple Silicon automatically builds an arm64 image):
 
 ```bash
 git clone https://github.com/shuyu-labs/BigBanana-AI-Director.git
