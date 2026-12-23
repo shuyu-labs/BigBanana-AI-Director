@@ -206,7 +206,7 @@ Content created with BigBanana is **owned by the creator**. Two caveats apply:
 
 ### Do I have to use AntSK API? Can I switch model providers?
 
-This project uses AntSK API by default for unified access, with the advantages of **cross-model compatibility** (text / image / video configured in one place) and **pricing well below official rates**. If you prefer other channels, you are entirely free to use OpenAI or Google official services instead — that is a normal and respected choice. For private model gateways or deep customization, contact **antskpro@qq.com**.
+This project uses AntSK API by default for unified access, with the advantages of **cross-model compatibility** (text / image / video configured in one place) and **pricing well below official rates** (roughly 10–20% of official pricing). If you prefer other channels, you are entirely free to use OpenAI or Google official services instead — that is a normal and respected choice. For private model gateways or deep customization, contact **antskpro@qq.com**.
 
 ### Where is my data stored? Is it safe?
 
@@ -237,13 +237,13 @@ It depends on length and complexity. For a **5-minute short motion comic with 10
 This project deeply integrates the [**AntSK API platform**](https://api.antsk.cn/) to give creators maximum value from AI capabilities:
 
 ### Full model coverage
-* **Text models**: GPT-5.2, GPT-5.1, Claude 4.6 Sonnet
-* **Vision models**: Nano Banana Pro, Gpt Image 2
+* **Text models**: GPT-6.3, GPT-6.2, Claude Opus 5.6, Claude Opus 5.5
+* **Vision models**: Nano Banana Pro, GPT Image 2.6
 * **Video models**: Sora-2, Veo-3.1, Vidu, Seedance 2.0, happyhorse, and more
 * **One-stop invocation**: Unified API interface, no multi-platform switching. OpenAI-compatible protocol, zero-code migration.
 
 ### Pricing advantage
-* **Below 20% of official rates**: all model prices are over 80% lower than official channels
+* **10–20% of official rates**: all model prices are roughly 10–20% of official channel pricing
 * **Pay as you go**: no minimum spend
 * **Enterprise-grade stability**: 99.9% SLA, 24x7 technical support
 

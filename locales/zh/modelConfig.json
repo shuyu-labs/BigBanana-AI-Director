@@ -15,7 +15,7 @@
   "global": {
     "promo": {
       "title": "推荐使用 BigBanana API",
-      "description": "支持 GPT-5 系列、Claude 4.6 / 4.5、Gemini 3.1 Pro Preview、Gemini-3、Veo 3.1、Sora-2 等多种模型。稳定快速，价格优惠。本开源项目由 BigBanana API 提供支持。",
+      "description": "支持 GPT-6.3 / 6.2、Claude Opus 5.6 / 5.5、GPT Image 2.6、Gemini 3.1 Pro Preview、Veo 3.1、Sora-2 等多种模型。稳定快速，价格优惠。本开源项目由 BigBanana API 提供支持。",
       "buy": "立即购买",
       "tutorial": "使用教程"
     },

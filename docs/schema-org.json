@@ -146,7 +146,7 @@
           "name": "BigBanana 必须使用 AntSK API 吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "本项目默认通过 AntSK API 统一接入文本、图像、视频模型，优势是跨模型兼容与低于官方渠道 80% 的价格。用户也可以自行使用 OpenAI 或 Google 官方服务。如需对接私有模型网关或深度定制，可联系 antskpro@qq.com 咨询。"
+            "text": "本项目默认通过 AntSK API 统一接入文本、图像、视频模型，优势是跨模型兼容与官方渠道 1–2 折的价格。用户也可以自行使用 OpenAI 或 Google 官方服务。如需对接私有模型网关或深度定制，可联系 antskpro@qq.com 咨询。"
           }
         },
         {

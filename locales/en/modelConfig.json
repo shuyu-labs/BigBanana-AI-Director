@@ -15,7 +15,7 @@
   "global": {
     "promo": {
       "title": "Recommended: BigBanana API",
-      "description": "Supports GPT-5 series, Claude 4.6 / 4.5, Gemini 3.1 Pro Preview, Gemini-3, Veo 3.1, Sora-2, and more. Stable, fast, and cost-effective. This open-source project is supported by BigBanana API.",
+      "description": "Supports GPT-6.3 / 6.2, Claude Opus 5.6 / 5.5, GPT Image 2.6, Gemini 3.1 Pro Preview, Veo 3.1, Sora-2, and more. Stable, fast, and cost-effective. This open-source project is supported by BigBanana API.",
       "buy": "Buy now",
       "tutorial": "Setup guide"
     },
