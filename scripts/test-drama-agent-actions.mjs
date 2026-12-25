@@ -48,7 +48,7 @@ try {
       resolveDir: process.cwd(), loader: 'ts',
     },
     outfile, bundle: true, format: 'esm', platform: 'node', packages: 'external',
-    loader: { '.png': 'dataurl', '.svg': 'dataurl', '.css': 'empty' }, define: { 'import.meta.env': '{}' },
+    loader: { '.png': 'dataurl', '.svg': 'dataurl', '.webp': 'dataurl', '.css': 'empty' }, define: { 'import.meta.env': '{}' },
     plugins: [{ name: 'agent-dialog-probes', setup(builder) {
       builder.onResolve({ filter: /\/(DramaAgentChat|GlobalAlert)$/ }, args => ({ path: args.path, namespace: 'probe' }));
       builder.onLoad({ filter: /.*/, namespace: 'probe' }, () => ({

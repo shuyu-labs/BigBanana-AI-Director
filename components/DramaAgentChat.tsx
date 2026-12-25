@@ -6,7 +6,7 @@ import {
   MessagesSquare, PenLine, ScanLine, SlidersHorizontal, Square, Trash2, Undo2, X,
 } from 'lucide-react';
 import type { WorkspaceEpisode } from '../core/types';
-import assistantImage from '../images/drama-assistant.svg';
+import DramaAssistantArt from './DramaAssistantArt';
 import { getShotDisplayKey } from '../services/storyboardIdUtils';
 import {
   getDramaAgentBriefFields, getDramaAgentWorkflowTemplates,
@@ -69,7 +69,7 @@ function Welcome({ selected, episode, onPick }: {
   ];
   return (
     <div className="da-welcome">
-      <img src={assistantImage} alt="" draggable={false} />
+      <DramaAssistantArt className="da-welcome-art" />
       <h2>{td(selected ? '这一镜，想怎么拍？' : hasStory || hasShots ? '这集，我们接着做什么？' : '想讲一个什么故事？')}</h2>
       <p>{td(hasStory || hasShots ? '我会参考这集的内容，改动前先给你看。' : '一句灵感就能开始，边聊边改。')}</p>
       <div className="da-ideas">
@@ -104,7 +104,7 @@ const ChatMessage = React.memo(({ message }: { message: DramaAgentMessageRecord 
   if (!message.content.trim()) return null;
   return (
     <div className="da-response" data-tone={message.tone}>
-      <img src={`${assistantImage}#still`} alt={td('漫剧助手')} />
+      <DramaAssistantArt className="da-response-art" alt={td('漫剧助手')} />
       <AgentMarkdown content={message.content} />
     </div>
   );
@@ -346,7 +346,7 @@ export default function DramaAgentChat({
                     {messages.map(message => <ChatMessage key={message.id} message={message} />)}
                     {working && !stopping && draftReply && (
                       <div className="da-response">
-                        <img src={`${assistantImage}#still`} alt="" />
+                        <DramaAssistantArt className="da-response-art" />
                         <AgentMarkdown content={draftReply} />
                       </div>
                     )}

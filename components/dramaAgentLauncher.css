@@ -1,36 +1,66 @@
 .drama-agent-launcher {
-  --size: clamp(68px, min(7.5vw, 11.5dvh), 112px);
+  --size: clamp(72px, min(8vw, 12dvh), 120px);
   --gap: max(12px, 1.6dvh, env(safe-area-inset-bottom));
+  --drama-spark: #ffb74d;
+  --drama-spark-2: #f2714c;
+  --drama-accent: #f08a24;
   height: var(--size);
-  aspect-ratio: 240 / 248;
+  aspect-ratio: 1 / 1;
   /* Leave the shot inspector's disclosure arrows and scrollbar clickable. */
   right: max(clamp(1rem, 4vw, 2.25rem), env(safe-area-inset-right));
   bottom: clamp(var(--gap), var(--agent-bottom, 0px), 100dvh - var(--size) - var(--gap));
 }
 
-.drama-agent-launcher picture {
-  filter: drop-shadow(0 0 1px #fff6db) drop-shadow(0 4px 5px #48263330);
+.drama-agent-art {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.drama-agent-launcher > span {
+.drama-agent-tip {
   opacity: 0;
 }
 
-.drama-agent-launcher:is(:hover, :focus-visible):not(:active) > span {
+.drama-agent-launcher:is(:hover, :focus-visible):not(:active) .drama-agent-tip {
   opacity: 1;
 }
 
+.drama-agent-burst__word {
+  font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 10.5px;
+  letter-spacing: -0.25px;
+  fill: var(--drama-accent);
+  stroke: #fff;
+  stroke-width: 2.4px;
+  paint-order: stroke;
+}
+
+.drama-agent-burst__heart {
+  fill: #ff6b8a;
+}
+
+@keyframes drama-agent-sparkle {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(var(--sx, 0px), var(--sy, -18px)) scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drama-agent-burst {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .drama-agent-launcher > span {
+  .drama-agent-tip {
     transition: opacity 150ms ease-out;
   }
 
-  .drama-agent-launcher picture {
-    transition: transform 180ms ease-out;
-  }
-
-  .drama-agent-launcher:is(:hover, :focus-visible):not(:active) picture {
-    transform: translateY(-4px) rotate(-4deg) scale(1.06);
+  .drama-agent-burst__sparkle {
+    animation: drama-agent-sparkle 720ms ease-out forwards;
+    transform-box: fill-box;
+    transform-origin: center;
   }
 
   .drama-agent-dialog[data-state="open"] {

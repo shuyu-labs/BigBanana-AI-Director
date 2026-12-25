@@ -40,7 +40,7 @@
 .da-thread, .da-panel { position: relative; flex: 1; min-height: 0; }
 .da-scroll { height: 100%; overflow-anchor: none; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
 .da-welcome { min-height: 100%; padding: 14px var(--da-gutter) 26px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
-.da-welcome > img { height: clamp(72px, 12dvh, 118px); margin-bottom: 16px; filter: drop-shadow(0 5px 5px #66352312); }
+.da-welcome .da-welcome-art { width: clamp(72px, 12dvh, 118px); height: clamp(72px, 12dvh, 118px); flex-shrink: 0; margin-bottom: 16px; filter: drop-shadow(0 0 0.5px rgb(42 31 25 / 0.45)) drop-shadow(0 5px 8px #66352318); }
 .da-welcome h2 { font-weight: 650; font-size: clamp(21px, 3vw, 26px); line-height: 1.4; letter-spacing: -.025em; text-wrap: balance; }
 .da-welcome p { margin: 6px 0 24px; color: var(--text-tertiary); font-size: 14px; text-wrap: balance; }
 .da-ideas { display: grid; gap: 7px; width: min(100%, 334px); }
@@ -51,7 +51,7 @@
 .da-messages { display: flex; flex-direction: column; padding: 14px var(--da-gutter) 18px; gap: 23px; }
 .da-user { align-self: flex-end; white-space: pre-wrap; background: var(--bg-elevated); padding: 10px 16px; max-width: 85%; border-radius: 18px 18px 4px 18px; }
 .da-response { display: flex; align-items: flex-start; gap: 12px; padding-right: 12px; }
-.da-response > img { margin-top: -4px; width: 32px; height: 33px; flex-shrink: 0; }
+.da-response .da-response-art { margin-top: -4px; width: 32px; height: 32px; flex-shrink: 0; }
 .da-response .agent-markdown { min-width: 0; line-height: 1.8; }
 .da-response[data-tone=error], .da-receipt[data-tone=error] { color: var(--error-text); }
 .da-receipt, .da-progress, .da-notice { font-size: 13px; color: var(--text-tertiary); }
@@ -107,7 +107,7 @@
 }
 @media (max-height: 760px) {
   .da-welcome { padding-block: 8px; }
-  .da-welcome > img { height: 62px; margin-bottom: 7px; }
+  .da-welcome .da-welcome-art { width: 62px; height: 62px; margin-bottom: 7px; }
   .da-welcome p { margin-bottom: 12px; }
   .da-ideas button { padding: 6px 12px; }
   .da-header { padding-block: 8px; }

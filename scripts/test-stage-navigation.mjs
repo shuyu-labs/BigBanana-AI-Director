@@ -54,7 +54,7 @@ try {
       resolveDir: process.cwd(), loader: 'ts',
     },
     outfile, bundle: true, format: 'esm', platform: 'node', packages: 'external',
-    loader: { '.png': 'dataurl', '.svg': 'dataurl', '.css': 'empty' },
+    loader: { '.png': 'dataurl', '.svg': 'dataurl', '.webp': 'dataurl', '.css': 'empty' },
     define: { 'import.meta.env': '{}' },
     plugins: [{
       name: 'workspace-render-probes',
@@ -308,6 +308,7 @@ try {
       await act(async () => { onGeneratingChange(true); setOpen(false); });
       assert.equal(signal.aborted, false);
       const resumed = await openTool(renderer, 'agent', 'DramaAgent');
+      await waitFor(() => resumed.props.open === true);
       assert.equal(resumed.props.open, true);
       assert.equal(resumed.props.signal, signal);
       await act(async () => setOpen(false));

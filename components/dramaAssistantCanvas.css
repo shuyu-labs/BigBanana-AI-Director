@@ -1,0 +1,30 @@
+.drama-assistant-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+}
+
+.drama-assistant-canvas__canvas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 160%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 0 0.6px rgb(42 31 25 / 0.55)) drop-shadow(0 6px 14px rgb(42 31 25 / 0.16));
+}
+
+.drama-assistant-canvas__fallback {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 0;
+  width: 90%;
+  height: 90%;
+  filter: drop-shadow(0 0 0.6px rgb(42 31 25 / 0.55)) drop-shadow(0 5px 10px rgb(42 31 25 / 0.18));
+}

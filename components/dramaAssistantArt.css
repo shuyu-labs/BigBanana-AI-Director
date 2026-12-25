@@ -1,0 +1,59 @@
+.drama-assistant-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+}
+
+.drama-assistant-art > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.drama-assistant-art__eyes,
+.drama-assistant-art__mouth,
+.drama-assistant-art__decals {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* Eye / mouth atlases: 6 expression variants stacked vertically. */
+.drama-assistant-art__eyes {
+  left: 23.4375%;
+  top: 43.75%;
+  width: 45.3125%;
+  height: 20.3125%;
+  background-repeat: no-repeat;
+  background-size: 100% 600%;
+  background-position: 0 20%;
+  opacity: 0;
+}
+
+.drama-assistant-art__mouth {
+  left: 37.5%;
+  top: 58.59375%;
+  width: 15.625%;
+  height: 11.71875%;
+  background-repeat: no-repeat;
+  background-size: 100% 600%;
+  background-position: 0 40%;
+  opacity: 0;
+}
+
+.drama-assistant-art.is-happy .drama-assistant-art__eyes,
+.drama-assistant-art.is-happy .drama-assistant-art__mouth {
+  opacity: 1;
+}
+
+.drama-assistant-art__decals {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
